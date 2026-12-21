@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#CFE3FF">
+<title>ころパグベーカリー 試作版</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#1B2250}a:hover{color:#2F4FC4}
+button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #1B2250;outline-offset:3px}
+button:disabled{cursor:default}
+</style>
+<style>
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#CFE3FF}
+#app{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;touch-action:manipulation}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #CFE3FF; color: #1B2250; font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Yu Gothic', sans-serif; font-weight: 700; user-select: none; -webkit-user-select: none">
+
+<sc-if value="{{ isTitle }}" hint-placeholder-val="{{ true }}">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 44px 24px 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 50px; line-height: 1.12">ころパグ<br>ベーカリー</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">同じ顔のパンを3つ以上なぞって、<br>60秒で焼きあげよう</p>
+</div>
+<button type="button" onClick="{{ toggleSound }}" aria-label="{{ soundText }}" style="position: absolute; top: 48px; right: 24px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 16px; background: #FFFFFF; color: #1B2250; display: flex; align-items: center; justify-content: center">
+<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v6h4l5 4V6L8 10z" fill="currentColor"></path><sc-if value="{{ soundOn }}" hint-placeholder-val="{{ true }}"><path d="M17 9.5a5 5 0 0 1 0 7M20 6.5a9 9 0 0 1 0 13"></path></sc-if><sc-if value="{{ soundOff }}" hint-placeholder-val="{{ false }}"><path d="M17.5 10.5l5 5M22.5 10.5l-5 5"></path></sc-if></svg>
+</button>
+<canvas ref="{{ heroRef }}" role="img" aria-label="天板にぎっしり並んだ、犬の顔のパン" style="width: 342px; height: 270px; display: block; border-radius: 28px; background: #2F4FC4"></canvas>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 16px; line-height: 1.4; font-weight: 800">相棒をえらぶ</h2>
+<div style="display: flex; gap: 8px; justify-content: space-between">
+<sc-for list="{{ dogs }}" as="dog" hint-placeholder-count="5">
+<button type="button" onClick="{{ dog.pick }}" aria-label="{{ dog.name }}" aria-pressed="{{ dog.selected }}" style="width: 62px; height: 62px; padding: 0; border: 3px solid {{ dog.ring }}; border-radius: 20px; background: {{ dog.bg }}; display: flex; align-items: center; justify-content: center">
+<canvas ref="{{ dog.ref }}" aria-hidden="true" style="width: 52px; height: 52px; display: block"></canvas>
+</button>
+</sc-for>
+</div>
+<div style="background: #FFFFFF; border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 16px; line-height: 1.4; font-weight: 800">{{ mateName }}：{{ skillName }}</div>
+<div style="font-size: 14px; line-height: 1.5">{{ skillText }}</div>
+</div>
+</div>
+<button type="button" onClick="{{ start }}" style="margin-top: auto; height: 64px; border: 0; border-radius: 32px; background: #FFC93C; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-size: 24px; box-shadow: 0 6px 0 #C98A00">焼きはじめる</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPlay }}" hint-placeholder-val="{{ false }}">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 20px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<button type="button" onClick="{{ togglePause }}" aria-label="一時停止" style="width: 48px; height: 48px; flex: none; padding: 0; border: 0; border-radius: 16px; background: #FFFFFF; color: #1B2250; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v14M14 3v14" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path></svg>
+</button>
+<div style="flex: 1; text-align: center; font-family: 'Mochiy Pop One', sans-serif; font-size: 32px; line-height: 1.2; font-variant-numeric: tabular-nums">{{ scoreText }}</div>
+<div aria-label="残り時間" style="width: 60px; height: 48px; flex: none; border-radius: 16px; background: {{ timeBg }}; color: {{ timeInk }}; display: flex; align-items: center; justify-content: center; font-family: 'Mochiy Pop One', sans-serif; font-size: 24px">{{ timeText }}</div>
+</div>
+<div style="height: 26px; border-radius: 13px; background: #FFFFFF; position: relative; overflow: hidden">
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: {{ feverWidth }}; background: #FFC93C"></div>
+<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800">{{ feverText }}</div>
+</div>
+<canvas ref="{{ boardRef }}" role="img" aria-label="パンの天板。同じ顔を3つ以上なぞってつなげます" onPointerDown="{{ down }}" onPointerMove="{{ move }}" onPointerUp="{{ up }}" onPointerCancel="{{ up }}" style="width: 358px; height: 580px; display: block; border-radius: 28px; background: #2F4FC4; touch-action: none; cursor: pointer"></canvas>
+<div style="height: 84px; display: flex; align-items: center; gap: 12px">
+<button type="button" onClick="{{ useSkill }}" disabled="{{ skillOff }}" style="flex: 1; height: 72px; padding: 0 14px; border: 0; border-radius: 24px; background: {{ skillBg }}; color: #1B2250; display: flex; align-items: center; gap: 10px; text-align: left">
+<canvas ref="{{ mateRef }}" aria-hidden="true" style="width: 54px; height: 54px; flex: none; display: block"></canvas>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 800">{{ skillName }}</span><span style="font-size: 14px; font-weight: 700">{{ skillState }}</span></span>
+</button>
+<button type="button" onClick="{{ shake }}" style="width: 84px; height: 72px; padding: 0; border: 0; border-radius: 24px; background: #1B2250; color: #FFFFFF; font-size: 16px; font-weight: 800">まぜる</button>
+</div>
+</div>
+<sc-if value="{{ paused }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(27,34,80,0.82); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; color: #FFFFFF">
+<h2 style="margin: 0 0 8px; font-family: 'Mochiy Pop One', sans-serif; font-weight: 400; font-size: 34px">ひとやすみ</h2>
+<button type="button" onClick="{{ togglePause }}" style="width: 240px; height: 60px; border: 0; border-radius: 30px; background: #FFC93C; color: #1B2250; font-size: 20px; font-weight: 800">つづける</button>
+<button type="button" onClick="{{ toggleSound }}" style="width: 240px; height: 60px; border: 0; border-radius: 30px; background: #FFFFFF; color: #1B2250; font-size: 20px; font-weight: 800">{{ soundText }}</button>
+<button type="button" onClick="{{ home }}" style="width: 240px; height: 60px; border: 0; border-radius: 30px; background: #FFFFFF; color: #1B2250; font-size: 20px; font-weight: 800">やめて最初にもどる</button>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ isResult }}" hint-placeholder-val="{{ false }}">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 48px 24px 28px; display: flex; flex-direction: column; gap: 20px; align-items: stretch">
+<h1 style="margin: 0; font-family: 'Mochiy Pop One', sans-serif; font-weight: 400; font-size: 42px; line-height: 1.2; text-align: center">焼きあがり</h1>
+<canvas ref="{{ resultRef }}" aria-hidden="true" style="width: 140px; height: 140px; align-self: center; display: block"></canvas>
+<div style="text-align: center; display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'Mochiy Pop One', sans-serif; font-size: 54px; line-height: 1.15">{{ scoreText }}</div>
+<div style="font-size: 16px; font-weight: 800">{{ bestText }}</div>
+</div>
+<div style="background: #FFFFFF; border-radius: 24px; padding: 8px 20px; font-size: 18px">
+<div style="display: flex; justify-content: space-between; padding: 12px 0"><span>いちばん長いチェーン</span><span style="font-weight: 800">{{ longest }}個</span></div>
+<div style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 2px solid #CFE3FF"><span>最大コンボ</span><span style="font-weight: 800">{{ maxCombo }}回</span></div>
+<div style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 2px solid #CFE3FF"><span>さいごのバター</span><span style="font-weight: 800">+{{ lastBonus }}</span></div>
+<div style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 2px solid #CFE3FF"><span>もらったコイン</span><span style="font-weight: 800">{{ coins }}枚</span></div>
+</div>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 18px">
+<button type="button" onClick="{{ start }}" style="height: 64px; border: 0; border-radius: 32px; background: #FFC93C; color: #1B2250; font-family: 'Mochiy Pop One', sans-serif; font-size: 24px; box-shadow: 0 6px 0 #C98A00">もう一回</button>
+<button type="button" onClick="{{ home }}" style="height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">相棒をえらびなおす</button>
+</div>
+</div>
+</sc-if>
+</div>
+</template>
+<script>
+// ---- 画面の表示と更新 ----
+let refresh = () => {};
+class DCLogic {
+  constructor() { this.props = {}; } // 調整例: { seconds: 60, kinds: 5, feverNeed: 30, butterNeed: 6 }
+  setState(u) { Object.assign(this.state, typeof u === 'function' ? u(this.state) : u); refresh(); }
+}
+
+// ---- ゲーム本体 ----
+const W = 358, H = 580, R = 31, COUNT = 48;
+const DOGS = [
+  { name: 'パグ', skill: 'まんなかパクリ', text: 'まんなかのパンをまるく食べる', need: 11 },
+  { name: '黒パグ', skill: 'おひるね', text: '残り時間が6秒とまる', need: 16 },
+  { name: 'しば', skill: 'たてダッシュ', text: 'たて一列をまとめて運ぶ', need: 12 },
+  { name: 'わたいぬ', skill: 'バターおかわり', text: '連鎖するバターを3個だす', need: 10 },
+  { name: 'ブル', skill: 'よこずもう', text: 'よこ一列をまとめて押しだす', need: 10 }
+];
+
+function ell(c, x, y, rx, ry, fill, rot) {
+  c.beginPath(); c.ellipse(x, y, rx, ry, rot || 0, 0, Math.PI * 2); c.fillStyle = fill; c.fill();
+}
+// 半径30を基準にした、オリジナルの犬パンの顔
+function drawDog(c, t, x, y, r, a) {
+  c.save(); c.translate(x, y); c.rotate(a || 0); c.scale(r / 30, r / 30);
+  const INK = '#1B1B2F';
+  const body = ['#F0C78A', '#3A3A4C', '#EE8A33', '#FFFFFF', '#F7A8B8'][t];
+  const edge = ['#C9924A', '#A9AEC9', '#B95A12', '#A9BBDD', '#CC6C82'][t];
+  c.lineJoin = 'round'; c.lineCap = 'round';
+  ell(c, 0, 0, 29.5, 28.5, edge); ell(c, 0, -0.8, 27.4, 26.2, body);
+  if (t === 0 || t === 1) {
+    const ear = t === 0 ? '#4A3328' : '#15151F';
+    [-1, 1].forEach((s) => {
+      c.beginPath(); c.moveTo(s * 9, -23); c.quadraticCurveTo(s * 27, -25, s * 26, -5);
+      c.quadraticCurveTo(s * 17, -7, s * 9, -23); c.fillStyle = ear; c.fill();
+    });
+    ell(c, 0, 9, 15.5, 11.5, t === 0 ? '#4A3328' : '#5C5D78');
+    c.strokeStyle = t === 0 ? '#A8743A' : '#A9AEC9'; c.lineWidth = 2;
+    c.beginPath(); c.arc(0, -8, 6, Math.PI * 1.2, Math.PI * 1.8); c.stroke();
+    c.beginPath(); c.arc(0, -13, 6, Math.PI * 1.25, Math.PI * 1.75); c.stroke();
+  } else if (t === 2) {
+    [-1, 1].forEach((s) => {
+      c.beginPath(); c.moveTo(s * 7, -20); c.lineTo(s * 21, -29); c.lineTo(s * 24, -11); c.closePath();
+      c.fillStyle = body; c.strokeStyle = edge; c.lineWidth = 2; c.fill(); c.stroke();
+      ell(c, s * 14, 7, 11, 11, '#FFF3DF'); ell(c, s * 9, -11, 3.6, 2.4, '#FFF3DF');
+    });
+    ell(c, 0, 10, 11, 10, '#FFF3DF');
+  } else if (t === 3) {
+    [-1, 1].forEach((s) => { ell(c, s * 23, 1, 7, 13, '#C4D3F0', s * -0.15); });
+    [[-10, -18], [0, -21], [10, -18]].forEach((p) => { ell(c, p[0], p[1], 7.5, 6.5, '#E3ECFB'); });
+    ell(c, 0, 9, 11, 9, '#EDF3FF');
+  } else {
+    [-1, 1].forEach((s) => {
+      ell(c, s * 18, -20, 6.5, 10, body, s * 0.35);
+      ell(c, s * 18, -19, 3.4, 6.5, '#CC5C78', s * 0.35);
+      ell(c, s * 8, 11, 10, 8.5, '#FFE3E8');
+    });
+  }
+  const ey = t === 4 ? -3 : -1;
+  [-1, 1].forEach((s) => {
+    if (t < 2) ell(c, s * 12.5, ey, 6.2, 6.2, '#FFFFFF');
+    ell(c, s * 12.5, ey, t < 2 ? 4.6 : 3.9, t < 2 ? 4.6 : 4.4, INK);
+    ell(c, s * 12.5 + 1.4, ey - 1.6, 1.4, 1.4, '#FFFFFF');
+  });
+  ell(c, 0, 5, 4.6, 3.2, INK);
+  c.strokeStyle = t === 0 ? '#F0C78A' : (t === 1 ? '#15151F' : INK); c.lineWidth = 2;
+  c.beginPath(); c.moveTo(-6, 11); c.quadraticCurveTo(-3, 14.5, 0, 10.5); c.quadraticCurveTo(3, 14.5, 6, 11); c.stroke();
+  c.restore();
+}
+function drawButter(c, x, y, r, a) {
+  c.save(); c.translate(x, y); c.rotate(a || 0); c.scale(r / 30, r / 30);
+  ell(c, 0, 0, 29.5, 29.5, '#FFFFFF');
+  c.lineJoin = 'round'; c.lineWidth = 6; c.strokeStyle = '#FFC93C'; c.fillStyle = '#FFC93C';
+  c.beginPath(); c.rect(-15, -8, 30, 19); c.fill(); c.stroke();
+  c.strokeStyle = '#FFE48F'; c.fillStyle = '#FFE48F';
+  c.beginPath(); c.moveTo(-15, -8); c.lineTo(-9, -14); c.lineTo(18, -14); c.lineTo(15, -8); c.closePath(); c.fill(); c.stroke();
+  ell(c, -7, 1, 2.4, 2.8, '#1B1B2F'); ell(c, 7, 1, 2.4, 2.8, '#1B1B2F');
+  c.strokeStyle = '#1B1B2F'; c.lineWidth = 2; c.beginPath(); c.arc(0, 3, 4, 0.2, Math.PI - 0.2); c.stroke();
+  c.restore();
+}
+function prep(el, w, h) {
+  const k = 3;
+  if (el.width !== w * k) { el.width = w * k; el.height = h * k; }
+  const c = el.getContext('2d'); c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, w, h); return c;
+}
+
+class Component extends DCLogic {
+  state = { screen: 'title', mate: 0, paused: false, hud: 0, best: 0, newBest: false, sound: true };
+  g = null; raf = 0; board = null; calm = false;
+
+  heroRef = (el) => {
+    if (!el) return;
+    const c = prep(el, 342, 270);
+    const order = [0, 2, 3, 1, 4, 0, 4, 1, 0, 2, 3, 0, 3, 0, 4, 2, 0, 1];
+    let i = 0;
+    for (let row = 0; row < 4; row++) {
+      const n = row % 2 ? 4 : 5;
+      for (let k = 0; k < n; k++) {
+        const x = (row % 2 ? 72 : 39) + k * 66, y = 47 + row * 59;
+        drawDog(c, order[i % order.length], x, y, 32, ((i * 7) % 5 - 2) * 0.09); i++;
+      }
+    }
+  };
+  dogRefs = DOGS.map((d, t) => (el) => { if (el) drawDog(prep(el, 52, 52), t, 26, 27, 23, 0); });
+  mateRef = (el) => { if (el) drawDog(prep(el, 54, 54), this.state.mate, 27, 28, 24, 0); };
+  resultRef = (el) => { if (el) drawDog(prep(el, 140, 140), this.state.mate, 70, 73, 64, 0); };
+  boardRef = (el) => { this.board = el; if (el) this.draw(); };
+
+  componentDidMount() {
+    this.mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    this.onMq = () => { this.calm = !!(this.mq && this.mq.matches); };
+    this.onMq();
+    if (this.mq && this.mq.addEventListener) this.mq.addEventListener('change', this.onMq);
+    try { const b = Number(localStorage.getItem('koropug-best')) || 0; if (b) this.setState({ best: b }); if (localStorage.getItem('koropug-sound') === 'off') this.setState({ sound: false }); } catch (e) {}
+  }
+  componentWillUnmount() {
+    cancelAnimationFrame(this.raf);
+    if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onMq);
+  }
+
+  spawn(i) {
+    const kinds = Math.max(3, Math.min(5, this.props.kinds ?? 5));
+    // 相棒は必ず出るように、相棒から順に種類をえらぶ
+    const t = (this.state.mate + Math.floor(Math.random() * kinds)) % 5;
+    return { t, butter: false, x: R + Math.random() * (W - 2 * R), y: -R - i * 13 - Math.random() * 20, vx: 0, vy: 0, a: (Math.random() - 0.5) * 0.7, dead: false };
+  }
+  start = () => {
+    cancelAnimationFrame(this.raf);
+    this.wake();
+    const g = { b: [], chain: [], fx: [], pops: [], score: 0, coins: 0, time: this.props.seconds ?? 60, lead: 1.4, gauge: 0, fever: 0, skill: 0, combo: 0, comboT: 0, maxCombo: 0, longest: 0, freeze: 0, last: 0, tick: 0, acc: 0, ptr: null, fevers: 0, idle: 0, look: 0, hint: null, stuck: 0, ending: false, endT: 0, lastBonus: 0 };
+    this.g = g;
+    // 最初は互いちがいに並べて落とす（上で詰まらないように）
+    for (let i = 0; i < COUNT; i++) {
+      const p = this.spawn(0), row = Math.floor(i / 5), k = i % 5;
+      p.x = R + 4 + k * 66 + (row % 2 ? 20 : 0) + Math.random() * 4; p.y = H - R - 330 - row * 62;
+      g.b.push(p);
+    }
+    this.setState({ screen: 'play', paused: false });
+    this.raf = requestAnimationFrame(this.loop);
+  };
+  home = () => { cancelAnimationFrame(this.raf); this.g = null; this.setState({ screen: 'title', paused: false }); };
+  togglePause = () => {
+    if (!this.g) return;
+    this.g.chain = []; this.g.ptr = null; this.g.last = 0;
+    this.setState((s) => ({ paused: !s.paused }));
+  };
+  finish() {
+    const g = this.g, isBest = g.score > this.state.best;
+    if (isBest) { try { localStorage.setItem('koropug-best', String(g.score)); } catch (e) {} }
+    this.setState({ screen: 'result', newBest: isBest, best: isBest ? g.score : this.state.best });
+  }
+
+  loop = (now) => {
+    const g = this.g;
+    if (!g || this.state.screen === 'result') return;
+    this.raf = requestAnimationFrame(this.loop);
+    if (this.state.paused || this.state.screen !== 'play') { g.last = 0; return; }
+    const dt = g.last ? Math.min(0.05, (now - g.last) / 1000) : 0.016;
+    g.last = now;
+    g.acc += dt;
+    while (g.acc >= 1 / 120) { this.step(1 / 120); g.acc -= 1 / 120; }
+    this.rules(dt);
+    this.draw();
+    g.tick += dt;
+    if (g.time <= 0 && !g.ending) { this.up(); if (g.time <= 0) { g.ending = true; g.endT = 0.5; g.chain = []; g.hint = null; } }
+    if (g.ending) {
+      g.endT -= dt;
+      if (g.endT <= 0) {
+        const left = g.b.find((p) => p.butter);
+        if (left) { const was = g.score; this.burst(left); g.lastBonus += g.score - was; g.endT = 0.45; }
+        else if (!g.closing) { g.closing = true; g.endT = 1; this.fanfare(); }
+        else { cancelAnimationFrame(this.raf); this.finish(); return; }
+      }
+    }
+    if (g.tick > 0.08) { g.tick = 0; this.setState((s) => ({ hud: s.hud + 1 })); }
+  };
+  rules(dt) {
+    const g = this.g;
+    if (g.lead > 0) { g.lead -= dt; return; }
+    if (!g.ending) {
+      if (g.freeze > 0) g.freeze -= dt; else g.time -= dt;
+      this.help(dt);
+    }
+    if (g.fever > 0) { g.fever -= dt; if (g.fever <= 0) g.gauge = 0; }
+    else g.gauge = Math.max(0, g.gauge - dt * 0.8);
+    if (g.comboT > 0) { g.comboT -= dt; if (g.comboT <= 0) g.combo = 0; }
+    g.fx.forEach((f) => { f.life -= dt; }); g.fx = g.fx.filter((f) => f.life > 0);
+    g.pops.forEach((p) => { p.life -= dt; }); g.pops = g.pops.filter((p) => p.life > 0);
+  }
+  // しばらく手が止まったらヒント、つなげる所がなければ自動でまぜる
+  help(dt) {
+    const g = this.g;
+    if (g.chain.length) { g.idle = 0; g.hint = null; g.stuck = 0; return; }
+    g.idle += dt; g.look -= dt;
+    if (g.look > 0) return;
+    g.look = 0.3;
+    const set = this.findSet();
+    if (set || g.b.some((p) => p.butter)) g.stuck = 0; else g.stuck += 0.3;
+    if (g.stuck > 1) { g.stuck = 0; this.shake(); g.fx.push({ x: W / 2, y: H / 2, text: 'まぜるよ！', life: 1 }); }
+    if (g.idle > 3.5) { if (!g.hint || !this.linked(g.hint)) g.hint = set; } else g.hint = null;
+  }
+  near(p, q) { return p.t === q.t && !p.butter && !q.butter && p.y > 0 && q.y > 0 && Math.hypot(p.x - q.x, p.y - q.y) <= R * 2.7; }
+  linked(h) { return h.every((p) => this.g.b.includes(p)) && this.near(h[0], h[1]) && this.near(h[1], h[2]); }
+  findSet() {
+    const b = this.g.b;
+    for (const p of b) { const n = b.filter((q) => q !== p && this.near(p, q)); if (n.length > 1) return [n[0], p, n[1]]; }
+    return null;
+  }
+
+  // 音はすべてその場で合成する（音声ファイルなし）
+  wake() {
+    try {
+      const A = window.AudioContext || window.webkitAudioContext;
+      if (!this.ac && A) this.ac = new A();
+      if (this.ac && this.ac.state === 'suspended') this.ac.resume();
+    } catch (e) {}
+  }
+  tone(freq, wait, len, vol, type) {
+    if (!this.ac || !this.state.sound) return;
+    try {
+      const t = this.ac.currentTime + wait, o = this.ac.createOscillator(), v = this.ac.createGain();
+      o.type = type || 'triangle'; o.frequency.setValueAtTime(freq, t);
+      v.gain.setValueAtTime(vol, t); v.gain.exponentialRampToValueAtTime(0.001, t + len);
+      o.connect(v); v.connect(this.ac.destination); o.start(t); o.stop(t + len);
+    } catch (e) {}
+  }
+  note(i) { const k = [0, 2, 4, 7, 9]; return 392 * Math.pow(2, (Math.floor(i / 5) * 12 + k[i % 5]) / 12); }
+  fanfare() { [0, 2, 3, 5].forEach((n, i) => this.tone(this.note(n), i * 0.08, 0.25, 0.12)); }
+  buzz(ms) { try { if (this.state.sound && navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+  toggleSound = () => {
+    const on = !this.state.sound;
+    try { localStorage.setItem('koropug-sound', on ? 'on' : 'off'); } catch (e) {}
+    this.setState({ sound: on });
+  };
+
+  step(dt) {
+    const b = this.g.b, n = b.length;
+    for (const p of b) { p.vy += 1500 * dt; p.px = p.x; p.py = p.y; p.x += p.vx * dt; p.y += p.vy * dt; }
+    for (let k = 0; k < 5; k++) {
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+        const p = b[i], q = b[j], dx = q.x - p.x, dy = q.y - p.y, d2 = dx * dx + dy * dy, m = 2 * R;
+        if (d2 >= m * m) continue;
+        const d = Math.sqrt(d2) || 0.01, o = (m - d) * 0.48;
+        const ux = d2 ? dx / d : 1, uy = d2 ? dy / d : 0;
+        p.x -= ux * o; p.y -= uy * o; q.x += ux * o; q.y += uy * o;
+      }
+      for (const p of b) { p.x = Math.max(R, Math.min(W - R, p.x)); if (p.y > H - R) p.y = H - R; }
+    }
+    for (const p of b) {
+      const lim = 1100;
+      p.vx = Math.max(-lim, Math.min(lim, (p.x - p.px) / dt)) * 0.985;
+      p.vy = Math.max(-lim, Math.min(lim, (p.y - p.py) / dt)) * 0.995;
+      const dx = p.x - p.px; if (Math.abs(dx) > 0.03) p.a = Math.max(-0.9, Math.min(0.9, p.a + dx / R * 0.5));
+    }
+  }
+
+  point(e) {
+    const q = this.board.getBoundingClientRect();
+    return { x: (e.clientX - q.left) * W / q.width, y: (e.clientY - q.top) * H / q.height };
+  }
+  at(pt) {
+    let hit = null, best = R * R;
+    for (const p of this.g.b) { const d = (p.x - pt.x) ** 2 + (p.y - pt.y) ** 2; if (d < best) { best = d; hit = p; } }
+    return hit;
+  }
+  down = (e) => {
+    const g = this.g; if (!g || this.state.paused || g.lead > 0 || g.ending) return;
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+    const pt = this.point(e), hit = this.at(pt); if (!hit) return;
+    if (hit.butter) { this.burst(hit); return; }
+    g.chain = [hit]; g.ptr = pt; this.tone(this.note(0), 0, 0.12, 0.1);
+  };
+  move = (e) => {
+    const g = this.g; if (!g || !g.chain.length) return;
+    const to = this.point(e), from = g.ptr || to;
+    const steps = Math.max(1, Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / 10));
+    for (let i = 1; i <= steps; i++) this.extend({ x: from.x + (to.x - from.x) * i / steps, y: from.y + (to.y - from.y) * i / steps });
+    g.ptr = to;
+  };
+  extend(pt) {
+    const g = this.g, c = g.chain, last = c[c.length - 1], hit = this.at(pt);
+    if (!hit || hit === last || hit.butter) return;
+    if (c.length > 1 && hit === c[c.length - 2]) { c.pop(); return; }
+    if (hit.t !== last.t || c.includes(hit)) return;
+    if (Math.hypot(hit.x - last.x, hit.y - last.y) <= R * 3) { c.push(hit); this.tone(this.note(Math.min(14, c.length - 1)), 0, 0.14, 0.12); this.buzz(8); }
+  }
+  up = () => {
+    const g = this.g; if (!g) return;
+    const c = g.chain; g.chain = []; g.ptr = null;
+    if (c.length < 3) return;
+    const last = c[c.length - 1], spot = { x: last.x, y: last.y };
+    g.longest = Math.max(g.longest, c.length);
+    this.clear(c, spot, c.length);
+    if (c.length >= (this.props.butterNeed ?? 6)) this.addButter(spot);
+  };
+  addButter(spot) {
+    const g = this.g;
+    // 補充で上から来るパンを1つバターに替えて、盤面の総数を保つ
+    const p = g.b.slice().sort((a, b) => a.y - b.y).find((q) => !q.butter); if (!p) return;
+    p.butter = true; p.x = Math.max(R, Math.min(W - R, spot.x)); p.y = Math.max(R, spot.y); p.vx = p.vy = 0; p.a = 0;
+  }
+  burst(b) {
+    // 届いた先のバターも連鎖してはじける
+    const hit = new Set([b]), todo = [b];
+    while (todo.length) {
+      const o = todo.pop();
+      this.g.b.forEach((p) => { if (!hit.has(p) && Math.hypot(p.x - o.x, p.y - o.y) < R * 3.1) { hit.add(p); if (p.butter) todo.push(p); } });
+    }
+    this.tone(110, 0, 0.3, 0.25, 'sine'); this.buzz(30);
+    this.clear([...hit], { x: b.x, y: b.y }, 0);
+  }
+  need() { return (this.props.feverNeed ?? 30) + (this.g ? this.g.fevers * 5 : 0); }
+  clear(list, spot, chainLen, bySkill) {
+    const g = this.g, n = list.filter((p) => !p.butter).length;
+    if (!list.length) return;
+    g.idle = 0; g.hint = null; g.combo += 1; g.comboT = 3; g.maxCombo = Math.max(g.maxCombo, g.combo);
+    const bonus = chainLen > 3 ? (chainLen - 3) ** 2 * 60 : 0;
+    const gain = Math.round((n * 100 + bonus) * (1 + Math.min(50, g.combo - 1) * 0.02) * (g.fever > 0 ? 3 : 1));
+    g.score += gain;
+    g.coins += chainLen > 3 ? (chainLen - 3) * 2 : Math.floor(n / 4);
+    // スキル自身で消したぶんは数えない（使い続けられるのを防ぐ）
+    if (!bySkill) g.skill += list.filter((p) => p.t === this.state.mate).length;
+    if (g.fever <= 0) {
+      g.gauge += n;
+      if (g.gauge >= this.need() && !g.ending) { g.fever = 8; g.time += 3; g.fevers += 1; this.fanfare(); }
+    }
+    g.fx.push({ x: Math.max(70, Math.min(W - 70, spot.x)), y: Math.max(50, spot.y), text: '+' + gain.toLocaleString('ja-JP'), life: 0.9 });
+    const gone = new Set(list);
+    const gap = Math.min(0.04, 0.4 / list.length);
+    list.forEach((p, i) => {
+      g.pops.push({ t: p.t, butter: p.butter, x: p.x, y: p.y, a: p.a, life: 0.22 + i * gap });
+      if (i < 12) this.tone(this.note(i) * 1.5, i * gap, 0.1, 0.07, 'sine');
+    });
+    g.b = g.b.filter((p) => !gone.has(p));
+    const lane = Math.floor(Math.random() * 5);
+    for (let i = 0; i < list.length; i++) {
+      const p = this.spawn(0);
+      p.x = R + 4 + ((i * 2 + lane) % 5) * 70 + Math.random() * 6; p.y = -R - Math.floor(i / 5) * 63 - Math.random() * 4; p.vy = 300;
+      g.b.push(p);
+    }
+  }
+  useSkill = () => {
+    const g = this.g, m = this.state.mate;
+    if (!g || this.state.paused || g.lead > 0 || g.ending || g.skill < DOGS[m].need) return;
+    g.skill = 0; g.chain = [];
+    const mid = { x: W / 2, y: H * 0.55 };
+    if (m === 1) { g.freeze = 6; g.fx.push({ x: W / 2, y: H / 2, text: '6秒おやすみ', life: 1.4 }); this.fanfare(); return; }
+    if (m === 3) { [-76, 0, 76].forEach((d) => this.addButter({ x: W / 2 + d, y: H * 0.5 })); this.fanfare(); return; }
+    const pick = m === 0 ? (p) => Math.hypot(p.x - mid.x, p.y - mid.y) < 112
+      : m === 2 ? (p) => Math.abs(p.x - mid.x) < 48
+      : (p) => Math.abs(p.y - mid.y) < 50;
+    this.clear(g.b.filter((p) => !p.butter && p.y > 0 && pick(p)), mid, 0, true);
+  };
+  shake = () => {
+    const g = this.g; if (!g || this.state.paused || g.ending) return;
+    g.chain = []; g.hint = null;
+    g.b.forEach((p) => { p.vx = (Math.random() - 0.5) * 1800; p.vy = -500 - Math.random() * 600; });
+  };
+
+  draw() {
+    const g = this.g; if (!g || !this.board) return;
+    const c = prep(this.board, W, H), hot = g.fever > 0;
+    c.fillStyle = hot ? '#E2472A' : '#2F4FC4'; c.fillRect(0, 0, W, H);
+    c.strokeStyle = hot ? '#F2694F' : '#4263D6'; c.lineWidth = 2;
+    for (let y = 40; y < H; y += 45) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+    const first = g.chain[0];
+    for (const p of g.b) {
+      if (p.y < -R) continue;
+      const on = g.chain.includes(p);
+      c.globalAlpha = first && !on && (p.butter || p.t !== first.t) ? 0.45 : 1;
+      if (on) ell(c, p.x, p.y, R + 3, R + 3, '#FFC93C');
+      else if (g.hint && g.hint.includes(p)) ell(c, p.x, p.y, R + (this.calm ? 4 : 3 + Math.sin(g.idle * 7) * 2), R + (this.calm ? 4 : 3 + Math.sin(g.idle * 7) * 2), '#FFC93C');
+      if (p.butter) drawButter(c, p.x, p.y, R - 1, p.a); else drawDog(c, p.t, p.x, p.y, R, p.a);
+    }
+    c.globalAlpha = 1;
+    if (!this.calm) for (const p of g.pops) {
+      const k = Math.min(1, p.life / 0.22); c.globalAlpha = k;
+      if (p.butter) drawButter(c, p.x, p.y, R * (1.5 - k * 0.5), p.a); else drawDog(c, p.t, p.x, p.y, R * (1.35 - k * 0.35), p.a);
+    }
+    c.globalAlpha = 1; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+    const label = (s, x, y, size) => {
+      c.font = size + 'px "Mochiy Pop One", "M PLUS Rounded 1c", sans-serif';
+      c.lineWidth = 8; c.strokeStyle = '#1B2250'; c.strokeText(s, x, y); c.fillStyle = '#FFFFFF'; c.fillText(s, x, y);
+    };
+    if (g.chain.length > 1) {
+      c.strokeStyle = '#FFC93C'; c.lineWidth = 7; c.lineCap = 'round'; c.beginPath();
+      g.chain.forEach((p, i) => { if (i) c.lineTo(p.x, p.y); else c.moveTo(p.x, p.y); }); c.stroke();
+      const l = g.chain[g.chain.length - 1];
+      label(String(g.chain.length), Math.max(24, Math.min(W - 24, l.x)), Math.max(24, l.y - R - 20), 32);
+    }
+    for (const f of g.fx) label(f.text, f.x, f.y - (this.calm ? 0 : (0.9 - f.life) * 40), 26);
+    if (g.combo > 1) label(g.combo + 'コンボ', W / 2, 30, 20);
+    if (g.ending) label(g.closing ? '焼きあがり！' : 'おしまい！', W / 2, H / 2, 46);
+    if (g.lead > 0) label(g.lead > 0.5 ? 'よーい' : 'スタート', W / 2, H / 2, 46);
+  }
+
+  renderVals() {
+    const s = this.state, g = this.g, d = DOGS[s.mate], hot = !!g && g.fever > 0;
+    const ready = !!g && g.skill >= d.need, need = this.need();
+    const time = g ? Math.max(0, Math.ceil(g.time)) : 60;
+    return {
+      isTitle: s.screen === 'title', isPlay: s.screen === 'play', isResult: s.screen === 'result', paused: s.paused,
+      heroRef: this.heroRef, boardRef: this.boardRef, mateRef: this.mateRef, resultRef: this.resultRef,
+      dogs: DOGS.map((x, i) => ({ name: x.name, selected: i === s.mate, ref: this.dogRefs[i], ring: i === s.mate ? '#1B2250' : '#FFFFFF', bg: i === s.mate ? '#FFC93C' : '#FFFFFF', pick: () => this.setState({ mate: i }) })),
+      mateName: d.name, skillName: d.skill, skillText: d.text + '（' + d.name + 'を' + d.need + '個つなげると使える）',
+      start: this.start, home: this.home, togglePause: this.togglePause, useSkill: this.useSkill, shake: this.shake,
+      toggleSound: this.toggleSound, soundOn: s.sound, soundOff: !s.sound, soundText: s.sound ? '音を消す' : '音を出す', lastBonus: (g ? g.lastBonus : 0).toLocaleString('ja-JP'),
+      down: this.down, move: this.move, up: this.up,
+      scoreText: (g ? g.score : 0).toLocaleString('ja-JP'), timeText: String(time),
+      timeBg: g && g.freeze > 0 ? '#FFC93C' : (time <= 10 ? '#C93416' : '#FFFFFF'), timeInk: time <= 10 && !(g && g.freeze > 0) ? '#FFFFFF' : '#1B2250',
+      feverWidth: (g ? (hot ? g.fever / 8 : Math.min(1, g.gauge / need)) * 100 : 0) + '%',
+      feverText: hot ? 'オーブン全開！ スコア3倍' : 'オーブンの温度',
+      skillOff: !ready, skillBg: ready ? '#FFC93C' : '#FFFFFF', skillState: ready ? 'いま使える！' : 'あと' + Math.max(0, d.need - (g ? g.skill : 0)) + '個',
+      longest: g ? g.longest : 0, maxCombo: g ? g.maxCombo : 0, coins: g ? g.coins : 0,
+      bestText: s.newBest ? '自己ベスト更新！' : '自己ベスト ' + s.best.toLocaleString('ja-JP')
+    };
+  }
+}
+
+// ---- 起動 ----
+(() => {
+  const HOLE = /\{\{\s*([\w.]+)\s*\}\}/g, ONE = /^\{\{\s*([\w.]+)\s*\}\}$/;
+  const get = (path, v) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), v);
+  const fill = (text, v) => text.replace(HOLE, (m, p) => get(p, v));
+  // 部品を1度だけ作り、変わったところだけ書きかえる
+  function build(nodes, parent, before, v, scope) {
+    const ups = [], offs = [], made = [];
+    const put = (n) => { parent.insertBefore(n, before); made.push(n); };
+    const live = (read, write) => { let old = {}; const f = (x) => { const now = read(x); if (now !== old) { old = now; write(now); } }; f(v); ups.push(f); };
+    for (const n of nodes) {
+      if (n.nodeType === 3) {
+        const t = document.createTextNode(n.data); put(t);
+        if (n.data.includes('{{')) live((x) => fill(n.data, scope(x)), (s) => { t.data = s; });
+      } else if (n.nodeType === 1 && n.localName === 'sc-if') {
+        const mark = document.createComment(''); put(mark);
+        const key = n.getAttribute('value').match(ONE)[1]; let sub = null;
+        const f = (x) => {
+          const on = !!get(key, scope(x));
+          if (on && !sub) sub = build(n.childNodes, parent, mark, x, scope);
+          else if (!on && sub) { sub.remove(); sub = null; }
+          else if (sub) sub.update(x);
+        };
+        f(v); ups.push(f); offs.push(() => { if (sub) sub.remove(); });
+      } else if (n.nodeType === 1 && n.localName === 'sc-for') {
+        const mark = document.createComment(''); put(mark);
+        const key = n.getAttribute('list').match(ONE)[1], as = n.getAttribute('as');
+        get(key, scope(v)).forEach((_, i) => {
+          const sub = build(n.childNodes, parent, mark, v, (x) => { const o = scope(x); return { ...o, [as]: get(key, o)[i] }; });
+          ups.push(sub.update); offs.push(sub.remove);
+        });
+      } else if (n.nodeType === 1) {
+        const el = n.cloneNode(false); let ref = null;
+        for (const a of [...n.attributes]) {
+          if (!a.value.includes('{{')) continue;
+          const one = a.value.match(ONE), name = a.name;
+          if (one && name === 'ref') { el.removeAttribute(name); ref = get(one[1], scope(v)); }
+          else if (one && name.startsWith('on')) { el.removeAttribute(name); el.addEventListener(name.slice(2), (e) => get(one[1], scope(game.renderVals()))(e)); }
+          else if (one && name === 'disabled') live((x) => !!get(one[1], scope(x)), (b) => { el.disabled = b; });
+          else live((x) => fill(a.value, scope(x)), (s) => el.setAttribute(name, s));
+        }
+        put(el);
+        const sub = build(n.childNodes, el, null, v, scope); ups.push(sub.update); offs.push(sub.remove);
+        if (ref) { ref(el); offs.push(() => ref(null)); }
+      }
+    }
+    return { update: (x) => ups.forEach((f) => f(x)), remove: () => { offs.forEach((f) => f()); made.forEach((n) => n.remove()); } };
+  }
+
+  const app = document.getElementById('app'), game = new Component();
+  const view = build(document.getElementById('tpl').content.childNodes, app, null, game.renderVals(), (x) => x);
+  refresh = () => view.update(game.renderVals());
+  game.componentDidMount();
+
+  // 画面の大きさに合わせて拡大・縮小
+  const fit = () => {
+    const w = window.innerWidth, h = window.innerHeight, k = Math.min(w / 390, h / 844);
+    app.style.transform = 'translate(' + (w - 390 * k) / 2 + 'px,' + (h - 844 * k) / 2 + 'px) scale(' + k + ')';
+  };
+  fit(); window.addEventListener('resize', fit);
+  // 別の画面に切りかえたら自動で一時停止
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && game.state.screen === 'play' && !game.state.paused) game.togglePause();
+  });
+  app.addEventListener('contextmenu', (e) => e.preventDefault());
+})();
+</script>
+</body>
+</html>
