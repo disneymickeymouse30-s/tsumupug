@@ -11,11 +11,11 @@ feature,area,priority,original,clone,notes
 コインで相棒を入手・強化,progression,must,yes,yes,実装済み。レベル5まで
 1プレイごとの目標,progression,must,yes,yes,3×3のお題カードを実装済み
 消したときの手ごたえ(ボムの粒・揺れなど),feel,must,yes,yes,粒・揺れ・一瞬の停止・声かけを実装済み。original列は一般的な印象で未検証
-特殊ボム(時間・コイン・得点),core,should,yes,no,本作の盤面に合わせて発生数を下げる
+特殊ボム(時間・コイン・得点),core,should,yes,yes,7〜9個で出る3種を実装済み
 プレイ前アイテム,progression,should,yes,yes,種類を1つへらす(200枚)を実装済み
 はじめての人への遊び方案内,onboarding,should,yes,no,
 相棒ごとの自己ベスト,progression,should,yes,no,original列は未検証
-スキルの種類をふやす,core,should,yes,no,つなげ方が変わるタイプなど
+スキルの種類をふやす,core,should,yes,yes,ブルを「なかよしリンク」に変更済み
 期間限定イベント,live,could,yes,no,日付だけで切り替える週がわりのお題なら実現できる
 結果をシェアする画像,social,could,yes,no,original列は未検証
 BGM,feel,could,yes,no,original列は未検証。いまは効果音のみ
