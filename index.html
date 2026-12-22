@@ -52,12 +52,15 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#CFE3F
 <button type="button" onClick="{{ openCard }}" style="flex: 1; height: 52px; border: 0; border-radius: 18px; background: #1B2250; color: #FFFFFF; font-size: 16px; font-weight: 800">お題カード {{ cardCount }}/9</button>
 </div>
 <button type="button" onClick="{{ toggleItem }}" disabled="{{ itemOff }}" aria-pressed="{{ itemOn }}" style="height: 50px; flex: none; padding: 0 16px; border: 3px solid {{ itemRing }}; border-radius: 18px; background: {{ itemBg }}; color: #1B2250; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 800"><span>パンを1種類へらす</span><span>{{ itemText }}</span></button>
-<button type="button" onClick="{{ start }}" style="margin-top: auto; height: 64px; border: 0; border-radius: 32px; background: #FFC93C; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-size: 24px; box-shadow: 0 6px 0 #C98A00">焼きはじめる</button>
+<div style="margin-top: auto; display: flex; gap: 10px">
+<button type="button" onClick="{{ openMap }}" style="flex: 1; height: 64px; padding: 0; border: 0; border-radius: 32px; background: #FFC93C; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; box-shadow: 0 6px 0 #C98A00; font-size: 19px">配達マップ</button>
+<button type="button" onClick="{{ start }}" style="flex: 1; height: 64px; padding: 0; border: 0; border-radius: 32px; background: #FFC93C; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; box-shadow: 0 6px 0 #C98A00; font-size: 19px">焼きはじめる</button>
+</div>
 </div>
 </sc-if>
 
 <sc-if value="{{ isPlay }}" hint-placeholder-val="{{ false }}">
-<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 20px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 20px 16px 12px; display: flex; flex-direction: column; gap: 10px">
 <div style="height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
 <button type="button" onClick="{{ togglePause }}" aria-label="一時停止" style="width: 48px; height: 48px; flex: none; padding: 0; border: 0; border-radius: 16px; background: #FFFFFF; color: #1B2250; display: flex; align-items: center; justify-content: center">
 <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v14M14 3v14" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path></svg>
@@ -69,7 +72,8 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#CFE3F
 <div style="position: absolute; left: 0; top: 0; bottom: 0; width: {{ feverWidth }}; background: #FFC93C"></div>
 <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800">{{ feverText }}</div>
 </div>
-<canvas ref="{{ boardRef }}" role="img" aria-label="パンの天板。同じ顔を3つ以上なぞってつなげます" onPointerDown="{{ down }}" onPointerMove="{{ move }}" onPointerUp="{{ up }}" onPointerCancel="{{ up }}" style="width: 358px; height: 580px; display: block; border-radius: 28px; background: #2F4FC4; touch-action: none; cursor: pointer"></canvas>
+<sc-if value="{{ inStage }}" hint-placeholder-val="{{ false }}"><div style="height: 22px; flex: none; border-radius: 11px; background: {{ memoBg }}; color: {{ memoInk }}; text-align: center; font-size: 14px; line-height: 22px; font-weight: 800">{{ memoText }}</div></sc-if>
+<canvas ref="{{ boardRef }}" role="img" aria-label="パンの天板。同じ顔を3つ以上なぞってつなげます" onPointerDown="{{ down }}" onPointerMove="{{ move }}" onPointerUp="{{ up }}" onPointerCancel="{{ up }}" style="width: 358px; height: 580px; flex: none; display: block; border-radius: 28px; background: #2F4FC4; touch-action: none; cursor: pointer"></canvas>
 <div style="height: 84px; display: flex; align-items: center; gap: 12px">
 <button type="button" onClick="{{ useSkill }}" disabled="{{ skillOff }}" style="flex: 1; height: 72px; padding: 0 14px; border: 0; border-radius: 24px; background: {{ skillBg }}; color: #1B2250; display: flex; align-items: center; gap: 10px; text-align: left">
 <canvas ref="{{ mateRef }}" aria-hidden="true" style="width: 54px; height: 54px; flex: none; display: block"></canvas>
@@ -109,6 +113,67 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#CFE3F
 <button type="button" onClick="{{ start }}" style="height: 64px; border: 0; border-radius: 32px; background: #FFC93C; color: #1B2250; font-family: 'Mochiy Pop One', sans-serif; font-size: 24px; box-shadow: 0 6px 0 #C98A00">もう一回</button>
 <button type="button" onClick="{{ home }}" style="height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">相棒をえらびなおす</button>
 </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isMap }}" hint-placeholder-val="{{ false }}">
+<div style="width: 390px; height: 844px; position: relative">
+<canvas ref="{{ mapRef }}" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; display: block"></canvas>
+<div style="position: absolute; left: 24px; right: 24px; top: 36px; display: flex; align-items: center; justify-content: space-between"><h1 style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 26px; line-height: 1.3">第1章 商店街</h1><span style="font-size: 18px; font-weight: 800">★ {{ starSum }}/18</span></div>
+<sc-for list="{{ stops }}" as="stop" hint-placeholder-count="6">
+<button type="button" onClick="{{ stop.open }}" disabled="{{ stop.off }}" aria-label="{{ stop.label }}" style="position: absolute; left: {{ stop.left }}; top: {{ stop.top }}; width: 72px; height: 72px; padding: 0; border: 5px solid {{ stop.ring }}; border-radius: 36px; background: {{ stop.bg }}; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 26px">{{ stop.no }}</button>
+<div aria-hidden="true" style="position: absolute; left: {{ stop.textLeft }}; top: {{ stop.textTop }}; width: 132px; text-align: center; font-size: 14px; line-height: 1.35; font-weight: 800; pointer-events: none"><div>{{ stop.name }}</div><div style="font-size: 18px; color: #A86400">{{ stop.stars }}</div></div>
+</sc-for>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 28px; display: flex; gap: 10px">
+<button type="button" onClick="{{ home }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">もどる</button>
+<button type="button" onClick="{{ replayStory }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">お話をよむ</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isStory }}" hint-placeholder-val="{{ false }}">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 40px 24px 28px; display: flex; flex-direction: column; gap: 14px">
+<button type="button" onClick="{{ skipStory }}" style="align-self: flex-end; width: 96px; height: 48px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800; font-size: 16px">とばす</button>
+<canvas ref="{{ storyRef }}" aria-hidden="true" style="width: 342px; height: 360px; flex: none; display: block; border-radius: 28px"></canvas>
+<div aria-live="polite" style="background: #FFFFFF; border-radius: 24px; padding: 18px 20px; min-height: 132px"><div style="font-size: 16px; font-weight: 800; color: #2F4FC4">{{ talkName }}</div><div style="margin-top: 6px; font-size: 19px; line-height: 1.6; white-space: pre-line">{{ talkText }}</div></div>
+<button type="button" onClick="{{ nextTalk }}" style="margin-top: auto; height: 64px; flex: none; border: 0; border-radius: 32px; background: #FFC93C; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; box-shadow: 0 6px 0 #C98A00; font-size: 22px">{{ talkNext }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isStage }}" hint-placeholder-val="{{ false }}">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 40px 24px 28px; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.3">{{ stageName }}</h1>
+<div style="background: #FFFFFF; border-radius: 24px; padding: 16px 18px; font-size: 17px; line-height: 1.6; white-space: pre-line">{{ stageTalk }}</div>
+<div style="background: #FFFFFF; border-radius: 24px; padding: 6px 18px">
+<sc-for list="{{ marks }}" as="mark" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 46px; font-size: 16px; font-weight: 800"><span aria-label="{{ mark.label }}" style="font-size: 26px; line-height: 1; color: {{ mark.ink }}">{{ mark.star }}</span><span>{{ mark.text }}</span></div>
+</sc-for>
+</div>
+<h2 style="margin: 4px 0 0; font-size: 16px; line-height: 1.4; font-weight: 800">いっしょに行く相棒</h2>
+<div style="display: flex; gap: 8px; justify-content: space-between">
+<sc-for list="{{ dogs }}" as="dog" hint-placeholder-count="5">
+<button type="button" onClick="{{ dog.pick }}" aria-label="{{ dog.label }}" aria-pressed="{{ dog.selected }}" style="width: 62px; height: 62px; padding: 0; border: 3px solid {{ dog.ring }}; border-radius: 20px; background: {{ dog.bg }}; display: flex; align-items: center; justify-content: center"><canvas ref="{{ dog.ref }}" aria-hidden="true" style="width: 52px; height: 52px; display: block; opacity: {{ dog.fade }}"></canvas></button>
+</sc-for>
+</div>
+<div style="font-size: 14px; line-height: 1.5">{{ mateName }}：{{ skillName }}<br>{{ skillText }}</div>
+<button type="button" onClick="{{ goStage }}" style="margin-top: auto; height: 64px; flex: none; border: 0; border-radius: 32px; background: #FFC93C; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; box-shadow: 0 6px 0 #C98A00; font-size: 24px">出発！</button>
+<button type="button" onClick="{{ openMap }}" style="height: 56px; flex: none; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">マップにもどる</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 40px 24px 28px; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 36px; line-height: 1.3; text-align: center">{{ doneTitle }}</h1>
+<canvas ref="{{ resultRef }}" aria-hidden="true" style="width: 84px; height: 84px; flex: none; align-self: center; display: block"></canvas>
+<div style="text-align: center; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 48px; line-height: 1.2">{{ scoreText }}</div>
+<div style="background: #FFFFFF; border-radius: 24px; padding: 6px 18px">
+<sc-for list="{{ marks }}" as="mark" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 46px; font-size: 16px; font-weight: 800"><span aria-label="{{ mark.label }}" style="font-size: 26px; line-height: 1; color: {{ mark.ink }}">{{ mark.star }}</span><span>{{ mark.text }}</span></div>
+</sc-for>
+</div>
+<div style="background: #FFFFFF; border-radius: 24px; padding: 14px 20px; font-size: 16px; line-height: 1.8"><div>{{ doneMemo }}</div><div>コイン +{{ coins }}枚{{ starPay }}（いま{{ purse }}枚）</div><div>{{ doneNews }}</div></div>
+<button type="button" onClick="{{ doneGo }}" style="margin-top: auto; height: 64px; flex: none; border: 0; border-radius: 32px; background: #FFC93C; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; box-shadow: 0 6px 0 #C98A00; font-size: 24px">{{ doneGoText }}</button>
+<div style="display: flex; gap: 10px"><sc-if value="{{ doneOk }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ goStage }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">もう一回</button></sc-if><button type="button" onClick="{{ openMap }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">マップへ</button></div>
 </div>
 </sc-if>
 
@@ -179,6 +244,55 @@ const GOALS = {
   butter: { goal: [10, 20, 30, 40, 60], sum: true, text: (n) => 'あわせて\nバター' + n + '個\nはじく' }
 };
 const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+// ---- 配達マップ ----
+// need: クリア条件（全部みたすと星1）、pts: 星2の点、plus: 星3の条件
+const STAGES = [
+  { name: 'はじめての配達', talk: 'となりの本屋さんが、おなかを\nすかせて待っているよ。', need: [{ k: 'breads', n: 100 }], pts: 25000, plus: { text: '5個つなげる', ok: (g) => g.longest >= 5 }, x: 92, y: 672 },
+  { name: '八百屋さん', talk: '「パグの顔のパンが\nいちばん好きなの！」', need: [{ k: 'face', t: 0, n: 20 }], pts: 30000, plus: { text: '25コンボする', ok: (g) => g.maxCombo >= 25 }, x: 286, y: 588 },
+  { name: '花屋さん', talk: '「バターのいいかおりが\nするパンを くださいな」', need: [{ k: 'butters', n: 1 }], pts: 35000, plus: { text: '7個つなげる', ok: (g) => g.longest >= 7 }, x: 104, y: 494 },
+  { name: '魚屋さん', talk: '「しばの元気な顔を見ると\n力が出るんだ！」', need: [{ k: 'face', t: 2, n: 25 }], pts: 45000, plus: { text: 'スキルを使わずに配達する', ok: (g) => g.uses === 0 }, x: 286, y: 404 },
+  { name: '時計屋さん', talk: '「3時のおやつに 間にあうかな？\nオーブン全開で たのむよ」', need: [{ k: 'fevers', n: 2 }], pts: 60000, plus: { text: 'バターを5個はじく', ok: (g) => g.butters >= 5 }, x: 104, y: 312 },
+  { name: '大きな注文', talk: '町のみんなから 注文がきた！\n商店街さいごの お届けだよ。', need: [{ k: 'breads', n: 140 }, { k: 'face', t: 2, n: 25 }], pts: 80000, plus: { text: 'バターを8個はじく', ok: (g) => g.butters >= 8 }, x: 270, y: 208 }
+];
+const STAR_PAY = 50, CHAPTER_PAY = 300, FRIEND_PRICE = 150;
+const TALKS = {
+  intro: [[0, 'おじいちゃんの パン屋さん、\nきょうから ぼくが やるんだ！'], [2, 'いいにおい！ 配達なら まかせて。\n足には 自信が あるんだ'], [0, '町のみんなに パンを届けたら\n「パンまつり」に 出られるかな？'], [2, 'まずは 商店街から。\nいっしょに がんばろう！']],
+  end: [[2, '商店街の 注文、\nぜんぶ 届けたよ！'], [0, 'お店に 旗を かざってもらったんだ。\nみんな ありがとう！'], [3, 'あの…… 雪の丘にも\nパンを 届けて くれますか？'], [0, 'もちろん！\nつぎは 雪の丘へ 出発だ！']]
+};
+const needGot = (g, p) => (p.k === 'face' ? g.face[p.t] : g[p.k]);
+const needText = (p) => ({ breads: 'パンを' + p.n + '個消す', butters: 'バターを' + p.n + '個はじく', fevers: 'オーブン全開を' + p.n + '回' })[p.k] || DOGS[p.t].name + 'を' + p.n + '個消す';
+const needName = (p) => ({ breads: 'パン', butters: 'バター', fevers: 'オーブン全開' })[p.k] || DOGS[p.t].name;
+const needMet = (g, st) => st.need.every((p) => needGot(g, p) >= p.n);
+// 星はビットで持つ（1=クリア、2=点、4=追加の条件）
+const starsOf = (g, st) => (needMet(g, st) ? 1 + (g.score >= st.pts ? 2 : 0) + (st.plus.ok(g) ? 4 : 0) : 0);
+const starCount = (bits) => (bits & 1) + (bits >> 1 & 1) + (bits >> 2 & 1);
+
+function drawFlags(c, w, y) {
+  c.strokeStyle = '#FFFFFF'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, y); c.quadraticCurveTo(w / 2, y + 14, w, y); c.stroke();
+  for (let i = 0; i < 12; i++) {
+    const x = (i + 0.5) * w / 12, d = y + 14 * 2 * (x / w) * (1 - x / w);
+    c.beginPath(); c.moveTo(x - 9, d); c.lineTo(x + 9, d); c.lineTo(x, d + 17); c.closePath(); c.fillStyle = ['#FFC93C', '#E2472A', '#FFFFFF'][i % 3]; c.fill();
+  }
+}
+function drawShop(c, x, y, color) {
+  c.fillStyle = '#FFFFFF'; c.beginPath(); c.roundRect(x - 36, y - 26, 72, 58, 8); c.fill();
+  c.fillStyle = '#2F4FC4'; c.fillRect(x - 27, y + 2, 24, 18); c.fillStyle = '#C9924A'; c.fillRect(x + 7, y, 19, 32);
+  for (let i = 0; i < 6; i++) { c.fillStyle = i % 2 ? '#FFFFFF' : color; c.beginPath(); c.roundRect(x - 42 + i * 14, y - 32, 14, 24, [0, 0, 7, 7]); c.fill(); }
+}
+function drawMap(c, next) {
+  c.fillStyle = '#BFE3B4'; c.fillRect(0, 0, 390, 844);
+  c.fillStyle = '#CFE3FF'; c.fillRect(0, 0, 390, 108); ell(c, 90, 118, 150, 34, '#A9D69C'); ell(c, 310, 120, 170, 40, '#B4DDA8');
+  const road = () => {
+    c.beginPath(); c.moveTo(195, 850); let px = 195, py = 790;
+    [...STAGES, { x: 170, y: 122 }].forEach((p) => { c.bezierCurveTo(px, (py + p.y) / 2, p.x, (py + p.y) / 2, p.x, p.y); px = p.x; py = p.y; });
+    c.stroke();
+  };
+  c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = '#E3C68F'; c.lineWidth = 40; road(); c.strokeStyle = '#FFF3DF'; c.lineWidth = 32; road();
+  const colors = ['#2F4FC4', '#3E9B57', '#F2789F', '#3AA6C9', '#8A62C9', '#E2472A'];
+  STAGES.forEach((p, i) => drawShop(c, p.x < 195 ? 236 : 154, p.y - 6, colors[i]));
+  if (next < STAGES.length) drawDog(c, 0, STAGES[next].x + (STAGES[next].x < 195 ? -52 : 54), STAGES[next].y - 20, 21, 0);
+}
+
 function newCard(no, mates) {
   const keys = Object.keys(GOALS);
   for (let i = keys.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [keys[i], keys[j]] = [keys[j], keys[i]]; }
@@ -198,7 +312,9 @@ function loadSave(best) {
   let card = d && d.card;
   const good = card && Array.isArray(card.cells) && card.cells.length === 9 && card.cells.every((c) => c && Object.hasOwn(GOALS, c.k)) && DOGS[card.mate];
   card = good ? { no: num(card.no, 9999), mate: card.mate, cells: card.cells.map((c) => ({ k: c.k, p: num(c.p, 1e9) })), lines: Array.isArray(card.lines) ? card.lines : [], full: !!card.full } : newCard(0, mates);
-  return { coins: num(d && d.coins, 9999999), mates, card };
+  const m = (d && d.map) || {}, st = Array.isArray(m.stars) ? m.stars : [];
+  const map = { stars: STAGES.map((x, i) => num(st[i], 7)), intro: m.intro === true, end: m.end === true };
+  return { coins: num(d && d.coins, 9999999), mates, card, map };
 }
 
 // 長くつなげたときの声かけ（長い順）
@@ -282,7 +398,7 @@ function prep(el, w, h) {
 }
 
 class Component extends DCLogic {
-  state = { screen: 'title', mate: 0, paused: false, hud: 0, best: 0, newBest: false, sound: true, item: false, from: 'title', news: null };
+  state = { screen: 'title', mate: 0, paused: false, hud: 0, best: 0, newBest: false, sound: true, item: false, from: 'title', news: null, stage: 0, talk: 'intro', line: 0, gain: 0 };
   save = loadSave(0);
   g = null; raf = 0; board = null; calm = false;
 
@@ -298,6 +414,7 @@ class Component extends DCLogic {
         drawDog(c, order[i % order.length], x, y, 32, ((i * 7) % 5 - 2) * 0.09); i++;
       }
     }
+    if (this.save.map.end) drawFlags(c, 342, 0);
   };
   dogRefs = DOGS.map((d, t) => (el) => { if (el) drawDog(prep(el, 52, 52), t, 26, 27, 23, 0); });
   mateRef = (el) => { if (el) drawDog(prep(el, 54, 54), this.state.mate, 27, 28, 24, 0); };
@@ -316,6 +433,41 @@ class Component extends DCLogic {
     if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onMq);
   }
 
+  // --- 配達マップ
+  nextStop() { const i = this.save.map.stars.findIndex((b) => !(b & 1)); return i < 0 ? STAGES.length : i; }
+  openMap = () => {
+    cancelAnimationFrame(this.raf); this.g = null;
+    const m = this.save.map;
+    if (!m.intro) this.tell('intro');
+    else if (this.nextStop() === STAGES.length && !m.end) this.tell('end');
+    else this.setState({ screen: 'map', paused: false });
+  };
+  tell(talk) { this.setState({ screen: 'story', talk, line: 0, paused: false }); this.drawTalk(); }
+  replayStory = () => this.tell(this.save.map.end ? 'end' : 'intro');
+  nextTalk = () => {
+    if (this.state.line + 1 >= TALKS[this.state.talk].length) { this.endTalk(); return; }
+    this.wake(); this.tone(this.note(this.state.line + 2), 0, 0.15, 0.08);
+    this.setState((s) => ({ line: s.line + 1 })); this.drawTalk();
+  };
+  endTalk = () => {
+    const m = this.save.map, k = this.state.talk;
+    if (!m[k]) { m[k] = true; if (k === 'end') this.save.coins += CHAPTER_PAY; this.store(); }
+    this.setState({ screen: 'map' });
+  };
+  storyRef = (el) => { this.storyEl = el; this.drawTalk(); };
+  mapRef = (el) => { if (el) drawMap(prep(el, 390, 844), this.nextStop()); };
+  drawTalk() {
+    if (!this.storyEl) return;
+    const c = prep(this.storyEl, 342, 360), who = TALKS[this.state.talk][this.state.line][0], snow = who === 3;
+    c.fillStyle = snow ? '#8FB4E8' : '#FFE0A8'; c.fillRect(0, 0, 342, 360);
+    if (snow) { ell(c, 60, 330, 190, 80, '#FFFFFF'); ell(c, 290, 340, 180, 90, '#EDF3FF'); }
+    else { drawShop(c, 62, 226, '#E2472A'); drawShop(c, 282, 226, '#2F4FC4'); c.fillStyle = '#E3C68F'; c.fillRect(0, 258, 342, 102); }
+    if (this.state.talk === 'end') drawFlags(c, 342, 26);
+    ell(c, 171, 316, 88, 14, 'rgba(27,34,80,0.18)'); drawDog(c, who, 171, 214, 98, 0);
+  }
+  openStage(i) { this.setState({ screen: 'stage', stage: i }); }
+  goStage = () => this.begin(this.state.stage);
+
   store() { try { localStorage.setItem('koropug-save', JSON.stringify(this.save)); } catch (e) {} }
   level(m) { return Math.max(1, this.save.mates[m]); }
   skillNeed(m) { return DOGS[m].need - (this.level(m) - 1); }
@@ -325,7 +477,7 @@ class Component extends DCLogic {
     if (m === WILD) return DOGS[m].text.replace('5秒', this.linkTime() + '秒');
     return m === 3 && this.level(m) > 4 ? DOGS[m].text.replace('3個', '4個') : DOGS[m].text;
   }
-  price(m) { const lv = this.save.mates[m]; return lv === 0 ? DOGS[m].price : (lv > GROW.length ? null : GROW[lv - 1]); }
+  price(m) { const lv = this.save.mates[m]; return lv === 0 ? (m === 2 && this.save.map.intro ? FRIEND_PRICE : DOGS[m].price) : (lv > GROW.length ? null : GROW[lv - 1]); }
   buy(m) {
     const cost = this.price(m);
     if (cost === null || this.save.coins < cost) return;
@@ -357,14 +509,16 @@ class Component extends DCLogic {
     const t = (this.state.mate + Math.floor(Math.random() * kinds)) % 5;
     return { t, butter: false, bk: 0, x: R + Math.random() * (W - 2 * R), y: -R - i * 13 - Math.random() * 20, vx: 0, vy: 0, a: (Math.random() - 0.5) * 0.7, dead: false };
   }
-  start = () => {
+  start = () => this.begin(null);
+  // stage が null ならふつうの60秒、数字なら配達マップのマス
+  begin(stage) {
     cancelAnimationFrame(this.raf);
     this.wake();
-    const less = this.state.item && this.save.coins >= ITEM_PRICE;
+    const less = stage === null && this.state.item && this.save.coins >= ITEM_PRICE;
     if (less) this.save.coins -= ITEM_PRICE;
     if (this.save.card.full) this.save.card = newCard(this.save.card.no + 1, this.save.mates);
     this.store();
-    const g = { less, link: 0, breads: 0, butters: 0, multi: 0, b: [], chain: [], fx: [], pops: [], score: 0, coins: 0, time: this.props.seconds ?? 60, lead: 1.4, gauge: 0, fever: 0, skill: 0, combo: 0, comboT: 0, maxCombo: 0, longest: 0, freeze: 0, last: 0, tick: 0, acc: 0, ptr: null, fevers: 0, idle: 0, look: 0, hint: null, stuck: 0, ending: false, endT: 0, lastBonus: 0, bits: [], quake: 0, stop: 0, shakeT: 0, jam: 0, beep: 11, tosses: 0, tossT: 0 };
+    const g = { stage, cleared: false, face: [0, 0, 0, 0, 0], uses: 0, less, link: 0, breads: 0, butters: 0, multi: 0, b: [], chain: [], fx: [], pops: [], score: 0, coins: 0, time: this.props.seconds ?? 60, lead: 1.4, gauge: 0, fever: 0, skill: 0, combo: 0, comboT: 0, maxCombo: 0, longest: 0, freeze: 0, last: 0, tick: 0, acc: 0, ptr: null, fevers: 0, idle: 0, look: 0, hint: null, stuck: 0, ending: false, endT: 0, lastBonus: 0, bits: [], quake: 0, stop: 0, shakeT: 0, jam: 0, beep: 11, tosses: 0, tossT: 0 };
     this.g = g;
     // 最初は互いちがいに並べて落とす（上で詰まらないように）
     for (let i = 0; i < COUNT; i++) {
@@ -374,7 +528,7 @@ class Component extends DCLogic {
     }
     this.setState({ screen: 'play', paused: false, item: false, news: null });
     this.raf = requestAnimationFrame(this.loop);
-  };
+  }
   home = () => { cancelAnimationFrame(this.raf); this.g = null; this.setState({ screen: 'title', paused: false }); };
   togglePause = () => {
     if (!this.g) return;
@@ -386,12 +540,18 @@ class Component extends DCLogic {
     if (isBest) { try { localStorage.setItem('koropug-best', String(g.score)); } catch (e) {} }
     const news = this.score();
     if (news.goals.length) this.fanfare();
-    this.setState({ news, screen: 'result', newBest: isBest, best: isBest ? g.score : this.state.best });
+    let gain = 0;
+    if (g.stage !== null) {
+      const got = starsOf(g, STAGES[g.stage]), had = this.save.map.stars[g.stage];
+      gain = starCount(got & ~had) * STAR_PAY; g.stars = got;
+      this.save.map.stars[g.stage] = had | got; this.save.coins += gain; this.store();
+    }
+    this.setState({ news, gain, screen: g.stage === null ? 'result' : 'done', newBest: isBest, best: isBest ? g.score : this.state.best });
   }
 
   loop = (now) => {
     const g = this.g;
-    if (!g || this.state.screen === 'result') return;
+    if (!g || this.state.screen !== 'play') return;
     this.raf = requestAnimationFrame(this.loop);
     if (this.state.paused || this.state.screen !== 'play') { g.last = 0; return; }
     const dt = g.last ? Math.min(0.05, (now - g.last) / 1000) : 0.016;
@@ -427,6 +587,10 @@ class Component extends DCLogic {
     g.shakeT = Math.max(0, g.shakeT - dt);
     this.toss(dt);
     this.unjam(dt);
+    if (g.stage !== null && !g.cleared && needMet(g, STAGES[g.stage])) {
+      g.cleared = true; this.fanfare(); g.fx = g.fx.filter((f) => !f.cheer);
+      g.fx.push({ x: W / 2, y: 190, text: '配達クリア！', life: 1.3, size: 40 });
+    }
     if (g.fever > 0) { g.fever -= dt; if (g.fever <= 0) g.gauge = 0; }
     else g.gauge = Math.max(0, g.gauge - dt * 0.8);
     // フィーバー中はコンボが切れない
@@ -615,7 +779,7 @@ class Component extends DCLogic {
   clear(list, spot, chainLen, bySkill, mul) {
     const g = this.g, n = list.filter((p) => !p.butter).length;
     if (!list.length) return;
-    g.breads += n; g.idle = 0; g.hint = null; g.combo += 1; g.comboT = 3; g.maxCombo = Math.max(g.maxCombo, g.combo);
+    g.breads += n; list.forEach((p) => { if (!p.butter) g.face[p.t] += 1; }); g.idle = 0; g.hint = null; g.combo += 1; g.comboT = 3; g.maxCombo = Math.max(g.maxCombo, g.combo);
     const bonus = chainLen > 3 ? (chainLen - 3) ** 2 * 60 : 0;
     const gain = Math.round((n * 100 + bonus) * (1 + Math.min(50, g.combo - 1) * 0.02) * (g.fever > 0 ? 3 : 1) * (mul || 1));
     g.score += gain;
@@ -645,7 +809,7 @@ class Component extends DCLogic {
   useSkill = () => {
     const g = this.g, m = this.state.mate;
     if (!g || this.state.paused || g.lead > 0 || g.ending || g.skill < this.skillNeed(m)) return;
-    g.skill = 0; g.chain = [];
+    g.skill = 0; g.uses += 1; g.chain = [];
     const mid = { x: W / 2, y: H * 0.55 }, up = this.level(m) - 1;
     if (m === 1) { g.freeze = 3; g.fx.push({ x: W / 2, y: H / 2, text: '3秒おやすみ', life: 1.4 }); this.fanfare(); return; }
     if (m === 3) { (up >= 4 ? [-114, -38, 38, 114] : [-76, 0, 76]).forEach((d) => this.addButter({ x: W / 2 + d, y: H * 0.5 })); this.fanfare(); return; }
@@ -713,7 +877,7 @@ class Component extends DCLogic {
     const lv = this.save.mates[i], cost = this.price(i), short = cost !== null && this.save.coins < cost, off = cost === null || short;
     return {
       label: DOGS[i].name + (lv ? '' : '（まだ迎えていない）'), fade: lv ? '1' : '0.35', level: lv ? 'レベル' + lv : '', text: this.skillText(i), need: this.skillNeed(i),
-      buyOff: off, buyBg: off ? '#E3EAF7' : '#FFC93C', buyTop: cost === null ? 'レベル' : (lv ? 'そだてる' : 'むかえる'), buyText: cost === null ? 'さいだい' : cost.toLocaleString('ja-JP') + '枚'
+      buyOff: off, buyBg: off ? '#E3EAF7' : '#FFC93C', buyTop: cost === null ? 'レベル' : (lv ? 'そだてる' : (cost < DOGS[i].price ? '友だち価格' : 'むかえる')), buyText: cost === null ? 'さいだい' : cost.toLocaleString('ja-JP') + '枚'
     };
   }
   cardView() {
@@ -731,6 +895,30 @@ class Component extends DCLogic {
     };
   }
 
+  mapView() {
+    const s = this.state, g = this.g, m = this.save.map, st = STAGES[s.stage], next = this.nextStop();
+    const inStage = !!g && g.stage !== null, done = s.screen === 'done' && inStage, bits = done ? g.stars : m.stars[s.stage];
+    const last = s.stage === STAGES.length - 1, ok = done && (bits & 1), line = TALKS[s.talk][s.line];
+    const memo = inStage ? STAGES[g.stage].need.map((p) => needName(p) + ' ' + Math.min(p.n, needGot(g, p)) + '/' + p.n).join('　') : '';
+    return {
+      isMap: s.screen === 'map', isStory: s.screen === 'story', isStage: s.screen === 'stage', isDone: s.screen === 'done',
+      openMap: this.openMap, replayStory: this.replayStory, nextTalk: this.nextTalk, skipStory: this.endTalk, goStage: this.goStage,
+      mapRef: this.mapRef, storyRef: this.storyRef, starSum: m.stars.reduce((a, b) => a + starCount(b), 0),
+      stops: STAGES.map((x, i) => {
+        const b = m.stars[i], off = i > next, n = starCount(b), left = x.x < 195;
+        return { no: off ? '？' : i + 1, off, name: x.name, stars: '★'.repeat(n) + '☆'.repeat(3 - n), open: () => this.openStage(i), label: (i + 1) + '、' + x.name + (off ? '、まだ行けない' : '、星' + n + 'こ'),
+          left: x.x - 36 + 'px', top: x.y - 36 + 'px', textLeft: (left ? 4 : 254) + 'px', textTop: x.y + 38 + 'px', bg: off ? '#D5DCE8' : (b & 1 ? '#FFC93C' : '#FFFFFF'), ring: i === next ? '#E2472A' : '#FFFFFF' };
+      }),
+      talkName: DOGS[line[0]].name, talkText: line[1], talkNext: s.line + 1 >= TALKS[s.talk].length ? 'マップへ' : 'つぎへ',
+      stageName: (s.stage + 1) + '. ' + st.name, stageTalk: st.talk,
+      marks: [st.need.map(needText).join('、'), st.pts.toLocaleString('ja-JP') + '点とる', st.plus.text].map((text, i) => { const on = bits >> i & 1; return { text, star: on ? '★' : '☆', ink: on ? '#C98A00' : '#6B7390', label: on ? 'できた' : 'まだ' }; }),
+      inStage, memoText: (inStage && g.cleared ? 'クリア！ 星をねらおう　' : 'お届け　') + (inStage && g.cleared ? '' : memo), memoBg: inStage && g.cleared ? '#FFC93C' : '#1B2250', memoInk: inStage && g.cleared ? '#1B2250' : '#FFFFFF',
+      doneOk: !!ok, doneTitle: ok ? '配達できた！' : 'もうすこし！', doneMemo: memo, starPay: s.gain ? '、星のごほうび +' + s.gain + '枚' : '',
+      doneNews: s.news && s.news.goals.length ? 'お題カードも' + s.news.goals.length + 'つできた！' + (s.news.pay ? ' +' + s.news.pay + '枚' : '') : (s.newBest ? '自己ベスト更新！' : ''),
+      doneGo: ok ? (last ? this.openMap : () => this.openStage(s.stage + 1)) : this.goStage, doneGoText: ok ? (last ? (m.end ? 'マップへ' : 'お話のつづき') : 'つぎの配達へ') : 'もう一回'
+    };
+  }
+
   renderVals() {
     const s = this.state, g = this.g, d = DOGS[s.mate], dNeed = this.skillNeed(s.mate), hot = !!g && g.fever > 0;
     const ready = !!g && g.skill >= dNeed, need = this.need();
@@ -741,7 +929,7 @@ class Component extends DCLogic {
       dogs: DOGS.map((x, i) => ({ name: x.name, selected: i === s.mate, ref: this.dogRefs[i], ring: i === s.mate ? '#1B2250' : '#FFFFFF', bg: i === s.mate ? '#FFC93C' : '#FFFFFF', pick: () => this.pick(i), buy: () => this.buy(i), ...this.shop(i) })),
       isRoom: s.screen === 'room', isCard: s.screen === 'card', purse: this.save.coins.toLocaleString('ja-JP'),
       openRoom: () => this.open('room'), openCard: () => this.open('card'), back: this.back,
-      ...this.cardView(), toggleItem: this.toggleItem,
+      ...this.mapView(), ...this.cardView(), toggleItem: this.toggleItem,
       mateName: d.name, skillName: d.skill, skillText: this.skillText(s.mate) + '（' + d.name + 'を' + dNeed + '個つなげると使える）',
       start: this.start, home: this.home, togglePause: this.togglePause, useSkill: this.useSkill, shake: this.shake,
       toggleSound: this.toggleSound, soundOn: s.sound, soundOff: !s.sound, soundText: s.sound ? '音を消す' : '音を出す', lastBonus: (g ? g.lastBonus : 0).toLocaleString('ja-JP'),
