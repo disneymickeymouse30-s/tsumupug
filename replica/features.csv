@@ -1,0 +1,26 @@
+feature,area,priority,original,clone,notes
+同じ顔を3個以上なぞって消す,core,must,yes,yes,
+長いチェーンほど高得点,core,must,yes,yes,
+長いチェーンでボム発生,core,must,yes,yes,本家7個以上・本作6個以上でバター
+ボムの連鎖,core,must,yes,yes,
+フィーバー,core,must,yes,yes,本家10秒/+5秒(Wikipedia)・本作8秒/+3秒
+フィーバー中はコンボが切れない,core,must,yes,no,本作は常に3秒で切れる
+相棒とスキル,core,must,yes,yes,5匹
+まぜるボタンが安定して動く,core,must,yes,no,不具合B1
+コインが貯まって残る,progression,must,yes,no,結果画面に出るだけで保存されない
+コインで相棒を入手・強化,progression,must,yes,no,本作は最初から全員使える
+1プレイごとの目標,progression,must,yes,no,ビンゴ型ミッションが参考
+消したときの手ごたえ(ボムの粒・揺れなど),feel,must,yes,no,original列は一般的な印象で未検証
+特殊ボム(時間・コイン・得点),core,should,yes,no,本作の盤面に合わせて発生数を下げる
+プレイ前アイテム,progression,should,yes,no,種類を1つへらす など
+はじめての人への遊び方案内,onboarding,should,yes,no,
+相棒ごとの自己ベスト,progression,should,yes,no,original列は未検証
+スキルの種類をふやす,core,should,yes,no,つなげ方が変わるタイプなど
+期間限定イベント,live,could,yes,no,日付だけで切り替える週がわりのお題なら実現できる
+結果をシェアする画像,social,could,yes,no,original列は未検証
+BGM,feel,could,yes,no,original列は未検証。いまは効果音のみ
+見分けやすい表示モード,accessibility,could,no,no,本家レビューの不満点。差別化になる
+ハート(プレイ回数制限),live,could,yes,skip,面白さを下げるため入れない
+有料ガチャ・動画広告,live,could,yes,skip,レビューに不満がある。入れない
+フレンドとのハート送り,social,could,yes,skip,LINEの友だち網が前提
+ディズニーのキャラクター・名称・音・画像,content,could,yes,skip,権利物。使わない
