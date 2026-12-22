@@ -119,14 +119,15 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#CFE3F
 <sc-if value="{{ isMap }}" hint-placeholder-val="{{ false }}">
 <div style="width: 390px; height: 844px; position: relative">
 <canvas ref="{{ mapRef }}" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; display: block"></canvas>
-<div style="position: absolute; left: 24px; right: 24px; top: 36px; display: flex; align-items: center; justify-content: space-between"><h1 style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 26px; line-height: 1.3">第1章 商店街</h1><span style="font-size: 18px; font-weight: 800">★ {{ starSum }}/18</span></div>
+<div style="position: absolute; left: 24px; right: 24px; top: 36px; display: flex; align-items: center; justify-content: space-between"><h1 style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 26px; line-height: 1.3">{{ chapName }}</h1><span style="font-size: 18px; font-weight: 800">★ {{ starSum }}/18</span></div>
 <sc-for list="{{ stops }}" as="stop" hint-placeholder-count="6">
 <button type="button" onClick="{{ stop.open }}" disabled="{{ stop.off }}" aria-label="{{ stop.label }}" style="position: absolute; left: {{ stop.left }}; top: {{ stop.top }}; width: 72px; height: 72px; padding: 0; border: 5px solid {{ stop.ring }}; border-radius: 36px; background: {{ stop.bg }}; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 26px">{{ stop.no }}</button>
 <div aria-hidden="true" style="position: absolute; left: {{ stop.textLeft }}; top: {{ stop.textTop }}; width: 132px; text-align: center; font-size: 14px; line-height: 1.35; font-weight: 800; pointer-events: none"><div>{{ stop.name }}</div><div style="font-size: 18px; color: #A86400">{{ stop.stars }}</div></div>
 </sc-for>
 <div style="position: absolute; left: 24px; right: 24px; bottom: 28px; display: flex; gap: 10px">
-<button type="button" onClick="{{ home }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">もどる</button>
-<button type="button" onClick="{{ replayStory }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">お話をよむ</button>
+<button type="button" onClick="{{ home }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800; font-size: 16px; padding: 0">もどる</button>
+<button type="button" onClick="{{ replayStory }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800; font-size: 16px; padding: 0">お話をよむ</button>
+<button type="button" onClick="{{ otherMap }}" disabled="{{ otherOff }}" style="flex: 1; height: 56px; padding: 0; border: 0; border-radius: 28px; background: {{ otherBg }}; color: {{ otherInk }}; font-size: 16px; font-weight: 800">{{ otherName }}</button>
 </div>
 </div>
 </sc-if>
@@ -157,7 +158,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#CFE3F
 </div>
 <div style="font-size: 14px; line-height: 1.5">{{ mateName }}：{{ skillName }}<br>{{ skillText }}</div>
 <button type="button" onClick="{{ goStage }}" style="margin-top: auto; height: 64px; flex: none; border: 0; border-radius: 32px; background: #FFC93C; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; box-shadow: 0 6px 0 #C98A00; font-size: 24px">出発！</button>
-<button type="button" onClick="{{ openMap }}" style="height: 56px; flex: none; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">マップにもどる</button>
+<button type="button" onClick="{{ toMap }}" style="height: 56px; flex: none; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">マップにもどる</button>
 </div>
 </sc-if>
 
@@ -173,7 +174,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#CFE3F
 </div>
 <div style="background: #FFFFFF; border-radius: 24px; padding: 14px 20px; font-size: 16px; line-height: 1.8"><div>{{ doneMemo }}</div><div>コイン +{{ coins }}枚{{ starPay }}（いま{{ purse }}枚）</div><div>{{ doneNews }}</div></div>
 <button type="button" onClick="{{ doneGo }}" style="margin-top: auto; height: 64px; flex: none; border: 0; border-radius: 32px; background: #FFC93C; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; box-shadow: 0 6px 0 #C98A00; font-size: 24px">{{ doneGoText }}</button>
-<div style="display: flex; gap: 10px"><sc-if value="{{ doneOk }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ goStage }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">もう一回</button></sc-if><button type="button" onClick="{{ openMap }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">マップへ</button></div>
+<div style="display: flex; gap: 10px"><sc-if value="{{ doneOk }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ goStage }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">もう一回</button></sc-if><button type="button" onClick="{{ toMap }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">マップへ</button></div>
 </div>
 </sc-if>
 
@@ -247,21 +248,37 @@ const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8],
 // ---- 配達マップ ----
 // need: クリア条件（全部みたすと星1）、pts: 星2の点、plus: 星3の条件
 const STAGES = [
-  { name: 'はじめての配達', talk: 'となりの本屋さんが、おなかを\nすかせて待っているよ。', need: [{ k: 'breads', n: 100 }], pts: 25000, plus: { text: '5個つなげる', ok: (g) => g.longest >= 5 }, x: 92, y: 672 },
-  { name: '八百屋さん', talk: '「パグの顔のパンが\nいちばん好きなの！」', need: [{ k: 'face', t: 0, n: 20 }], pts: 30000, plus: { text: '25コンボする', ok: (g) => g.maxCombo >= 25 }, x: 286, y: 588 },
-  { name: '花屋さん', talk: '「バターのいいかおりが\nするパンを くださいな」', need: [{ k: 'butters', n: 1 }], pts: 35000, plus: { text: '7個つなげる', ok: (g) => g.longest >= 7 }, x: 104, y: 494 },
-  { name: '魚屋さん', talk: '「しばの元気な顔を見ると\n力が出るんだ！」', need: [{ k: 'face', t: 2, n: 25 }], pts: 45000, plus: { text: 'スキルを使わずに配達する', ok: (g) => g.uses === 0 }, x: 286, y: 404 },
-  { name: '時計屋さん', talk: '「3時のおやつに 間にあうかな？\nオーブン全開で たのむよ」', need: [{ k: 'fevers', n: 2 }], pts: 60000, plus: { text: 'バターを5個はじく', ok: (g) => g.butters >= 5 }, x: 104, y: 312 },
-  { name: '大きな注文', talk: '町のみんなから 注文がきた！\n商店街さいごの お届けだよ。', need: [{ k: 'breads', n: 140 }, { k: 'face', t: 2, n: 25 }], pts: 80000, plus: { text: 'バターを8個はじく', ok: (g) => g.butters >= 8 }, x: 270, y: 208 }
+  { name: 'はじめての配達', talk: 'となりの本屋さんが、おなかを\nすかせて待っているよ。', need: [{ k: 'breads', n: 100 }], pts: 25000, plus: { text: '5個つなげる', ok: (g) => g.longest >= 5 } },
+  { name: '八百屋さん', talk: '「パグの顔のパンが\nいちばん好きなの！」', need: [{ k: 'face', t: 0, n: 20 }], pts: 30000, plus: { text: '25コンボする', ok: (g) => g.maxCombo >= 25 } },
+  { name: '花屋さん', talk: '「バターのいいかおりが\nするパンを くださいな」', need: [{ k: 'butters', n: 1 }], pts: 35000, plus: { text: '7個つなげる', ok: (g) => g.longest >= 7 } },
+  { name: '魚屋さん', talk: '「しばの元気な顔を見ると\n力が出るんだ！」', need: [{ k: 'face', t: 2, n: 25 }], pts: 45000, plus: { text: 'スキルを使わずに配達する', ok: (g) => g.uses === 0 } },
+  { name: '時計屋さん', talk: '「3時のおやつに 間にあうかな？\nオーブン全開で たのむよ」', need: [{ k: 'fevers', n: 2 }], pts: 60000, plus: { text: 'バターを5個はじく', ok: (g) => g.butters >= 5 } },
+  { name: '大きな注文', talk: '町のみんなから 注文がきた！\n商店街さいごの お届けだよ。', need: [{ k: 'breads', n: 140 }, { k: 'face', t: 2, n: 25 }], pts: 80000, plus: { text: 'バターを8個はじく', ok: (g) => g.butters >= 8 } },
+  // 第2章。ice: はじめに凍っている数、rate: 補充のパンが凍っている割合
+  { name: '雪の広場', ice: 8, rate: 0.05, talk: '「パンが 凍っちゃった！」\nとなりのパンを消すと とけるよ。', need: [{ k: 'melted', n: 6 }], pts: 30000, plus: { text: '6個つなげる', ok: (g) => g.longest >= 6 } },
+  { name: 'ミトン屋さん', ice: 8, rate: 0.05, talk: '「わたいぬの顔のパンは\nミトンみたいで かわいいね」', need: [{ k: 'face', t: 3, n: 20 }], pts: 35000, plus: { text: '25コンボする', ok: (g) => g.maxCombo >= 25 } },
+  { name: 'スープ屋さん', ice: 10, rate: 0.1, talk: '「凍ったパンを とかして\nスープに ひたすと おいしいよ」', need: [{ k: 'melted', n: 18 }], pts: 40000, plus: { text: 'バターを3個はじく', ok: (g) => g.butters >= 3 } },
+  { name: 'そり工房', ice: 10, rate: 0.1, talk: '「そりを ぬるのに\nバターが いるんだ。たのむよ！」', need: [{ k: 'butters', n: 1 }, { k: 'breads', n: 90 }], pts: 50000, plus: { text: '7個つなげる', ok: (g) => g.longest >= 7 } },
+  { name: '山の小屋', ice: 12, rate: 0.12, talk: '「さむくて たまらない！\nオーブンの熱を わけておくれ」', need: [{ k: 'fevers', n: 1 }, { k: 'melted', n: 20 }], pts: 60000, plus: { text: '凍ったパンを35個とかす', ok: (g) => g.melted >= 35 } },
+  { name: '雪まつり', ice: 14, rate: 0.15, talk: '丘のみんなが 集まる お祭りだ！\n雪の丘さいごの お届けだよ。', need: [{ k: 'breads', n: 110 }, { k: 'melted', n: 25 }], pts: 80000, plus: { text: 'オーブン全開を4回', ok: (g) => g.fevers >= 4 } }
 ];
-const STAR_PAY = 50, CHAPTER_PAY = 300, FRIEND_PRICE = 150;
+const STOPS = 6; // 1章のマス数
+const SPOTS = [[92, 672], [286, 588], [104, 494], [286, 404], [104, 312], [270, 208]].map(([x, y]) => ({ x, y }));
+const CHAPTERS = [{ name: '商店街', intro: 'intro', end: 'end' }, { name: '雪の丘', intro: 'intro2', end: 'end2' }];
+const chapterOf = (i) => Math.min(CHAPTERS.length - 1, Math.floor(i / STOPS));
+const ICE_MAX = 16;
+const STAR_PAY = 50, CHAPTER_PAY = 300;
+// お話で出会った相棒は安く迎えられる: 番号 → [見たお話, 値段]
+const FRIENDS = { 2: ['intro', 150], 3: ['intro2', 300] };
 const TALKS = {
   intro: [[0, 'おじいちゃんの パン屋さん、\nきょうから ぼくが やるんだ！'], [2, 'いいにおい！ 配達なら まかせて。\n足には 自信が あるんだ'], [0, '町のみんなに パンを届けたら\n「パンまつり」に 出られるかな？'], [2, 'まずは 商店街から。\nいっしょに がんばろう！']],
-  end: [[2, '商店街の 注文、\nぜんぶ 届けたよ！'], [0, 'お店に 旗を かざってもらったんだ。\nみんな ありがとう！'], [3, 'あの…… 雪の丘にも\nパンを 届けて くれますか？'], [0, 'もちろん！\nつぎは 雪の丘へ 出発だ！']]
+  end: [[2, '商店街の 注文、\nぜんぶ 届けたよ！'], [0, 'お店に 旗を かざってもらったんだ。\nみんな ありがとう！'], [3, 'あの…… 雪の丘にも\nパンを 届けて くれますか？'], [0, 'もちろん！\nつぎは 雪の丘へ 出発だ！']],
+  intro2: [[3, '雪の丘へ ようこそ。\nさむくて パンが 凍っちゃうんです'], [0, 'わあ、カチカチだ！\nどうしたら とけるのかな？'], [3, 'となりの パンを 消すと\nほかほかに なって とけますよ'], [0, 'よーし、あったかいパンを\nみんなに 届けよう！']],
+  end2: [[3, '丘の みんなが あつまって\nお茶会を ひらいて くれました'], [0, '雪の中で たべる 焼きたてパン、\nさいこうだね！'], [4, 'おーい！ 港町にも パンを たのむ！\n荷物が いっぱいで 大変なんだ'], [0, 'つぎは 港町だね。\nまっててね！']]
 };
 const needGot = (g, p) => (p.k === 'face' ? g.face[p.t] : g[p.k]);
-const needText = (p) => ({ breads: 'パンを' + p.n + '個消す', butters: 'バターを' + p.n + '個はじく', fevers: 'オーブン全開を' + p.n + '回' })[p.k] || DOGS[p.t].name + 'を' + p.n + '個消す';
-const needName = (p) => ({ breads: 'パン', butters: 'バター', fevers: 'オーブン全開' })[p.k] || DOGS[p.t].name;
+const needText = (p) => ({ breads: 'パンを' + p.n + '個消す', butters: 'バターを' + p.n + '個はじく', fevers: 'オーブン全開を' + p.n + '回', melted: '凍ったパンを' + p.n + '個とかす' })[p.k] || DOGS[p.t].name + 'を' + p.n + '個消す';
+const needName = (p) => ({ breads: 'パン', butters: 'バター', fevers: 'オーブン全開', melted: 'とかす' })[p.k] || DOGS[p.t].name;
 const needMet = (g, st) => st.need.every((p) => needGot(g, p) >= p.n);
 // 星はビットで持つ（1=クリア、2=点、4=追加の条件）
 const starsOf = (g, st) => (needMet(g, st) ? 1 + (g.score >= st.pts ? 2 : 0) + (st.plus.ok(g) ? 4 : 0) : 0);
@@ -274,23 +291,41 @@ function drawFlags(c, w, y) {
     c.beginPath(); c.moveTo(x - 9, d); c.lineTo(x + 9, d); c.lineTo(x, d + 17); c.closePath(); c.fillStyle = ['#FFC93C', '#E2472A', '#FFFFFF'][i % 3]; c.fill();
   }
 }
-function drawShop(c, x, y, color) {
+function drawIce(c, x, y, r) {
+  c.save(); c.translate(x, y); c.scale(r / 30, r / 30);
+  c.beginPath(); c.roundRect(-28, -28, 56, 56, 13); c.fillStyle = 'rgba(150,212,250,0.4)'; c.fill();
+  c.strokeStyle = '#FFFFFF'; c.lineWidth = 3; c.stroke(); c.lineCap = 'round'; c.lineWidth = 4;
+  c.beginPath(); c.moveTo(-19, -8); c.lineTo(-8, -19); c.moveTo(-19, 3); c.lineTo(-14, -2); c.stroke();
+  c.restore();
+}
+function drawTree(c, x, y) {
+  c.fillStyle = '#8A6242'; c.fillRect(x - 4, y + 14, 8, 12);
+  [[22, 14], [18, 0], [13, -13]].forEach(([w, d]) => {
+    c.beginPath(); c.moveTo(x - w, y + d); c.lineTo(x + w, y + d); c.lineTo(x, y + d - 24); c.closePath(); c.fillStyle = '#4E8F7B'; c.fill();
+    c.beginPath(); c.moveTo(x - w * 0.42, y + d - 14); c.lineTo(x + w * 0.42, y + d - 14); c.lineTo(x, y + d - 24); c.closePath(); c.fillStyle = '#FFFFFF'; c.fill();
+  });
+}
+function drawShop(c, x, y, color, snow) {
   c.fillStyle = '#FFFFFF'; c.beginPath(); c.roundRect(x - 36, y - 26, 72, 58, 8); c.fill();
   c.fillStyle = '#2F4FC4'; c.fillRect(x - 27, y + 2, 24, 18); c.fillStyle = '#C9924A'; c.fillRect(x + 7, y, 19, 32);
   for (let i = 0; i < 6; i++) { c.fillStyle = i % 2 ? '#FFFFFF' : color; c.beginPath(); c.roundRect(x - 42 + i * 14, y - 32, 14, 24, [0, 0, 7, 7]); c.fill(); }
+  if (snow) { c.fillStyle = '#FFFFFF'; c.beginPath(); c.roundRect(x - 40, y - 41, 80, 14, 7); c.fill(); }
 }
-function drawMap(c, next) {
-  c.fillStyle = '#BFE3B4'; c.fillRect(0, 0, 390, 844);
-  c.fillStyle = '#CFE3FF'; c.fillRect(0, 0, 390, 108); ell(c, 90, 118, 150, 34, '#A9D69C'); ell(c, 310, 120, 170, 40, '#B4DDA8');
+function drawMap(c, next, chap) {
+  const snow = chap === 1;
+  c.fillStyle = snow ? '#B9D3EE' : '#BFE3B4'; c.fillRect(0, 0, 390, 844);
+  c.fillStyle = '#CFE3FF'; c.fillRect(0, 0, 390, 108); ell(c, 90, 118, 150, 34, snow ? '#A5C5E6' : '#A9D69C'); ell(c, 310, 120, 170, 40, snow ? '#AECCEA' : '#B4DDA8');
+  if (snow) [[356, 724], [356, 530], [22, 436], [356, 342], [40, 200], [330, 126]].forEach(([x, y]) => drawTree(c, x, y));
   const road = () => {
     c.beginPath(); c.moveTo(195, 850); let px = 195, py = 790;
-    [...STAGES, { x: 170, y: 122 }].forEach((p) => { c.bezierCurveTo(px, (py + p.y) / 2, p.x, (py + p.y) / 2, p.x, p.y); px = p.x; py = p.y; });
+    [...SPOTS, { x: 170, y: 122 }].forEach((p) => { c.bezierCurveTo(px, (py + p.y) / 2, p.x, (py + p.y) / 2, p.x, p.y); px = p.x; py = p.y; });
     c.stroke();
   };
-  c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = '#E3C68F'; c.lineWidth = 40; road(); c.strokeStyle = '#FFF3DF'; c.lineWidth = 32; road();
+  c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = snow ? '#8FB4E8' : '#E3C68F'; c.lineWidth = 40; road(); c.strokeStyle = snow ? '#FFFFFF' : '#FFF3DF'; c.lineWidth = 32; road();
   const colors = ['#2F4FC4', '#3E9B57', '#F2789F', '#3AA6C9', '#8A62C9', '#E2472A'];
-  STAGES.forEach((p, i) => drawShop(c, p.x < 195 ? 236 : 154, p.y - 6, colors[i]));
-  if (next < STAGES.length) drawDog(c, 0, STAGES[next].x + (STAGES[next].x < 195 ? -52 : 54), STAGES[next].y - 20, 21, 0);
+  SPOTS.forEach((p, i) => drawShop(c, p.x < 195 ? 236 : 154, p.y - 6, colors[i], snow));
+  const at = SPOTS[next - chap * STOPS];
+  if (at) drawDog(c, 0, at.x + (at.x < 195 ? -52 : 54), at.y - 20, 21, 0);
 }
 
 function newCard(no, mates) {
@@ -313,7 +348,7 @@ function loadSave(best) {
   const good = card && Array.isArray(card.cells) && card.cells.length === 9 && card.cells.every((c) => c && Object.hasOwn(GOALS, c.k)) && DOGS[card.mate];
   card = good ? { no: num(card.no, 9999), mate: card.mate, cells: card.cells.map((c) => ({ k: c.k, p: num(c.p, 1e9) })), lines: Array.isArray(card.lines) ? card.lines : [], full: !!card.full } : newCard(0, mates);
   const m = (d && d.map) || {}, st = Array.isArray(m.stars) ? m.stars : [];
-  const map = { stars: STAGES.map((x, i) => num(st[i], 7)), intro: m.intro === true, end: m.end === true };
+  const map = { stars: STAGES.map((x, i) => num(st[i], 7)), intro: m.intro === true, end: m.end === true, intro2: m.intro2 === true, end2: m.end2 === true };
   return { coins: num(d && d.coins, 9999999), mates, card, map };
 }
 
@@ -398,7 +433,7 @@ function prep(el, w, h) {
 }
 
 class Component extends DCLogic {
-  state = { screen: 'title', mate: 0, paused: false, hud: 0, best: 0, newBest: false, sound: true, item: false, from: 'title', news: null, stage: 0, talk: 'intro', line: 0, gain: 0 };
+  state = { screen: 'title', mate: 0, paused: false, hud: 0, best: 0, newBest: false, sound: true, item: false, from: 'title', news: null, stage: 0, talk: 'intro', line: 0, gain: 0, chap: 0, again: false };
   save = loadSave(0);
   g = null; raf = 0; board = null; calm = false;
 
@@ -415,6 +450,7 @@ class Component extends DCLogic {
       }
     }
     if (this.save.map.end) drawFlags(c, 342, 0);
+    if (this.save.map.end2) for (let i = 0; i < 9; i++) ell(c, i * 44, 152, 30, 11 + i % 3 * 4, '#FFFFFF');
   };
   dogRefs = DOGS.map((d, t) => (el) => { if (el) drawDog(prep(el, 52, 52), t, 26, 27, 23, 0); });
   mateRef = (el) => { if (el) drawDog(prep(el, 54, 54), this.state.mate, 27, 28, 24, 0); };
@@ -435,34 +471,47 @@ class Component extends DCLogic {
 
   // --- 配達マップ
   nextStop() { const i = this.save.map.stars.findIndex((b) => !(b & 1)); return i < 0 ? STAGES.length : i; }
-  openMap = () => {
+  openMap = () => this.showMap(chapterOf(this.nextStop()));
+  toMap = () => this.showMap(chapterOf(this.state.stage));
+  otherMap = () => this.showMap(this.state.chap ? 0 : 1);
+  // 見ていないお話があれば先に見せてから、その章のマップを開く
+  showMap(chap) {
     cancelAnimationFrame(this.raf); this.g = null;
-    const m = this.save.map;
-    if (!m.intro) this.tell('intro');
-    else if (this.nextStop() === STAGES.length && !m.end) this.tell('end');
-    else this.setState({ screen: 'map', paused: false });
-  };
-  tell(talk) { this.setState({ screen: 'story', talk, line: 0, paused: false }); this.drawTalk(); }
-  replayStory = () => this.tell(this.save.map.end ? 'end' : 'intro');
+    const m = this.save.map, next = this.nextStop();
+    if (!m.end) chap = 0;
+    const c = CHAPTERS[chap];
+    if (!m[c.intro]) this.tell(c.intro);
+    else if (next >= (chap + 1) * STOPS && !m[c.end]) this.tell(c.end);
+    else this.goMap(chap);
+  }
+  goMap(chap) { this.setState({ screen: 'map', chap, paused: false }); this.paintMap(); }
+  paintMap() { if (this.mapEl) drawMap(prep(this.mapEl, 390, 844), this.nextStop(), this.state.chap); }
+  tell(talk, again) { this.setState({ screen: 'story', talk, line: 0, again: !!again, paused: false }); this.drawTalk(); }
+  replayStory = () => this.tell(CHAPTERS[this.state.chap].intro, true);
   nextTalk = () => {
-    if (this.state.line + 1 >= TALKS[this.state.talk].length) { this.endTalk(); return; }
+    if (this.state.line + 1 >= TALKS[this.state.talk].length) {
+      // 読み直しのときは、章の終わりのお話まで続けて読める
+      const c = CHAPTERS[this.state.chap];
+      if (this.state.again && this.state.talk === c.intro && this.save.map[c.end]) this.tell(c.end, true); else this.endTalk();
+      return;
+    }
     this.wake(); this.tone(this.note(this.state.line + 2), 0, 0.15, 0.08);
     this.setState((s) => ({ line: s.line + 1 })); this.drawTalk();
   };
   endTalk = () => {
     const m = this.save.map, k = this.state.talk;
-    if (!m[k]) { m[k] = true; if (k === 'end') this.save.coins += CHAPTER_PAY; this.store(); }
-    this.setState({ screen: 'map' });
+    if (!m[k]) { m[k] = true; if (CHAPTERS.some((c) => c.end === k)) this.save.coins += CHAPTER_PAY; this.store(); }
+    this.goMap(CHAPTERS.findIndex((c) => c.intro === k || c.end === k));
   };
   storyRef = (el) => { this.storyEl = el; this.drawTalk(); };
-  mapRef = (el) => { if (el) drawMap(prep(el, 390, 844), this.nextStop()); };
+  mapRef = (el) => { this.mapEl = el; this.paintMap(); };
   drawTalk() {
     if (!this.storyEl) return;
-    const c = prep(this.storyEl, 342, 360), who = TALKS[this.state.talk][this.state.line][0], snow = who === 3;
+    const c = prep(this.storyEl, 342, 360), who = TALKS[this.state.talk][this.state.line][0], snow = who === 3 || this.state.talk.endsWith('2');
     c.fillStyle = snow ? '#8FB4E8' : '#FFE0A8'; c.fillRect(0, 0, 342, 360);
     if (snow) { ell(c, 60, 330, 190, 80, '#FFFFFF'); ell(c, 290, 340, 180, 90, '#EDF3FF'); }
     else { drawShop(c, 62, 226, '#E2472A'); drawShop(c, 282, 226, '#2F4FC4'); c.fillStyle = '#E3C68F'; c.fillRect(0, 258, 342, 102); }
-    if (this.state.talk === 'end') drawFlags(c, 342, 26);
+    if (this.state.talk.startsWith('end')) drawFlags(c, 342, 26);
     ell(c, 171, 316, 88, 14, 'rgba(27,34,80,0.18)'); drawDog(c, who, 171, 214, 98, 0);
   }
   openStage(i) { this.setState({ screen: 'stage', stage: i }); }
@@ -477,7 +526,7 @@ class Component extends DCLogic {
     if (m === WILD) return DOGS[m].text.replace('5秒', this.linkTime() + '秒');
     return m === 3 && this.level(m) > 4 ? DOGS[m].text.replace('3個', '4個') : DOGS[m].text;
   }
-  price(m) { const lv = this.save.mates[m]; return lv === 0 ? (m === 2 && this.save.map.intro ? FRIEND_PRICE : DOGS[m].price) : (lv > GROW.length ? null : GROW[lv - 1]); }
+  price(m) { const lv = this.save.mates[m]; return lv === 0 ? (FRIENDS[m] && this.save.map[FRIENDS[m][0]] ? FRIENDS[m][1] : DOGS[m].price) : (lv > GROW.length ? null : GROW[lv - 1]); }
   buy(m) {
     const cost = this.price(m);
     if (cost === null || this.save.coins < cost) return;
@@ -507,7 +556,7 @@ class Component extends DCLogic {
     const kinds = Math.max(3, Math.min(5, this.props.kinds ?? 5) - (this.g && this.g.less ? 1 : 0));
     // 相棒は必ず出るように、相棒から順に種類をえらぶ
     const t = (this.state.mate + Math.floor(Math.random() * kinds)) % 5;
-    return { t, butter: false, bk: 0, x: R + Math.random() * (W - 2 * R), y: -R - i * 13 - Math.random() * 20, vx: 0, vy: 0, a: (Math.random() - 0.5) * 0.7, dead: false };
+    return { t, butter: false, bk: 0, ice: false, x: R + Math.random() * (W - 2 * R), y: -R - i * 13 - Math.random() * 20, vx: 0, vy: 0, a: (Math.random() - 0.5) * 0.7, dead: false };
   }
   start = () => this.begin(null);
   // stage が null ならふつうの60秒、数字なら配達マップのマス
@@ -518,7 +567,7 @@ class Component extends DCLogic {
     if (less) this.save.coins -= ITEM_PRICE;
     if (this.save.card.full) this.save.card = newCard(this.save.card.no + 1, this.save.mates);
     this.store();
-    const g = { stage, cleared: false, face: [0, 0, 0, 0, 0], uses: 0, less, link: 0, breads: 0, butters: 0, multi: 0, b: [], chain: [], fx: [], pops: [], score: 0, coins: 0, time: this.props.seconds ?? 60, lead: 1.4, gauge: 0, fever: 0, skill: 0, combo: 0, comboT: 0, maxCombo: 0, longest: 0, freeze: 0, last: 0, tick: 0, acc: 0, ptr: null, fevers: 0, idle: 0, look: 0, hint: null, stuck: 0, ending: false, endT: 0, lastBonus: 0, bits: [], quake: 0, stop: 0, shakeT: 0, jam: 0, beep: 11, tosses: 0, tossT: 0 };
+    const g = { stage, cleared: false, face: [0, 0, 0, 0, 0], uses: 0, melted: 0, less, link: 0, breads: 0, butters: 0, multi: 0, b: [], chain: [], fx: [], pops: [], score: 0, coins: 0, time: this.props.seconds ?? 60, lead: 1.4, gauge: 0, fever: 0, skill: 0, combo: 0, comboT: 0, maxCombo: 0, longest: 0, freeze: 0, last: 0, tick: 0, acc: 0, ptr: null, fevers: 0, idle: 0, look: 0, hint: null, stuck: 0, ending: false, endT: 0, lastBonus: 0, bits: [], quake: 0, stop: 0, shakeT: 0, jam: 0, beep: 11, tosses: 0, tossT: 0 };
     this.g = g;
     // 最初は互いちがいに並べて落とす（上で詰まらないように）
     for (let i = 0; i < COUNT; i++) {
@@ -526,6 +575,8 @@ class Component extends DCLogic {
       p.x = R + 4 + k * 66 + (row % 2 ? 20 : 0) + Math.random() * 4; p.y = H - R - 330 - row * 62;
       g.b.push(p);
     }
+    const ice = stage === null ? 0 : STAGES[stage].ice || 0;
+    g.b.slice().sort(() => Math.random() - 0.5).slice(0, ice).forEach((p) => { p.ice = true; });
     this.setState({ screen: 'play', paused: false, item: false, news: null });
     this.raf = requestAnimationFrame(this.loop);
   }
@@ -637,12 +688,12 @@ class Component extends DCLogic {
   // いまのチェーンに p をつなげられる顔か
   joins(p) {
     const g = this.g, c = g.chain;
-    if (p.butter) return false;
+    if (p.butter || p.ice) return false;
     if (g.link <= 0) return p.t === c[c.length - 1].t;
     const face = c.find((q) => q.t !== WILD);
     return p.t === WILD || !face || p.t === face.t;
   }
-  near(p, q) { return p.t === q.t && !p.butter && !q.butter && p.y > 0 && q.y > 0 && Math.hypot(p.x - q.x, p.y - q.y) <= R * 2.7; }
+  near(p, q) { return p.t === q.t && !p.ice && !q.ice && !p.butter && !q.butter && p.y > 0 && q.y > 0 && Math.hypot(p.x - q.x, p.y - q.y) <= R * 2.7; }
   linked(h) { return h.every((p) => this.g.b.includes(p)) && this.near(h[0], h[1]) && this.near(h[1], h[2]); }
   findSet() {
     const b = this.g.b;
@@ -712,6 +763,7 @@ class Component extends DCLogic {
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
     const pt = this.point(e), hit = this.at(pt); if (!hit) return;
     if (hit.butter) { this.burst(hit); return; }
+    if (hit.ice) { this.tone(1400, 0, 0.06, 0.06, 'sine'); return; }
     g.chain = [hit]; g.ptr = pt; this.tone(this.note(0), 0, 0.12, 0.1);
   };
   move = (e) => {
@@ -748,10 +800,19 @@ class Component extends DCLogic {
       if (bk) g.fx.push({ x: Math.max(100, Math.min(W - 100, spot.x)), y: Math.min(H - 40, spot.y + 55), text: BUTTERS[bk].name, life: 1.1, size: 22 });
     }
   };
+  // 凍ったパンをとかす
+  melt(list) {
+    const g = this.g;
+    list.forEach((p, i) => {
+      if (!p.ice) return;
+      p.ice = false; g.melted += 1; this.crumbs(p.x, p.y, '#D8F0FF', 8, 260);
+      if (i < 5) this.tone(1568 + i * 160, 0.05 + i * 0.05, 0.12, 0.05, 'sine');
+    });
+  }
   addButter(spot, bk) {
     const g = this.g;
     // 補充で上から来るパンを1つバターに替えて、盤面の総数を保つ
-    const p = g.b.slice().sort((a, b) => a.y - b.y).find((q) => !q.butter); if (!p) return;
+    const p = g.b.slice().sort((a, b) => a.y - b.y).find((q) => !q.butter && !q.ice); if (!p) return;
     p.butter = true; p.bk = bk || 0; p.x = Math.max(R, Math.min(W - R, spot.x)); p.y = Math.max(R, spot.y); p.vx = p.vy = 0; p.a = 0;
   }
   burst(b) {
@@ -762,6 +823,8 @@ class Component extends DCLogic {
       this.g.b.forEach((p) => { if (!hit.has(p) && Math.hypot(p.x - o.x, p.y - o.y) < R * 3.1) { hit.add(p); if (p.butter) todo.push(p); } });
     }
     this.tone(110, 0, 0.3, 0.25, 'sine'); this.buzz(30);
+    // 凍ったパンは、はじけずにとける
+    const iced = [...hit].filter((p) => p.ice); this.melt(iced); iced.forEach((p) => hit.delete(p));
     const butters = [...hit].filter((p) => p.butter);
     this.g.butters += butters.length; this.g.multi = Math.max(this.g.multi, butters.length);
     butters.forEach((p) => this.crumbs(p.x, p.y, '#FFC93C', 16, 420));
@@ -792,6 +855,7 @@ class Component extends DCLogic {
     }
     g.fx.push({ x: Math.max(70, Math.min(W - 70, spot.x)), y: Math.max(50, spot.y), text: '+' + gain.toLocaleString('ja-JP'), life: 0.9 });
     const gone = new Set(list);
+    this.melt(g.b.filter((p) => p.ice && !gone.has(p) && list.some((q) => Math.hypot(p.x - q.x, p.y - q.y) < R * 2.5)));
     const gap = Math.min(0.04, 0.4 / list.length);
     list.forEach((p, i) => {
       g.pops.push({ t: p.t, butter: p.butter, bk: p.bk, x: p.x, y: p.y, a: p.a, life: 0.22 + i * gap });
@@ -803,6 +867,7 @@ class Component extends DCLogic {
     for (let i = 0; i < list.length; i++) {
       const p = this.spawn(0);
       p.x = R + 4 + ((i * 2 + lane) % 5) * 70 + Math.random() * 6; p.y = -R - Math.floor(i / 5) * 63 - Math.random() * 4; p.vy = 300;
+      if (g.stage !== null && Math.random() < (STAGES[g.stage].rate || 0) && g.b.filter((q) => q.ice).length < ICE_MAX) p.ice = true;
       g.b.push(p);
     }
   }
@@ -816,7 +881,9 @@ class Component extends DCLogic {
     if (m === WILD) { g.link = this.linkTime(); g.fx.push({ x: W / 2, y: H / 2, text: 'なかよしリンク！', life: 1.2, size: 34 }); this.fanfare(); return; }
     const pick = m === 0 ? (p) => Math.hypot(p.x - mid.x, p.y - mid.y) < 112 + up * 6
       : (p) => Math.abs(p.x - mid.x) < 48 + up * 5;
-    this.clear(g.b.filter((p) => !p.butter && p.y > 0 && pick(p)), mid, 0, true);
+    this.melt(g.b.filter((p) => p.ice && p.y > 0 && pick(p)).map((p) => { p.fresh = true; return p; }));
+    this.clear(g.b.filter((p) => !p.butter && !p.fresh && p.y > 0 && pick(p)), mid, 0, true);
+    g.b.forEach((p) => { p.fresh = false; });
   };
   shake = () => {
     const g = this.g; if (!g || this.state.paused || g.ending || g.lead > 0 || g.shakeT > 0) return;
@@ -848,6 +915,7 @@ class Component extends DCLogic {
       else if (g.link > 0 && p.t === WILD && !p.butter) ell(c, p.x, p.y, R + 4, R + 4, '#FFFFFF');
       else if (g.hint && g.hint.includes(p)) ell(c, p.x, p.y, R + (this.calm ? 4 : 3 + Math.sin(g.idle * 7) * 2), R + (this.calm ? 4 : 3 + Math.sin(g.idle * 7) * 2), '#FFC93C');
       if (p.butter) drawButter(c, p.x, p.y, R - 1, p.a, p.bk); else drawDog(c, p.t, p.x, p.y, R, p.a);
+      if (p.ice) drawIce(c, p.x, p.y, R);
     }
     c.globalAlpha = 1;
     if (!this.calm) for (const p of g.pops) {
@@ -898,24 +966,24 @@ class Component extends DCLogic {
   mapView() {
     const s = this.state, g = this.g, m = this.save.map, st = STAGES[s.stage], next = this.nextStop();
     const inStage = !!g && g.stage !== null, done = s.screen === 'done' && inStage, bits = done ? g.stars : m.stars[s.stage];
-    const last = s.stage === STAGES.length - 1, ok = done && (bits & 1), line = TALKS[s.talk][s.line];
+    const last = s.stage % STOPS === STOPS - 1, first = s.chap * STOPS, ending = m[CHAPTERS[chapterOf(s.stage)].end], ok = done && (bits & 1), line = TALKS[s.talk][s.line];
     const memo = inStage ? STAGES[g.stage].need.map((p) => needName(p) + ' ' + Math.min(p.n, needGot(g, p)) + '/' + p.n).join('　') : '';
     return {
       isMap: s.screen === 'map', isStory: s.screen === 'story', isStage: s.screen === 'stage', isDone: s.screen === 'done',
-      openMap: this.openMap, replayStory: this.replayStory, nextTalk: this.nextTalk, skipStory: this.endTalk, goStage: this.goStage,
-      mapRef: this.mapRef, storyRef: this.storyRef, starSum: m.stars.reduce((a, b) => a + starCount(b), 0),
-      stops: STAGES.map((x, i) => {
-        const b = m.stars[i], off = i > next, n = starCount(b), left = x.x < 195;
-        return { no: off ? '？' : i + 1, off, name: x.name, stars: '★'.repeat(n) + '☆'.repeat(3 - n), open: () => this.openStage(i), label: (i + 1) + '、' + x.name + (off ? '、まだ行けない' : '、星' + n + 'こ'),
+      openMap: this.openMap, toMap: this.toMap, otherMap: this.otherMap, otherOff: !m.end, otherBg: m.end ? '#1B2250' : '#D5DCE8', otherInk: m.end ? '#FFFFFF' : '#5A6280', otherName: CHAPTERS[s.chap ? 0 : 1].name + 'へ', chapName: '第' + (s.chap + 1) + '章 ' + CHAPTERS[s.chap].name, replayStory: this.replayStory, nextTalk: this.nextTalk, skipStory: this.endTalk, goStage: this.goStage,
+      mapRef: this.mapRef, storyRef: this.storyRef, starSum: m.stars.slice(first, first + STOPS).reduce((a, b) => a + starCount(b), 0),
+      stops: SPOTS.map((x, k) => {
+        const i = first + k, b = m.stars[i], off = i > next, n = starCount(b), left = x.x < 195;
+        return { no: off ? '？' : k + 1, off, name: STAGES[i].name, stars: '★'.repeat(n) + '☆'.repeat(3 - n), open: () => this.openStage(i), label: (k + 1) + '、' + STAGES[i].name + (off ? '、まだ行けない' : '、星' + n + 'こ'),
           left: x.x - 36 + 'px', top: x.y - 36 + 'px', textLeft: (left ? 4 : 254) + 'px', textTop: x.y + 38 + 'px', bg: off ? '#D5DCE8' : (b & 1 ? '#FFC93C' : '#FFFFFF'), ring: i === next ? '#E2472A' : '#FFFFFF' };
       }),
       talkName: DOGS[line[0]].name, talkText: line[1], talkNext: s.line + 1 >= TALKS[s.talk].length ? 'マップへ' : 'つぎへ',
-      stageName: (s.stage + 1) + '. ' + st.name, stageTalk: st.talk,
+      stageName: (s.stage % STOPS + 1) + '. ' + st.name, stageTalk: st.talk,
       marks: [st.need.map(needText).join('、'), st.pts.toLocaleString('ja-JP') + '点とる', st.plus.text].map((text, i) => { const on = bits >> i & 1; return { text, star: on ? '★' : '☆', ink: on ? '#C98A00' : '#6B7390', label: on ? 'できた' : 'まだ' }; }),
       inStage, memoText: (inStage && g.cleared ? 'クリア！ 星をねらおう　' : 'お届け　') + (inStage && g.cleared ? '' : memo), memoBg: inStage && g.cleared ? '#FFC93C' : '#1B2250', memoInk: inStage && g.cleared ? '#1B2250' : '#FFFFFF',
       doneOk: !!ok, doneTitle: ok ? '配達できた！' : 'もうすこし！', doneMemo: memo, starPay: s.gain ? '、星のごほうび +' + s.gain + '枚' : '',
       doneNews: s.news && s.news.goals.length ? 'お題カードも' + s.news.goals.length + 'つできた！' + (s.news.pay ? ' +' + s.news.pay + '枚' : '') : (s.newBest ? '自己ベスト更新！' : ''),
-      doneGo: ok ? (last ? this.openMap : () => this.openStage(s.stage + 1)) : this.goStage, doneGoText: ok ? (last ? (m.end ? 'マップへ' : 'お話のつづき') : 'つぎの配達へ') : 'もう一回'
+      doneGo: ok ? (last ? this.toMap : () => this.openStage(s.stage + 1)) : this.goStage, doneGoText: ok ? (last ? (ending ? 'マップへ' : 'お話のつづき') : 'つぎの配達へ') : 'もう一回'
     };
   }
 
