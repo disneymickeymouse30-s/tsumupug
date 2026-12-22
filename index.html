@@ -70,7 +70,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#CFE3F
 <canvas ref="{{ mateRef }}" aria-hidden="true" style="width: 54px; height: 54px; flex: none; display: block"></canvas>
 <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 800">{{ skillName }}</span><span style="font-size: 14px; font-weight: 700">{{ skillState }}</span></span>
 </button>
-<button type="button" onClick="{{ shake }}" style="width: 84px; height: 72px; padding: 0; border: 0; border-radius: 24px; background: #1B2250; color: #FFFFFF; font-size: 16px; font-weight: 800">まぜる</button>
+<button type="button" onClick="{{ shake }}" disabled="{{ shakeOff }}" style="opacity: {{ shakeFade }}; width: 84px; height: 72px; padding: 0; border: 0; border-radius: 24px; background: #1B2250; color: #FFFFFF; font-size: 16px; font-weight: 800">まぜる</button>
 </div>
 </div>
 <sc-if value="{{ paused }}" hint-placeholder-val="{{ false }}">
@@ -117,11 +117,16 @@ class DCLogic {
 const W = 358, H = 580, R = 31, COUNT = 48;
 const DOGS = [
   { name: 'パグ', skill: 'まんなかパクリ', text: 'まんなかのパンをまるく食べる', need: 11 },
-  { name: '黒パグ', skill: 'おひるね', text: '残り時間が6秒とまる', need: 16 },
+  { name: '黒パグ', skill: 'おひるね', text: '残り時間が3秒とまる', need: 18 },
   { name: 'しば', skill: 'たてダッシュ', text: 'たて一列をまとめて運ぶ', need: 12 },
   { name: 'わたいぬ', skill: 'バターおかわり', text: '連鎖するバターを3個だす', need: 10 },
   { name: 'ブル', skill: 'よこずもう', text: 'よこ一列をまとめて押しだす', need: 10 }
 ];
+
+// 長くつなげたときの声かけ（長い順）
+const CHEERS = [[9, 'てんさい！'], [7, 'すごい！'], [5, 'いいね！']];
+const CRUMBS = ['#F0C78A', '#5C5D78', '#EE8A33', '#FFFFFF', '#F7A8B8'];
+const SHAKE_WAIT = 1.5;
 
 function ell(c, x, y, rx, ry, fill, rot) {
   c.beginPath(); c.ellipse(x, y, rx, ry, rot || 0, 0, Math.PI * 2); c.fillStyle = fill; c.fill();
@@ -233,7 +238,7 @@ class Component extends DCLogic {
   start = () => {
     cancelAnimationFrame(this.raf);
     this.wake();
-    const g = { b: [], chain: [], fx: [], pops: [], score: 0, coins: 0, time: this.props.seconds ?? 60, lead: 1.4, gauge: 0, fever: 0, skill: 0, combo: 0, comboT: 0, maxCombo: 0, longest: 0, freeze: 0, last: 0, tick: 0, acc: 0, ptr: null, fevers: 0, idle: 0, look: 0, hint: null, stuck: 0, ending: false, endT: 0, lastBonus: 0 };
+    const g = { b: [], chain: [], fx: [], pops: [], score: 0, coins: 0, time: this.props.seconds ?? 60, lead: 1.4, gauge: 0, fever: 0, skill: 0, combo: 0, comboT: 0, maxCombo: 0, longest: 0, freeze: 0, last: 0, tick: 0, acc: 0, ptr: null, fevers: 0, idle: 0, look: 0, hint: null, stuck: 0, ending: false, endT: 0, lastBonus: 0, bits: [], quake: 0, stop: 0, shakeT: 0, jam: 0, beep: 11, tosses: 0, tossT: 0 };
     this.g = g;
     // 最初は互いちがいに並べて落とす（上で詰まらないように）
     for (let i = 0; i < COUNT; i++) {
@@ -263,6 +268,8 @@ class Component extends DCLogic {
     if (this.state.paused || this.state.screen !== 'play') { g.last = 0; return; }
     const dt = g.last ? Math.min(0.05, (now - g.last) / 1000) : 0.016;
     g.last = now;
+    // バターがはじけた瞬間だけ、ほんの少し止めて重みを出す
+    if (g.stop > 0) { g.stop -= dt; this.draw(); return; }
     g.acc += dt;
     while (g.acc >= 1 / 120) { this.step(1 / 120); g.acc -= 1 / 120; }
     this.rules(dt);
@@ -286,12 +293,41 @@ class Component extends DCLogic {
     if (!g.ending) {
       if (g.freeze > 0) g.freeze -= dt; else g.time -= dt;
       this.help(dt);
+      this.lastSpurt();
     }
+    g.shakeT = Math.max(0, g.shakeT - dt);
+    this.toss(dt);
+    this.unjam(dt);
     if (g.fever > 0) { g.fever -= dt; if (g.fever <= 0) g.gauge = 0; }
     else g.gauge = Math.max(0, g.gauge - dt * 0.8);
-    if (g.comboT > 0) { g.comboT -= dt; if (g.comboT <= 0) g.combo = 0; }
+    // フィーバー中はコンボが切れない
+    if (g.comboT > 0 && g.fever <= 0) { g.comboT -= dt; if (g.comboT <= 0) g.combo = 0; }
     g.fx.forEach((f) => { f.life -= dt; }); g.fx = g.fx.filter((f) => f.life > 0);
     g.pops.forEach((p) => { p.life -= dt; }); g.pops = g.pops.filter((p) => p.life > 0);
+    g.quake = Math.max(0, g.quake - dt);
+    g.bits.forEach((p) => { p.life -= dt; p.vy += 900 * dt; p.x += p.vx * dt; p.y += p.vy * dt; }); g.bits = g.bits.filter((p) => p.life > 0);
+  }
+  // 残り10秒から1秒ごとに音で知らせる
+  lastSpurt() {
+    const g = this.g, sec = Math.ceil(g.time);
+    if (sec >= g.beep || sec < 1) return;
+    if (g.beep === 11) g.fx.push({ x: W / 2, y: 150, text: 'のこり' + sec + '秒！', life: 1.2, size: 34 });
+    g.beep = sec;
+    this.tone(sec <= 3 ? 1046 : 784, 0, 0.09, 0.09, 'square');
+  }
+  // 画面の上に引っかかったままのパンがあれば、軽くゆすって落とす
+  unjam(dt) {
+    const g = this.g;
+    g.jam = g.b.some((p) => p.y < 0 && Math.abs(p.vy) < 40) ? g.jam + dt : 0;
+    if (g.jam < 0.5) return;
+    g.jam = 0; g.b.forEach((p) => { p.vx += (Math.random() - 0.5) * 700; });
+  }
+  crumbs(x, y, color, n, speed) {
+    const g = this.g; if (this.calm) return;
+    for (let i = 0; i < n && g.bits.length < 140; i++) {
+      const a = Math.random() * Math.PI * 2, v = speed * (0.4 + Math.random() * 0.6);
+      g.bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 120, r: 2 + Math.random() * 3.5, color, life: 0.35 + Math.random() * 0.3 });
+    }
   }
   // しばらく手が止まったらヒント、つなげる所がなければ自動でまぜる
   help(dt) {
@@ -302,7 +338,7 @@ class Component extends DCLogic {
     g.look = 0.3;
     const set = this.findSet();
     if (set || g.b.some((p) => p.butter)) g.stuck = 0; else g.stuck += 0.3;
-    if (g.stuck > 1) { g.stuck = 0; this.shake(); g.fx.push({ x: W / 2, y: H / 2, text: 'まぜるよ！', life: 1 }); }
+    if (g.stuck > 1 && g.shakeT <= 0) { g.stuck = 0; this.shake(); g.fx.push({ x: W / 2, y: H / 2, text: 'まぜるよ！', life: 1 }); }
     if (g.idle > 3.5) { if (!g.hint || !this.linked(g.hint)) g.hint = set; } else g.hint = null;
   }
   near(p, q) { return p.t === q.t && !p.butter && !q.butter && p.y > 0 && q.y > 0 && Math.hypot(p.x - q.x, p.y - q.y) <= R * 2.7; }
@@ -356,6 +392,7 @@ class Component extends DCLogic {
       const lim = 1100;
       p.vx = Math.max(-lim, Math.min(lim, (p.x - p.px) / dt)) * 0.985;
       p.vy = Math.max(-lim, Math.min(lim, (p.y - p.py) / dt)) * 0.995;
+      if (p.y < R && p.vy < 0) p.vy = 0; // 上へ飛び出さないための見えない天井
       const dx = p.x - p.px; if (Math.abs(dx) > 0.03) p.a = Math.max(-0.9, Math.min(0.9, p.a + dx / R * 0.5));
     }
   }
@@ -397,6 +434,12 @@ class Component extends DCLogic {
     const last = c[c.length - 1], spot = { x: last.x, y: last.y };
     g.longest = Math.max(g.longest, c.length);
     this.clear(c, spot, c.length);
+    const cheer = CHEERS.findIndex((x) => c.length >= x[0]);
+    if (cheer >= 0) {
+      g.fx = g.fx.filter((f) => !f.cheer);
+      g.fx.push({ x: W / 2, y: 100, text: CHEERS[cheer][1], life: 0.9, size: 46 - cheer * 6, cheer: true });
+      for (let i = 0; i < 4 - cheer; i++) this.tone(this.note(5 + i * 2), 0.1 + i * 0.06, 0.18, 0.09);
+    }
     if (c.length >= (this.props.butterNeed ?? 6)) this.addButter(spot);
   };
   addButter(spot) {
@@ -413,6 +456,9 @@ class Component extends DCLogic {
       this.g.b.forEach((p) => { if (!hit.has(p) && Math.hypot(p.x - o.x, p.y - o.y) < R * 3.1) { hit.add(p); if (p.butter) todo.push(p); } });
     }
     this.tone(110, 0, 0.3, 0.25, 'sine'); this.buzz(30);
+    const butters = [...hit].filter((p) => p.butter);
+    butters.forEach((p) => this.crumbs(p.x, p.y, '#FFC93C', 16, 420));
+    if (!this.calm) { this.g.quake = Math.min(0.45, 0.2 + butters.length * 0.05); this.g.stop = 0.05; }
     this.clear([...hit], { x: b.x, y: b.y }, 0);
   }
   need() { return (this.props.feverNeed ?? 30) + (this.g ? this.g.fevers * 5 : 0); }
@@ -435,6 +481,7 @@ class Component extends DCLogic {
     const gap = Math.min(0.04, 0.4 / list.length);
     list.forEach((p, i) => {
       g.pops.push({ t: p.t, butter: p.butter, x: p.x, y: p.y, a: p.a, life: 0.22 + i * gap });
+      if (!p.butter) this.crumbs(p.x, p.y, CRUMBS[p.t], 3, 220);
       if (i < 12) this.tone(this.note(i) * 1.5, i * gap, 0.1, 0.07, 'sine');
     });
     g.b = g.b.filter((p) => !gone.has(p));
@@ -450,7 +497,7 @@ class Component extends DCLogic {
     if (!g || this.state.paused || g.lead > 0 || g.ending || g.skill < DOGS[m].need) return;
     g.skill = 0; g.chain = [];
     const mid = { x: W / 2, y: H * 0.55 };
-    if (m === 1) { g.freeze = 6; g.fx.push({ x: W / 2, y: H / 2, text: '6秒おやすみ', life: 1.4 }); this.fanfare(); return; }
+    if (m === 1) { g.freeze = 3; g.fx.push({ x: W / 2, y: H / 2, text: '3秒おやすみ', life: 1.4 }); this.fanfare(); return; }
     if (m === 3) { [-76, 0, 76].forEach((d) => this.addButter({ x: W / 2 + d, y: H * 0.5 })); this.fanfare(); return; }
     const pick = m === 0 ? (p) => Math.hypot(p.x - mid.x, p.y - mid.y) < 112
       : m === 2 ? (p) => Math.abs(p.x - mid.x) < 48
@@ -458,10 +505,17 @@ class Component extends DCLogic {
     this.clear(g.b.filter((p) => !p.butter && p.y > 0 && pick(p)), mid, 0, true);
   };
   shake = () => {
-    const g = this.g; if (!g || this.state.paused || g.ending) return;
-    g.chain = []; g.hint = null;
-    g.b.forEach((p) => { p.vx = (Math.random() - 0.5) * 1800; p.vy = -500 - Math.random() * 600; });
+    const g = this.g; if (!g || this.state.paused || g.ending || g.lead > 0 || g.shakeT > 0) return;
+    g.shakeT = SHAKE_WAIT; g.chain = []; g.hint = null;
+    g.tosses = 4; g.tossT = 0;
   };
+  // まぜる：短い間隔で何度かゆすって、しっかり入れかえる
+  toss(dt) {
+    const g = this.g;
+    if (g.tosses < 1 || (g.tossT -= dt) > 0) return;
+    g.tosses -= 1; g.tossT = 0.16;
+    g.b.forEach((p) => { p.vx = (Math.random() - 0.5) * 2200; p.vy = -500 - Math.random() * 600; });
+  }
 
   draw() {
     const g = this.g; if (!g || !this.board) return;
@@ -469,6 +523,8 @@ class Component extends DCLogic {
     c.fillStyle = hot ? '#E2472A' : '#2F4FC4'; c.fillRect(0, 0, W, H);
     c.strokeStyle = hot ? '#F2694F' : '#4263D6'; c.lineWidth = 2;
     for (let y = 40; y < H; y += 45) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+    c.save();
+    if (g.quake > 0) { const q = g.quake * 18; c.translate((Math.random() - 0.5) * q, (Math.random() - 0.5) * q); }
     const first = g.chain[0];
     for (const p of g.b) {
       if (p.y < -R) continue;
@@ -483,6 +539,8 @@ class Component extends DCLogic {
       const k = Math.min(1, p.life / 0.22); c.globalAlpha = k;
       if (p.butter) drawButter(c, p.x, p.y, R * (1.5 - k * 0.5), p.a); else drawDog(c, p.t, p.x, p.y, R * (1.35 - k * 0.35), p.a);
     }
+    for (const p of g.bits) { c.globalAlpha = Math.min(1, p.life / 0.25); ell(c, p.x, p.y, p.r, p.r, p.color); }
+    c.restore();
     c.globalAlpha = 1; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
     const label = (s, x, y, size) => {
       c.font = size + 'px "Mochiy Pop One", "M PLUS Rounded 1c", sans-serif';
@@ -494,7 +552,7 @@ class Component extends DCLogic {
       const l = g.chain[g.chain.length - 1];
       label(String(g.chain.length), Math.max(24, Math.min(W - 24, l.x)), Math.max(24, l.y - R - 20), 32);
     }
-    for (const f of g.fx) label(f.text, f.x, f.y - (this.calm ? 0 : (0.9 - f.life) * 40), 26);
+    for (const f of g.fx) label(f.text, f.x, f.y - (this.calm ? 0 : (0.9 - f.life) * 40), f.size || 26);
     if (g.combo > 1) label(g.combo + 'コンボ', W / 2, 30, 20);
     if (g.ending) label(g.closing ? '焼きあがり！' : 'おしまい！', W / 2, H / 2, 46);
     if (g.lead > 0) label(g.lead > 0.5 ? 'よーい' : 'スタート', W / 2, H / 2, 46);
@@ -516,9 +574,11 @@ class Component extends DCLogic {
       timeBg: g && g.freeze > 0 ? '#FFC93C' : (time <= 10 ? '#C93416' : '#FFFFFF'), timeInk: time <= 10 && !(g && g.freeze > 0) ? '#FFFFFF' : '#1B2250',
       feverWidth: (g ? (hot ? g.fever / 8 : Math.min(1, g.gauge / need)) * 100 : 0) + '%',
       feverText: hot ? 'オーブン全開！ スコア3倍' : 'オーブンの温度',
+      shakeOff: !!g && g.shakeT > 0, shakeFade: g && g.shakeT > 0 ? '0.45' : '1',
       skillOff: !ready, skillBg: ready ? '#FFC93C' : '#FFFFFF', skillState: ready ? 'いま使える！' : 'あと' + Math.max(0, d.need - (g ? g.skill : 0)) + '個',
       longest: g ? g.longest : 0, maxCombo: g ? g.maxCombo : 0, coins: g ? g.coins : 0,
       bestText: s.newBest ? '自己ベスト更新！' : '自己ベスト ' + s.best.toLocaleString('ja-JP')
+        + (g && s.best > g.score ? '（あと' + (s.best - g.score).toLocaleString('ja-JP') + '点）' : '')
     };
   }
 }

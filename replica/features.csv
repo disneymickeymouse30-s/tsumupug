@@ -4,13 +4,13 @@ feature,area,priority,original,clone,notes
 長いチェーンでボム発生,core,must,yes,yes,本家7個以上・本作6個以上でバター
 ボムの連鎖,core,must,yes,yes,
 フィーバー,core,must,yes,yes,本家10秒/+5秒(Wikipedia)・本作8秒/+3秒
-フィーバー中はコンボが切れない,core,must,yes,no,本作は常に3秒で切れる
+フィーバー中はコンボが切れない,core,must,yes,yes,実装済み
 相棒とスキル,core,must,yes,yes,5匹
-まぜるボタンが安定して動く,core,must,yes,no,不具合B1
+まぜるボタンが安定して動く,core,must,yes,yes,不具合B1を修正済み
 コインが貯まって残る,progression,must,yes,no,結果画面に出るだけで保存されない
 コインで相棒を入手・強化,progression,must,yes,no,本作は最初から全員使える
 1プレイごとの目標,progression,must,yes,no,ビンゴ型ミッションが参考
-消したときの手ごたえ(ボムの粒・揺れなど),feel,must,yes,no,original列は一般的な印象で未検証
+消したときの手ごたえ(ボムの粒・揺れなど),feel,must,yes,yes,粒・揺れ・一瞬の停止・声かけを実装済み。original列は一般的な印象で未検証
 特殊ボム(時間・コイン・得点),core,should,yes,no,本作の盤面に合わせて発生数を下げる
 プレイ前アイテム,progression,should,yes,no,種類を1つへらす など
 はじめての人への遊び方案内,onboarding,should,yes,no,
