@@ -29,8 +29,8 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#CFE3F
 <h1 style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 50px; line-height: 1.12">ころパグ<br>ベーカリー</h1>
 <p style="margin: 0; font-size: 16px; line-height: 1.5">同じ顔のパンを3つ以上なぞって、<br>60秒で焼きあげよう</p>
 </div>
-<button type="button" onClick="{{ toggleSound }}" aria-label="{{ soundText }}" style="position: absolute; top: 48px; right: 24px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 16px; background: #FFFFFF; color: #1B2250; display: flex; align-items: center; justify-content: center">
-<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v6h4l5 4V6L8 10z" fill="currentColor"></path><sc-if value="{{ soundOn }}" hint-placeholder-val="{{ true }}"><path d="M17 9.5a5 5 0 0 1 0 7M20 6.5a9 9 0 0 1 0 13"></path></sc-if><sc-if value="{{ soundOff }}" hint-placeholder-val="{{ false }}"><path d="M17.5 10.5l5 5M22.5 10.5l-5 5"></path></sc-if></svg>
+<button type="button" onClick="{{ openSet }}" aria-label="せってい" style="position: absolute; top: 48px; right: 24px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 16px; background: #FFFFFF; color: #1B2250; display: flex; align-items: center; justify-content: center">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 8h20M4 14h20M4 20h20"></path><g fill="#FFFFFF"><circle cx="10" cy="8" r="3"></circle><circle cx="19" cy="14" r="3"></circle><circle cx="8" cy="20" r="3"></circle></g></svg>
 </button>
 <canvas ref="{{ heroRef }}" role="img" aria-label="天板にぎっしり並んだ、犬の顔のパン" style="width: 342px; height: 150px; flex: none; display: block; border-radius: 28px; background: #2F4FC4"></canvas>
 <div style="display: flex; flex-direction: column; gap: 10px">
@@ -48,8 +48,9 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#CFE3F
 </div>
 </div>
 <div style="display: flex; gap: 10px">
-<button type="button" onClick="{{ openRoom }}" style="flex: 1; height: 52px; border: 0; border-radius: 18px; background: #1B2250; color: #FFFFFF; font-size: 16px; font-weight: 800">相棒のへや</button>
-<button type="button" onClick="{{ openCard }}" style="flex: 1; height: 52px; border: 0; border-radius: 18px; background: #1B2250; color: #FFFFFF; font-size: 16px; font-weight: 800">お題カード {{ cardCount }}/9</button>
+<button type="button" onClick="{{ openRoom }}" style="flex: 1; height: 56px; padding: 0; border: 0; border-radius: 18px; background: #1B2250; color: #FFFFFF; font-size: 14px; line-height: 1.4; font-weight: 800">相棒のへや</button>
+<button type="button" onClick="{{ openCard }}" style="flex: 1; height: 56px; padding: 0; border: 0; border-radius: 18px; background: #1B2250; color: #FFFFFF; font-size: 14px; line-height: 1.4; font-weight: 800"><span style="display: block">お題カード</span><span style="display: block">{{ cardCount }}/9</span></button>
+<button type="button" onClick="{{ openWeek }}" style="flex: 1; height: 56px; padding: 0; border: 0; border-radius: 18px; background: #1B2250; color: #FFFFFF; font-size: 14px; line-height: 1.4; font-weight: 800"><span style="display: block">今週の配達</span><span style="display: block; color: #FFC93C">{{ weekStars }}</span></button>
 </div>
 <button type="button" onClick="{{ toggleItem }}" disabled="{{ itemOff }}" aria-pressed="{{ itemOn }}" style="height: 50px; flex: none; padding: 0 16px; border: 3px solid {{ itemRing }}; border-radius: 18px; background: {{ itemBg }}; color: #1B2250; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 800"><span>パンを1種類へらす</span><span>{{ itemText }}</span></button>
 <div style="margin-top: auto; display: flex; gap: 10px">
@@ -87,7 +88,11 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#CFE3F
 <h2 style="margin: 0 0 8px; font-family: 'Mochiy Pop One', sans-serif; font-weight: 400; font-size: 34px">ひとやすみ</h2>
 <div style="font-size: 15px; line-height: 1.9">6個つなげる：バターが出る<br>7個：ときどき いちごバター（時間+2秒）<br>8個：ときどき チョコバター（コイン+10枚）<br>9個から：金のバター（得点2倍）</div>
 <button type="button" onClick="{{ togglePause }}" style="width: 240px; height: 60px; border: 0; border-radius: 30px; background: #FFC93C; color: #1B2250; font-size: 20px; font-weight: 800">つづける</button>
-<button type="button" onClick="{{ toggleSound }}" style="width: 240px; height: 60px; border: 0; border-radius: 30px; background: #FFFFFF; color: #1B2250; font-size: 20px; font-weight: 800">{{ soundText }}</button>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{ switches }}" as="sw" hint-placeholder-count="3">
+<button type="button" onClick="{{ sw.flip }}" aria-pressed="{{ sw.on }}" style="width: 110px; height: 60px; padding: 0; border: 0; border-radius: 20px; background: {{ sw.bg }}; color: #1B2250; font-size: 14px; line-height: 1.4; font-weight: 800"><span style="display: block">{{ sw.short }}</span><span style="display: block">{{ sw.state }}</span></button>
+</sc-for>
+</div>
 <button type="button" onClick="{{ home }}" style="width: 240px; height: 60px; border: 0; border-radius: 30px; background: #FFFFFF; color: #1B2250; font-size: 20px; font-weight: 800">やめて最初にもどる</button>
 </div>
 </sc-if>
@@ -159,7 +164,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#CFE3F
 </div>
 <div style="font-size: 14px; line-height: 1.5">{{ mateName }}：{{ skillName }}<br>{{ skillText }}</div>
 <button type="button" onClick="{{ goStage }}" style="margin-top: auto; height: 64px; flex: none; border: 0; border-radius: 32px; background: #FFC93C; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; box-shadow: 0 6px 0 #C98A00; font-size: 24px">出発！</button>
-<button type="button" onClick="{{ toMap }}" style="height: 56px; flex: none; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">マップにもどる</button>
+<button type="button" onClick="{{ toMap }}" style="height: 56px; flex: none; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">{{ leaveText }}</button>
 </div>
 </sc-if>
 
@@ -175,7 +180,18 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#CFE3F
 </div>
 <div style="background: #FFFFFF; border-radius: 24px; padding: 14px 20px; font-size: 16px; line-height: 1.8"><div>{{ doneMemo }}</div><div>コイン +{{ coins }}枚{{ starPay }}（いま{{ purse }}枚）</div><div>{{ doneNews }}</div></div>
 <button type="button" onClick="{{ doneGo }}" style="margin-top: auto; height: 64px; flex: none; border: 0; border-radius: 32px; background: #FFC93C; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; box-shadow: 0 6px 0 #C98A00; font-size: 24px">{{ doneGoText }}</button>
-<div style="display: flex; gap: 10px"><sc-if value="{{ doneOk }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ goStage }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">もう一回</button></sc-if><button type="button" onClick="{{ toMap }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">マップへ</button></div>
+<div style="display: flex; gap: 10px"><sc-if value="{{ doneOk }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ goStage }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">もう一回</button></sc-if><button type="button" onClick="{{ toMap }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">{{ leaveShort }}</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isSet }}" hint-placeholder-val="{{ false }}">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 40px 24px 28px; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 34px; line-height: 1.3">せってい</h1>
+<sc-for list="{{ switches }}" as="sw" hint-placeholder-count="3">
+<button type="button" onClick="{{ sw.flip }}" aria-pressed="{{ sw.on }}" style="min-height: 88px; padding: 12px 18px; border: 0; border-radius: 22px; background: #FFFFFF; color: #1B2250; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left"><span><span style="display: block; font-size: 18px; line-height: 1.5; font-weight: 800">{{ sw.name }}</span><span style="display: block; font-size: 14px; line-height: 1.5; font-weight: 700">{{ sw.note }}</span></span><span style="width: 72px; height: 44px; flex: none; border-radius: 22px; background: {{ sw.bg }}; font-size: 16px; line-height: 44px; text-align: center; font-weight: 800">{{ sw.state }}</span></button>
+</sc-for>
+<canvas ref="{{ sampleRef }}" role="img" aria-label="5匹のパンの見え方" style="width: 342px; height: 170px; flex: none; display: block; border-radius: 24px"></canvas>
+<button type="button" onClick="{{ back }}" style="margin-top: auto; height: 60px; flex: none; border: 0; border-radius: 30px; background: #FFC93C; color: #1B2250; font-size: 20px; font-weight: 800">もどる</button>
 </div>
 </sc-if>
 
@@ -284,6 +300,23 @@ const STAGES = [
   { name: '大きなかまど', ice: 8, rate: 0.06, box: 5, boxRate: 0.03, gift: 3, talk: '「町いちばんの かまどに\n火を いれておくれ！」', need: [{ k: 'fevers', n: 1 }, { k: 'melted', n: 10 }], pts: 55000, plus: { text: 'オーブン全開を4回', ok: (g) => g.fevers >= 4 } },
   { name: 'パンまつり', dark: 0.6, ice: 5, rate: 0.04, box: 4, boxRate: 0.02, gift: 4, talk: 'いよいよ さいごの お届けだ！\nみんなの力を あわせよう。', need: [{ k: 'all', n: 12 }, { k: 'melted', n: 6 }, { k: 'boxes', n: 2 }], pts: 70000, plus: { text: '8個つなげる', ok: (g) => g.longest >= 8 } }
 ];
+// 今週の配達。月曜日に次のものへ変わり、8週でひとまわりする
+const WEEKLY = [
+  { name: '雪どけ特急便', ice: 10, rate: 0.12, gift: 2, talk: '凍ったパンが どっさり！\nつぎつぎ とかして 届けよう。', need: [{ k: 'melted', n: 20 }], pts: 60000, plus: { text: '8個つなげる', ok: (g) => g.longest >= 8 } },
+  { name: '木箱の山', box: 9, boxRate: 0.06, gift: 4, talk: '木箱が 山づみに なっている！\nバターで どんどん ひらこう。', need: [{ k: 'boxes', n: 6 }], pts: 60000, plus: { text: 'バターを12個はじく', ok: (g) => g.butters >= 12 } },
+  { name: 'まよなかの配達', dark: 0.7, talk: 'しずかな 夜の町へ。\nつなげて 明かりを ともそう。', need: [{ k: 'lights', n: 9 }], pts: 50000, plus: { text: '40コンボする', ok: (g) => g.maxCombo >= 40 } },
+  { name: 'なかよし5匹', talk: '5匹そろった パンセットの 注文！\nまんべんなく 消してね。', need: [{ k: 'all', n: 20 }], pts: 60000, plus: { text: '8個つなげる', ok: (g) => g.longest >= 8 } },
+  { name: 'バター工場', gift: 4, talk: 'できたての バターが ならんでる！\n長く つなげて もっと 作ろう。', need: [{ k: 'butters', n: 5 }], pts: 60000, plus: { text: 'バターを18個はじく', ok: (g) => g.butters >= 18 } },
+  { name: '火力ぜんかい', talk: 'オーブンを あつあつに しよう！\n休まず つなげるのが コツ。', need: [{ k: 'fevers', n: 2 }], pts: 80000, plus: { text: 'オーブン全開を5回', ok: (g) => g.fevers >= 5 } },
+  { name: '氷と木箱', ice: 7, rate: 0.05, box: 5, boxRate: 0.03, gift: 3, talk: '氷も 木箱も やってきた！\nどっちから かたづける？', need: [{ k: 'melted', n: 9 }, { k: 'boxes', n: 2 }], pts: 60000, plus: { text: 'スキルを使わずに配達する', ok: (g) => g.uses === 0 } },
+  { name: 'ひみつの夜市', dark: 0.64, box: 5, boxRate: 0.03, gift: 3, talk: '夜だけ ひらく 市場だよ。\n木箱の中に いいものが あるかも。', need: [{ k: 'breads', n: 90 }, { k: 'boxes', n: 2 }], pts: 50000, plus: { text: '明かりを20回ともす', ok: (g) => g.lights >= 20 } }
+];
+const WEEK = 'week', WEEK_PAY = 100;
+const dayNo = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+const weekNo = () => Math.floor((dayNo() + 3) / 7); // 端末の時刻で、月曜日から日曜日まで
+const daysLeft = () => 7 - (dayNo() + 3) % 7;
+let thisWeek = weekNo();
+const stageAt = (i) => (i === WEEK ? WEEKLY[thisWeek % WEEKLY.length] : STAGES[i]);
 const STOPS = 6; // 1章のマス数
 const SPOTS = [[92, 672], [286, 588], [104, 494], [286, 404], [104, 312], [270, 208]].map(([x, y]) => ({ x, y }));
 const CHAPTERS = [{ name: '商店街', intro: 'intro', end: 'end' }, { name: '雪の丘', intro: 'intro2', end: 'end2' }, { name: '港町', intro: 'intro3', end: 'end3' }, { name: '夜の森', intro: 'intro4', end: 'end4' }, { name: 'パンまつり', intro: 'intro5', end: 'end5' }];
@@ -328,6 +361,17 @@ function drawIce(c, x, y, r) {
   c.strokeStyle = '#FFFFFF'; c.lineWidth = 3; c.stroke(); c.lineCap = 'round'; c.lineWidth = 4;
   c.beginPath(); c.moveTo(-19, -8); c.lineTo(-8, -19); c.moveTo(-19, 3); c.lineTo(-14, -2); c.stroke();
   c.restore();
+}
+// 見分けやすい表示のしるし（パグ●、黒パグ★、しば▲、わたいぬ■、ブル♥）
+function drawMark(c, t, x, y, k) {
+  c.save(); c.translate(x, y); c.scale(k, k); ell(c, 0, 0, 13, 13, '#1B2250'); ell(c, 0, 0, 11, 11, '#FFFFFF');
+  c.fillStyle = '#1B2250'; c.beginPath();
+  if (t === 0) c.arc(0, 0, 6.2, 0, Math.PI * 2);
+  else if (t === 1) for (let i = 0; i < 10; i++) { const q = i % 2 ? 3.8 : 9, a = -Math.PI / 2 + i * Math.PI / 5; c.lineTo(Math.cos(a) * q, Math.sin(a) * q); }
+  else if (t === 2) { c.moveTo(0, -8); c.lineTo(7.6, 5); c.lineTo(-7.6, 5); }
+  else if (t === 3) c.rect(-5.6, -5.6, 11.2, 11.2);
+  else { c.moveTo(0, 7.5); c.bezierCurveTo(-13, -1, -6, -10, 0, -4); c.bezierCurveTo(6, -10, 13, -1, 0, 7.5); }
+  c.closePath(); c.fill(); c.restore();
 }
 function drawBox(c, x, y, r, a) {
   c.save(); c.translate(x, y); c.rotate(a || 0); c.scale(r / 30, r / 30); c.lineJoin = 'round';
@@ -436,7 +480,9 @@ function loadSave(best) {
   const m = (d && d.map) || {}, st = Array.isArray(m.stars) ? m.stars : [];
   const map = { stars: STAGES.map((x, i) => num(st[i], 7)) };
   CHAPTERS.forEach((c) => { map[c.intro] = m[c.intro] === true; map[c.end] = m[c.end] === true; });
-  return { coins: num(d && d.coins, 9999999), mates, card, map };
+  const w = (d && d.week) || {};
+  const week = { no: num(w.no, 1e6), stars: num(w.stars, 7), best: num(w.best, 1e9), done: num(w.done, 1e6) };
+  return { coins: num(d && d.coins, 9999999), mates, card, map, week };
 }
 
 // 長くつなげたときの声かけ（長い順）
@@ -519,8 +565,22 @@ function prep(el, w, h) {
   const c = el.getContext('2d'); c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, w, h); return c;
 }
 
+// ---- 音楽（すべてオリジナル。音声ファイルなし） ----
+// mel: 1文字が8分音符。1〜7は音階、8・9は1オクターブ上のド・レ、「.」は休み。bass: 小節ごとの和音
+const SONGS = {
+  home: { bpm: 104, root: 60, bass: '16451641', mel: '5.3.5.8.6.8.6.3.4.6.8.6.5...2...5.3.5.8.9.8.6.3.4.3.2.5.1.......' },
+  play: { bpm: 126, root: 65, bass: '14151451', mel: '3.35.5..6.64.4..5.53.1..2...5...3.35.8..8.64.6..7.5.2.4.1...1...' },
+  ch0: { bpm: 112, root: 67, bass: '15634145', mel: '1.2.3.5.2...5...6.5.3.1.3.......4.5.6.4.3.5.3.1.2.4.6.4.5...2...' },
+  ch1: { bpm: 92, root: 62, wave: 'sine', bass: '13414325', mel: '8...5...7...3...6.5.4...5.......6...8...7...5...4.3.2...5.......' },
+  ch2: { bpm: 120, root: 57, bass: '11415415', mel: '5.6.5.3.1.3.5...6.8.6.4.5.......7.5.2.5.6.4.1.4.3.5.8.5.2.......' },
+  ch3: { bpm: 84, root: 57, minor: true, wave: 'sine', bass: '16451645', mel: '1...3...6...5...4.3.4.6.5.......8...7...6...3...4.3.2.7.5.......' },
+  ch4: { bpm: 138, root: 60, bass: '14516451', mel: '5.5.8.8.6.6.9.8.7.5.7.9.8...5...8.6.3.6.8.6.4.6.5.7.9.7.8...8...' }
+};
+const MAJOR = [0, 2, 4, 5, 7, 9, 11], MINOR = [0, 2, 3, 5, 7, 8, 10];
+const pitch = (song, deg) => song.root + (song.minor ? MINOR : MAJOR)[(deg - 1) % 7] + 12 * Math.floor((deg - 1) / 7);
+
 class Component extends DCLogic {
-  state = { screen: 'title', mate: 0, paused: false, hud: 0, best: 0, newBest: false, sound: true, item: false, from: 'title', news: null, stage: 0, talk: 'intro', line: 0, gain: 0, chap: 0, again: false };
+  state = { screen: 'title', mate: 0, paused: false, hud: 0, best: 0, newBest: false, sound: true, item: false, bgm: true, easy: false, from: 'title', news: null, stage: 0, talk: 'intro', line: 0, gain: 0, chap: 0, again: false };
   save = loadSave(0);
   g = null; raf = 0; board = null; calm = false;
 
@@ -542,7 +602,7 @@ class Component extends DCLogic {
     if (this.save.map.end4) { drawMoon(c, 22, 108, 13, '#2F4FC4'); drawFly(c, 48, 92, 2); drawFly(c, 20, 82, 2); }
     if (this.save.map.end5) drawCrown(c, 39, 24, 1, this.save.map.stars.every((b) => b === 7) ? '#FFC93C' : '#E3ECFB');
   };
-  dogRefs = DOGS.map((d, t) => (el) => { if (el) drawDog(prep(el, 52, 52), t, 26, 27, 23, 0); });
+  dogRefs = DOGS.map((d, t) => (el) => { if (!el) return; const c = prep(el, 52, 52); drawDog(c, t, 26, 27, 23, 0); if (this.state.easy) drawMark(c, t, 41, 41, 0.8); });
   mateRef = (el) => { if (el) drawDog(prep(el, 54, 54), this.state.mate, 27, 28, 24, 0); };
   resultRef = (el) => { if (el) drawDog(prep(el, 84, 84), this.state.mate, 42, 44, 38, 0); };
   boardRef = (el) => { this.board = el; if (el) this.draw(); };
@@ -552,7 +612,10 @@ class Component extends DCLogic {
     this.onMq = () => { this.calm = !!(this.mq && this.mq.matches); };
     this.onMq();
     if (this.mq && this.mq.addEventListener) this.mq.addEventListener('change', this.onMq);
-    try { const b = Number(localStorage.getItem('koropug-best')) || 0; this.save = loadSave(b); this.setState({ best: b }); if (localStorage.getItem('koropug-sound') === 'off') this.setState({ sound: false }); } catch (e) {}
+    try { const b = Number(localStorage.getItem('koropug-best')) || 0; this.save = loadSave(b); this.setState({ best: b }); const off = localStorage.getItem('koropug-sound') === 'off', bgm = localStorage.getItem('koropug-bgm');
+      // 音を消していた人には、BGMも切った状態ではじめる
+      this.setState({ sound: !off, bgm: bgm ? bgm === 'on' : !off, easy: localStorage.getItem('koropug-easy') === 'on' }); } catch (e) {}
+    this.newWeek();
   }
   componentWillUnmount() {
     cancelAnimationFrame(this.raf);
@@ -562,7 +625,7 @@ class Component extends DCLogic {
   // --- 配達マップ
   nextStop() { const i = this.save.map.stars.findIndex((b) => !(b & 1)); return i < 0 ? STAGES.length : i; }
   openMap = () => this.showMap(chapterOf(this.nextStop()));
-  toMap = () => this.showMap(chapterOf(this.state.stage));
+  toMap = () => { if (this.state.stage === WEEK) this.home(); else this.showMap(chapterOf(this.state.stage)); };
   prevMap = () => this.showMap(this.state.chap - 1);
   nextMap = () => this.showMap(this.state.chap + 1);
   // 見ていないお話があれば先に見せてから、その章のマップを開く
@@ -594,6 +657,17 @@ class Component extends DCLogic {
     if (!m[k]) { m[k] = true; if (CHAPTERS.some((c) => c.end === k)) this.save.coins += CHAPTER_PAY; this.store(); }
     this.goMap(CHAPTERS.findIndex((c) => c.intro === k || c.end === k));
   };
+  sampleRef = (el) => { this.sampleEl = el; this.drawSample(); };
+  drawSample() {
+    if (!this.sampleEl) return;
+    const c = prep(this.sampleEl, 342, 170);
+    c.fillStyle = '#2F4FC4'; c.fillRect(0, 0, 342, 85); c.fillStyle = '#131A3E'; c.fillRect(0, 85, 342, 85);
+    [43, 128].forEach((y, dim) => DOGS.forEach((d, t) => {
+      const x = 39 + t * 66;
+      c.globalAlpha = dim ? (this.state.easy ? 0.45 : 0.25) : 1; drawDog(c, t, x, y, 28, 0); c.globalAlpha = 1;
+      if (this.state.easy) drawMark(c, t, x + 16, y + 16, 1);
+    }));
+  }
   storyRef = (el) => { this.storyEl = el; this.drawTalk(); };
   mapRef = (el) => { this.mapEl = el; this.paintMap(); };
   drawTalk() {
@@ -618,6 +692,12 @@ class Component extends DCLogic {
     if (line[2]) { [[1, 84, 196], [4, 258, 196], [2, 66, 280], [3, 276, 280], [0, 171, 262]].forEach(([t, x, y]) => drawDog(c, t, x, y, t ? 46 : 62, 0)); drawCrown(c, 171, 196, 1.6, '#FFC93C'); return; }
     ell(c, 171, 316, 88, 14, 'rgba(27,34,80,0.18)'); drawDog(c, who, 171, 214, 98, 0);
   }
+  // 週が変わっていたら、今週の星と記録を新しくする（クリアした週の数は残す）
+  newWeek() {
+    thisWeek = weekNo();
+    if (this.save.week.no !== thisWeek) { this.save.week = { no: thisWeek, stars: 0, best: 0, done: this.save.week.done }; }
+  }
+  openWeek = () => { this.newWeek(); this.store(); this.openStage(WEEK); };
   openStage(i) { this.setState({ screen: 'stage', stage: i }); }
   goStage = () => this.begin(this.state.stage);
 
@@ -671,7 +751,7 @@ class Component extends DCLogic {
     if (less) this.save.coins -= ITEM_PRICE;
     if (this.save.card.full) this.save.card = newCard(this.save.card.no + 1, this.save.mates);
     this.store();
-    const g = { stage, cleared: false, face: [0, 0, 0, 0, 0], uses: 0, melted: 0, boxes: 0, lights: 0, lamps: [], flash: 3, night: 0, dark: stage === null ? 0 : STAGES[stage].dark || 0, less, link: 0, breads: 0, butters: 0, multi: 0, b: [], chain: [], fx: [], pops: [], score: 0, coins: 0, time: this.props.seconds ?? 60, lead: 1.4, gauge: 0, fever: 0, skill: 0, combo: 0, comboT: 0, maxCombo: 0, longest: 0, freeze: 0, last: 0, tick: 0, acc: 0, ptr: null, fevers: 0, idle: 0, look: 0, hint: null, stuck: 0, ending: false, endT: 0, lastBonus: 0, bits: [], quake: 0, stop: 0, shakeT: 0, jam: 0, beep: 11, tosses: 0, tossT: 0 };
+    const g = { stage, cleared: false, face: [0, 0, 0, 0, 0], uses: 0, melted: 0, boxes: 0, lights: 0, lamps: [], flash: 3, night: 0, dark: stage === null ? 0 : stageAt(stage).dark || 0, less, link: 0, breads: 0, butters: 0, multi: 0, b: [], chain: [], fx: [], pops: [], score: 0, coins: 0, time: this.props.seconds ?? 60, lead: 1.4, gauge: 0, fever: 0, skill: 0, combo: 0, comboT: 0, maxCombo: 0, longest: 0, freeze: 0, last: 0, tick: 0, acc: 0, ptr: null, fevers: 0, idle: 0, look: 0, hint: null, stuck: 0, ending: false, endT: 0, lastBonus: 0, bits: [], quake: 0, stop: 0, shakeT: 0, jam: 0, beep: 11, tosses: 0, tossT: 0 };
     this.g = g;
     // 最初は互いちがいに並べて落とす（上で詰まらないように）
     for (let i = 0; i < COUNT; i++) {
@@ -679,7 +759,7 @@ class Component extends DCLogic {
       p.x = R + 4 + k * 66 + (row % 2 ? 20 : 0) + Math.random() * 4; p.y = H - R - 330 - row * 62;
       g.b.push(p);
     }
-    const st = stage === null ? {} : STAGES[stage], mix = g.b.slice().sort(() => Math.random() - 0.5);
+    const st = stage === null ? {} : stageAt(stage), mix = g.b.slice().sort(() => Math.random() - 0.5);
     mix.splice(0, st.ice || 0).forEach((p) => { p.ice = true; });
     mix.splice(0, st.box || 0).forEach((p) => { p.box = true; });
     mix.splice(0, st.gift || 0).forEach((p) => { p.butter = true; });
@@ -699,9 +779,10 @@ class Component extends DCLogic {
     if (news.goals.length) this.fanfare();
     let gain = 0;
     if (g.stage !== null) {
-      const got = starsOf(g, STAGES[g.stage]), had = this.save.map.stars[g.stage];
-      gain = starCount(got & ~had) * STAR_PAY; g.stars = got;
-      this.save.map.stars[g.stage] = had | got; this.save.coins += gain; this.store();
+      const week = g.stage === WEEK, w = this.save.week, got = starsOf(g, stageAt(g.stage)), had = week ? w.stars : this.save.map.stars[g.stage];
+      gain = starCount(got & ~had) * (week ? WEEK_PAY : STAR_PAY); g.stars = got;
+      if (week) { if (got & ~had & 1) w.done += 1; w.stars = had | got; w.best = Math.max(w.best, g.score); } else this.save.map.stars[g.stage] = had | got;
+      this.save.coins += gain; this.store();
     }
     this.setState({ news, gain, screen: g.stage === null ? 'result' : 'done', newBest: isBest, best: isBest ? g.score : this.state.best });
   }
@@ -744,7 +825,7 @@ class Component extends DCLogic {
     g.shakeT = Math.max(0, g.shakeT - dt);
     this.toss(dt);
     this.unjam(dt);
-    if (g.stage !== null && !g.cleared && needMet(g, STAGES[g.stage])) {
+    if (g.stage !== null && !g.cleared && needMet(g, stageAt(g.stage))) {
       g.cleared = true; this.fanfare(); g.fx = g.fx.filter((f) => !f.cheer);
       g.fx.push({ x: W / 2, y: 190, text: '配達クリア！', life: 1.3, size: 40 });
     }
@@ -758,7 +839,7 @@ class Component extends DCLogic {
     if (g.dark) {
       // はじめの数秒、スキルのあと、オーブン全開のあいだは全体が明るい
       g.flash = Math.max(0, g.flash - dt);
-      const to = g.flash > 0 || g.fever > 0 || g.ending ? 0 : g.dark;
+      const to = g.flash > 0 || g.fever > 0 || g.ending ? 0 : g.dark * (this.state.easy ? 0.7 : 1);
       g.night += Math.max(-dt * 3, Math.min(dt * 0.8, to - g.night));
       g.lamps.forEach((p) => { p.life -= dt; }); g.lamps = g.lamps.filter((p) => p.life > 0);
     }
@@ -831,14 +912,61 @@ class Component extends DCLogic {
       o.connect(v); v.connect(this.ac.destination); o.start(t); o.stop(t + len);
     } catch (e) {}
   }
+  // いまの場面に合う曲名。止めるときは null
+  songNow() {
+    const s = this.state, g = this.g;
+    if (!s.bgm || document.hidden || s.paused) return null;
+    if (s.screen === 'story') return 'ch' + CHAPTERS.findIndex((c) => c.intro === s.talk || c.end === s.talk);
+    if (s.screen === 'map') return 'ch' + s.chap;
+    if (s.screen === 'play' && g.stage === null) return 'play';
+    if (s.screen === 'stage' || s.screen === 'done' || s.screen === 'play') {
+      if (s.stage !== WEEK) return 'ch' + chapterOf(s.stage);
+      const w = stageAt(WEEK); return w.dark ? 'ch3' : w.ice ? 'ch1' : w.box ? 'ch2' : 'ch4';
+    }
+    return 'home';
+  }
+  music() {
+    if (!this.ac || this.ac.state !== 'running') return;
+    const name = this.songNow(), now = this.ac.currentTime;
+    if (name !== this.song) {
+      // 前の曲は短く消して、新しい曲を頭から鳴らす
+      if (this.bus) { const old = this.bus; old.gain.cancelScheduledValues(now); old.gain.setTargetAtTime(0, now, 0.08); setTimeout(() => old.disconnect(), 900); this.bus = null; }
+      this.song = name; this.beat = 0; this.beatT = now + 0.12;
+      if (name) { this.bus = this.ac.createGain(); this.bus.gain.value = 0.55; this.bus.connect(this.ac.destination); }
+    }
+    if (!name) return;
+    if (this.beatT < now) this.beatT = now + 0.05; // 処理が遅れたら、まとめて鳴らさず続きから
+    const song = SONGS[name], g = this.g;
+    while (this.beatT < now + 0.3) {
+      const hurry = this.state.screen === 'play' && g && (g.fever > 0 || (g.time <= 10 && g.lead <= 0)) ? 1.18 : 1;
+      const len = 30 / song.bpm / hurry, i = this.beat % 64, k = i % 8, deg = +song.mel[i], chord = +song.bass[Math.floor(i / 8)];
+      if (deg) { let n = 1; while (n < 4 && song.mel[i + n] === '.') n += 1; this.play(pitch(song, deg), this.beatT, len * n * 0.95, 0.13, song.wave || 'triangle'); }
+      if (k === 0 || k === 4) this.play(pitch(song, chord) - 24 + (k ? 7 : 0), this.beatT, len * 3, 0.16, 'triangle');
+      if (k === 2 || k === 6) [0, 2, 4].forEach((d) => this.play(pitch(song, chord + d) - 12, this.beatT, len * 1.4, 0.035, 'sine'));
+      this.beat += 1; this.beatT += len;
+    }
+  }
+  play(midi, t, len, vol, type) {
+    const o = this.ac.createOscillator(), v = this.ac.createGain();
+    o.type = type; o.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
+    v.gain.setValueAtTime(0.0001, t); v.gain.linearRampToValueAtTime(vol, t + 0.015); v.gain.exponentialRampToValueAtTime(0.001, t + len);
+    o.connect(v); v.connect(this.bus); o.start(t); o.stop(t + len + 0.02);
+  }
   note(i) { const k = [0, 2, 4, 7, 9]; return 392 * Math.pow(2, (Math.floor(i / 5) * 12 + k[i % 5]) / 12); }
   fanfare() { [0, 2, 3, 5].forEach((n, i) => this.tone(this.note(n), i * 0.08, 0.25, 0.12)); }
   buzz(ms) { try { if (this.state.sound && navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
-  toggleSound = () => {
-    const on = !this.state.sound;
-    try { localStorage.setItem('koropug-sound', on ? 'on' : 'off'); } catch (e) {}
-    this.setState({ sound: on });
-  };
+  flip(key) {
+    const on = !this.state[key];
+    try { localStorage.setItem('koropug-' + key, on ? 'on' : 'off'); } catch (e) {}
+    this.wake(); this.setState({ [key]: on });
+    if (key === 'easy') { this.drawSample(); if (this.g) this.draw(); }
+  }
+  switches() {
+    return [['sound', '効果音', '効果音', '消したときの音と ふるえ'], ['bgm', '音楽', '音楽', '場面ごとに 曲が変わる'], ['easy', '見分けやすい表示', '見やすく', '顔に しるしをつけ、夜も明るく']].map(([k, name, short, note]) => {
+      const on = this.state[k];
+      return { name, short, note, on, state: on ? 'オン' : 'オフ', bg: on ? '#FFC93C' : '#D5DCE8', flip: () => this.flip(k) };
+    });
+  }
 
   step(dt) {
     const b = this.g.b, n = b.length;
@@ -987,8 +1115,8 @@ class Component extends DCLogic {
     for (let i = 0; i < list.length; i++) {
       const p = this.spawn(0);
       p.x = R + 4 + ((i * 2 + lane) % 5) * 70 + Math.random() * 6; p.y = -R - Math.floor(i / 5) * 63 - Math.random() * 4; p.vy = 300;
-      if (g.stage !== null && Math.random() < (STAGES[g.stage].rate || 0) && g.b.filter((q) => q.ice).length < ICE_MAX) p.ice = true;
-      else if (g.stage !== null && Math.random() < (STAGES[g.stage].boxRate || 0) && g.b.filter((q) => q.box).length < BOX_MAX) p.box = true;
+      if (g.stage !== null && Math.random() < (stageAt(g.stage).rate || 0) && g.b.filter((q) => q.ice).length < ICE_MAX) p.ice = true;
+      else if (g.stage !== null && Math.random() < (stageAt(g.stage).boxRate || 0) && g.b.filter((q) => q.box).length < BOX_MAX) p.box = true;
       g.b.push(p);
     }
   }
@@ -1067,6 +1195,12 @@ class Component extends DCLogic {
     for (const p of g.bits) { c.globalAlpha = Math.min(1, p.life / 0.25); ell(c, p.x, p.y, p.r, p.r, p.color); }
     c.restore();
     if (g.night > 0.01) this.paintNight(c);
+    // しるしは暗い幕の上に描くので、夜でも見える
+    if (this.state.easy) for (const p of g.b) {
+      if (p.butter || p.box || p.y < -R) continue;
+      c.globalAlpha = first && !g.chain.includes(p) && !this.joins(p) ? 0.4 : 1;
+      drawMark(c, p.t, p.x + 17, p.y + 17, 1);
+    }
     c.globalAlpha = 1; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
     const label = (s, x, y, size) => {
       c.font = size + 'px "Mochiy Pop One", "M PLUS Rounded 1c", sans-serif';
@@ -1107,27 +1241,29 @@ class Component extends DCLogic {
   }
 
   mapView() {
-    const s = this.state, g = this.g, m = this.save.map, st = STAGES[s.stage], next = this.nextStop();
-    const inStage = !!g && g.stage !== null, done = s.screen === 'done' && inStage, bits = done ? g.stars : m.stars[s.stage];
-    const last = s.stage % STOPS === STOPS - 1, first = s.chap * STOPS, ending = m[CHAPTERS[chapterOf(s.stage)].end], ok = done && (bits & 1), line = TALKS[s.talk][s.line];
+    const s = this.state, g = this.g, m = this.save.map, st = stageAt(s.stage), next = this.nextStop();
+    const inStage = !!g && g.stage !== null, done = s.screen === 'done' && inStage, bits = done ? g.stars : (s.stage === WEEK ? this.save.week.stars : m.stars[s.stage]);
+    const week = s.stage === WEEK, w = this.save.week, last = !week && s.stage % STOPS === STOPS - 1, first = s.chap * STOPS, ending = !week && m[CHAPTERS[chapterOf(s.stage)].end], ok = done && (bits & 1), line = TALKS[s.talk][s.line];
     const prevOff = s.chap === 0, nextOff = s.chap + 1 >= CHAPTERS.length || !m[CHAPTERS[s.chap].end];
-    const memo = inStage ? STAGES[g.stage].need.map((p) => needName(p) + ' ' + Math.min(p.n, needGot(g, p)) + '/' + p.n).join('　') : '';
+    const memo = inStage ? stageAt(g.stage).need.map((p) => needName(p) + ' ' + Math.min(p.n, needGot(g, p)) + '/' + p.n).join('　') : '';
     return {
       isMap: s.screen === 'map', isStory: s.screen === 'story', isStage: s.screen === 'stage', isDone: s.screen === 'done',
       openMap: this.openMap, toMap: this.toMap, mapInk: s.chap === 3 ? '#FFFFFF' : '#1B2250', mapStar: s.chap === 3 ? '#FFC93C' : '#A86400', prevMap: this.prevMap, nextMap: this.nextMap, prevOff, nextOff, prevBg: prevOff ? '#D5DCE8' : (s.chap === 3 ? '#FFFFFF' : '#1B2250'), prevInk: prevOff ? '#5A6280' : (s.chap === 3 ? '#1B2250' : '#FFFFFF'), nextBg: nextOff ? '#D5DCE8' : '#1B2250', nextInk: nextOff ? '#5A6280' : '#FFFFFF', chapName: '第' + (s.chap + 1) + '章 ' + CHAPTERS[s.chap].name, replayStory: this.replayStory, nextTalk: this.nextTalk, skipStory: this.endTalk, goStage: this.goStage,
       mapRef: this.mapRef, storyRef: this.storyRef, starSum: m.stars.slice(first, first + STOPS).reduce((a, b) => a + starCount(b), 0),
       stops: SPOTS.map((x, k) => {
         const i = first + k, b = m.stars[i], off = i > next, n = starCount(b), left = x.x < 195;
-        return { no: off ? '？' : k + 1, off, name: STAGES[i].name, stars: '★'.repeat(n) + '☆'.repeat(3 - n), open: () => this.openStage(i), label: (k + 1) + '、' + STAGES[i].name + (off ? '、まだ行けない' : '、星' + n + 'こ'),
+        return { no: off ? '？' : k + 1, off, name: stageAt(i).name, stars: '★'.repeat(n) + '☆'.repeat(3 - n), open: () => this.openStage(i), label: (k + 1) + '、' + stageAt(i).name + (off ? '、まだ行けない' : '、星' + n + 'こ'),
           left: x.x - 36 + 'px', top: x.y - 36 + 'px', textLeft: (left ? 4 : 254) + 'px', textTop: x.y + 38 + 'px', bg: off ? '#D5DCE8' : (b & 1 ? '#FFC93C' : '#FFFFFF'), ring: i === next ? '#E2472A' : '#FFFFFF' };
       }),
       talkName: DOGS[line[0]].name, talkText: line[1], talkNext: s.line + 1 >= TALKS[s.talk].length ? 'マップへ' : 'つぎへ',
-      stageName: (s.stage % STOPS + 1) + '. ' + st.name, stageTalk: st.talk,
+      stageName: week ? '今週：' + st.name : (s.stage % STOPS + 1) + '. ' + st.name,
+      stageTalk: st.talk + (week ? '\n星1つ' + WEEK_PAY + '枚。あと' + daysLeft() + '日\n今週のベスト ' + w.best.toLocaleString('ja-JP') + '点、クリア ' + w.done + '週' : ''),
+      openWeek: this.openWeek, weekStars: '★'.repeat(starCount(w.stars)) + '☆'.repeat(3 - starCount(w.stars)), leaveText: week ? 'タイトルにもどる' : 'マップにもどる', leaveShort: week ? 'タイトルへ' : 'マップへ',
       marks: [st.need.map(needText).join('、'), st.pts.toLocaleString('ja-JP') + '点とる', st.plus.text].map((text, i) => { const on = bits >> i & 1; return { text, star: on ? '★' : '☆', ink: on ? '#C98A00' : '#6B7390', label: on ? 'できた' : 'まだ' }; }),
       inStage, memoText: (inStage && g.cleared ? 'クリア！ 星をねらおう　' : 'お届け　') + (inStage && g.cleared ? '' : memo), memoBg: inStage && g.cleared ? '#FFC93C' : '#1B2250', memoInk: inStage && g.cleared ? '#1B2250' : '#FFFFFF',
-      doneOk: !!ok, doneTitle: ok ? '配達できた！' : 'もうすこし！', doneMemo: memo, starPay: s.gain ? '、星のごほうび +' + s.gain + '枚' : '',
+      doneOk: !!ok && !week, doneTitle: ok ? '配達できた！' : 'もうすこし！', doneMemo: memo, starPay: s.gain ? '、星のごほうび +' + s.gain + '枚' : '',
       doneNews: s.news && s.news.goals.length ? 'お題カードも' + s.news.goals.length + 'つできた！' + (s.news.pay ? ' +' + s.news.pay + '枚' : '') : (s.newBest ? '自己ベスト更新！' : ''),
-      doneGo: ok ? (last ? this.toMap : () => this.openStage(s.stage + 1)) : this.goStage, doneGoText: ok ? (last ? (ending ? 'マップへ' : 'お話のつづき') : 'つぎの配達へ') : 'もう一回'
+      doneGo: ok && !week ? (last ? this.toMap : () => this.openStage(s.stage + 1)) : this.goStage, doneGoText: ok && !week ? (last ? (ending ? 'マップへ' : 'お話のつづき') : 'つぎの配達へ') : 'もう一回'
     };
   }
 
@@ -1144,7 +1280,7 @@ class Component extends DCLogic {
       ...this.mapView(), ...this.cardView(), toggleItem: this.toggleItem,
       mateName: d.name, skillName: d.skill, skillText: this.skillText(s.mate) + '（' + d.name + 'を' + dNeed + '個つなげると使える）',
       start: this.start, home: this.home, togglePause: this.togglePause, useSkill: this.useSkill, shake: this.shake,
-      toggleSound: this.toggleSound, soundOn: s.sound, soundOff: !s.sound, soundText: s.sound ? '音を消す' : '音を出す', lastBonus: (g ? g.lastBonus : 0).toLocaleString('ja-JP'),
+      switches: this.switches(), isSet: s.screen === 'set', openSet: () => this.open('set'), sampleRef: this.sampleRef, lastBonus: (g ? g.lastBonus : 0).toLocaleString('ja-JP'),
       down: this.down, move: this.move, up: this.up,
       scoreText: (g ? g.score : 0).toLocaleString('ja-JP'), timeText: String(time),
       timeBg: g && g.freeze > 0 ? '#FFC93C' : (time <= 10 ? '#C93416' : '#FFFFFF'), timeInk: time <= 10 && !(g && g.freeze > 0) ? '#FFFFFF' : '#1B2250',
@@ -1220,7 +1356,11 @@ class Component extends DCLogic {
   };
   fit(); window.addEventListener('resize', fit);
   // 別の画面に切りかえたら自動で一時停止
+  // 音楽は最初に画面をさわったあとで鳴りはじめる（ブラウザの決まり）
+  app.addEventListener('click', () => { game.wake(); });
+  setInterval(() => game.music(), 80);
   document.addEventListener('visibilitychange', () => {
+    game.music();
     if (document.hidden && game.state.screen === 'play' && !game.state.paused) game.togglePause();
   });
   app.addEventListener('contextmenu', (e) => e.preventDefault());

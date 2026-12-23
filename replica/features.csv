@@ -16,10 +16,10 @@ feature,area,priority,original,clone,notes
 はじめての人への遊び方案内,onboarding,should,yes,no,
 相棒ごとの自己ベスト,progression,should,yes,no,original列は未検証
 スキルの種類をふやす,core,should,yes,yes,ブルを「なかよしリンク」に変更済み
-期間限定イベント,live,could,yes,no,日付だけで切り替える週がわりのお題なら実現できる
+期間限定イベント,live,could,yes,yes,「今週の配達」として実装済み(8週でひとまわり)
 結果をシェアする画像,social,could,yes,no,original列は未検証
-BGM,feel,could,yes,no,original列は未検証。いまは効果音のみ
-見分けやすい表示モード,accessibility,could,no,no,本家レビューの不満点。差別化になる
+BGM,feel,could,yes,yes,その場で合成する7曲を実装済み。original列は未検証
+見分けやすい表示モード,accessibility,could,no,yes,顔ごとのしるしを実装済み。本家レビューの不満点
 ハート(プレイ回数制限),live,could,yes,skip,面白さを下げるため入れない
 有料ガチャ・動画広告,live,could,yes,skip,レビューに不満がある。入れない
 フレンドとのハート送り,social,could,yes,skip,LINEの友だち網が前提
