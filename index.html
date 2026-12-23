@@ -559,9 +559,8 @@ function drawButter(c, x, y, r, a, bk) {
   }
   c.restore();
 }
-function prep(el, w, h) {
-  const k = 3;
-  if (el.width !== w * k) { el.width = w * k; el.height = h * k; }
+function prep(el, w, h, k = 3) {
+  if (el.width !== Math.round(w * k)) { el.width = w * k; el.height = h * k; }
   const c = el.getContext('2d'); c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, w, h); return c;
 }
 
@@ -787,11 +786,25 @@ class Component extends DCLogic {
     this.setState({ news, gain, screen: g.stage === null ? 'result' : 'done', newBest: isBest, best: isBest ? g.score : this.state.best });
   }
 
+  // 盤面の細かさ。動きが重い端末では、なめらかさを優先して少しずつ下げる
+  fine = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
+  pace(ms) {
+    if (this.paceEnd || ms > 250) return;
+    this.paceSum = (this.paceSum || 0) + ms; this.paceN = (this.paceN || 0) + 1;
+    if (this.paceN < 30) return;
+    const avg = this.paceSum / this.paceN; this.paceSum = this.paceN = 0;
+    if (this.paceWas && avg > this.paceWas * 0.9) { this.fine = this.fineWas; this.paceEnd = true; return; } // 下げても変わらないなら元にもどす
+    this.paceWas = 0;
+    if (avg < 22) return;
+    if (this.fine <= 1.5) { this.paceEnd = true; return; }
+    this.paceWas = avg; this.fineWas = this.fine; this.fine = this.fine > 2 ? 2 : 1.5;
+  }
   loop = (now) => {
     const g = this.g;
     if (!g || this.state.screen !== 'play') return;
     this.raf = requestAnimationFrame(this.loop);
     if (this.state.paused || this.state.screen !== 'play') { g.last = 0; return; }
+    if (g.last) this.pace(now - g.last);
     const dt = g.last ? Math.min(0.05, (now - g.last) / 1000) : 0.016;
     g.last = now;
     // バターがはじけた瞬間だけ、ほんの少し止めて重みを出す
@@ -1001,29 +1014,63 @@ class Component extends DCLogic {
   }
   down = (e) => {
     const g = this.g; if (!g || this.state.paused || g.lead > 0 || g.ending) return;
+    if (g.chain.length && e.pointerId !== g.pid && !e.isPrimary) return; // なぞっている間、2本目の指は無視する
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
-    const pt = this.point(e), hit = this.at(pt); if (!hit) return;
-    if (hit.butter) { this.burst(hit); return; }
-    if (shut(hit)) { this.tone(hit.ice ? 1400 : 180, 0, 0.06, 0.08, 'sine'); return; }
-    g.chain = [hit]; g.ptr = pt; this.tone(this.note(0), 0, 0.12, 0.1);
+    const pt = this.point(e), hit = this.at(pt);
+    g.pid = e.pointerId; g.chain = []; g.ptr = null; g.alt = null; g.seen = new Set();
+    if (hit && hit.butter) { g.pid = null; this.burst(hit); return; }
+    if (hit && shut(hit)) this.tone(hit.ice ? 1400 : 180, 0, 0.06, 0.08, 'sine');
+    g.ptr = pt; this.extend(pt);
   };
   move = (e) => {
-    const g = this.g; if (!g || !g.chain.length) return;
-    const to = this.point(e), from = g.ptr || to;
-    const steps = Math.max(1, Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / 10));
-    for (let i = 1; i <= steps; i++) this.extend({ x: from.x + (to.x - from.x) * i / steps, y: from.y + (to.y - from.y) * i / steps });
-    g.ptr = to;
+    const g = this.g; if (!g || !g.ptr || e.pointerId !== g.pid || g.ending || this.state.paused) return;
+    // 1コマの間に指が通った細かい点も使い、曲がった動きをそのまま追う
+    const fine = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+    for (const q of fine.length ? fine : [e]) {
+      const to = this.point(q), from = g.ptr, steps = Math.max(1, Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / 5));
+      for (let i = 1; i <= steps; i++) this.extend({ x: from.x + (to.x - from.x) * i / steps, y: from.y + (to.y - from.y) * i / steps });
+      g.ptr = to;
+    }
   };
+  // 指の位置から、つなげられるパンだけを見て、いちばん近いものを選ぶ。ちがう顔の上を通っても引っかからない
   extend(pt) {
-    const g = this.g, c = g.chain, last = c[c.length - 1], hit = this.at(pt);
-    if (!hit || hit === last || hit.butter) return;
-    if (c.length > 1 && hit === c[c.length - 2]) { c.pop(); return; }
-    if (!this.joins(hit) || c.includes(hit)) return;
-    if (Math.hypot(hit.x - last.x, hit.y - last.y) <= R * 3) { c.push(hit); this.tone(this.note(Math.min(14, c.length - 1)), 0, 0.14, 0.12); this.buzz(8); }
+    const g = this.g, c = g.chain, last = c[c.length - 1], far = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
+    const pick = (ok, max) => { let hit = null, best = max; for (const p of g.b) { const d = far(p, pt); if (d < best && ok(p)) { best = d; hit = p; } } return hit; };
+    if (!last) {
+      const p = pick((q) => !q.butter && !shut(q), R * 1.1);
+      if (p) { c.push(p); g.seen.add(p); this.tone(this.note(0), 0, 0.12, 0.1); }
+      return;
+    }
+    const here = far(last, pt), prev = c[c.length - 2];
+    // もどすのは、指が1つ前のパンの中ほどまで来たときだけ
+    if (prev && far(prev, pt) < Math.min(R * 0.5, here)) {
+      const before = c[c.length - 3];
+      // 先回りして拾ったパンに、指があとから届いただけなら、減らさず順番を入れかえる
+      if (!g.seen.has(prev) && (!before || far(before, last) <= R * 3)) { c[c.length - 2] = last; c[c.length - 1] = prev; g.seen.add(prev); } else c.pop();
+      g.alt = null; return;
+    }
+    if (here < R * 0.6) g.seen.add(last);
+    const free = (p) => !c.includes(p) && this.joins(p), max = Math.min(R * 1.3, here);
+    let hit = pick((p) => free(p) && far(p, last) <= R * 3, max);
+    if (!hit && c.length < 3 && g.link <= 0) {
+      // さわり始めが少しずれて、となりの顔から始まったとき。指が別の同じ顔を2つたどったら、そちらで始め直す
+      const on = pick((p) => !p.butter && !shut(p) && p.t !== last.t, R * 0.9), alt = g.alt;
+      if (on && alt && on !== alt && on.t === alt.t && far(on, alt) <= R * 3 && g.b.includes(alt)) { g.chain = [alt, on]; g.seen.add(alt); g.alt = null; this.tone(this.note(1), 0, 0.14, 0.12); this.buzz(8); return; }
+      if (on) g.alt = on;
+    }
+    if (!hit) {
+      // 速くなぞって1つとばしたときは、間にある同じ顔をおぎなう
+      const over = pick(free, Math.min(R, here));
+      const mid = over && g.b.filter((p) => p !== over && free(p) && far(p, last) <= R * 3 && far(p, over) <= R * 3).sort((p, q) => far(p, last) + far(p, over) - far(q, last) - far(q, over))[0];
+      if (!mid) return;
+      c.push(mid); hit = over;
+    }
+    g.alt = null;
+    c.push(hit); this.tone(this.note(Math.min(14, c.length - 1)), 0, 0.14, 0.12); this.buzz(8);
   }
-  up = () => {
-    const g = this.g; if (!g) return;
-    const c = g.chain; g.chain = []; g.ptr = null;
+  up = (e) => {
+    const g = this.g; if (!g || (e && e.pointerId !== undefined && e.pointerId !== g.pid)) return;
+    const c = g.chain; g.chain = []; g.ptr = null; g.pid = null;
     if (c.length < 3) return;
     const last = c[c.length - 1], spot = { x: last.x, y: last.y };
     g.longest = Math.max(g.longest, c.length);
@@ -1170,7 +1217,7 @@ class Component extends DCLogic {
 
   draw() {
     const g = this.g; if (!g || !this.board) return;
-    const c = prep(this.board, W, H), hot = g.fever > 0;
+    const c = prep(this.board, W, H, this.fine), hot = g.fever > 0;
     c.fillStyle = hot ? '#E2472A' : '#2F4FC4'; c.fillRect(0, 0, W, H);
     c.strokeStyle = hot ? '#F2694F' : '#4263D6'; c.lineWidth = 2;
     for (let y = 40; y < H; y += 45) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
@@ -1206,6 +1253,11 @@ class Component extends DCLogic {
       c.font = size + 'px "Mochiy Pop One", "M PLUS Rounded 1c", sans-serif';
       c.lineWidth = 8; c.strokeStyle = '#1B2250'; c.strokeText(s, x, y); c.fillStyle = '#FFFFFF'; c.fillText(s, x, y);
     };
+    // 最後のパンから指まで線をのばし、指についてくる感じを出す
+    if (first && g.ptr) {
+      const l = g.chain[g.chain.length - 1], dx = g.ptr.x - l.x, dy = g.ptr.y - l.y, n = Math.hypot(dx, dy), m = Math.min(1, R * 3 / (n || 1));
+      if (n > 12) { c.globalAlpha = 0.65; c.strokeStyle = '#FFC93C'; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(l.x, l.y); c.lineTo(l.x + dx * m, l.y + dy * m); c.stroke(); c.globalAlpha = 1; }
+    }
     if (g.chain.length > 1) {
       c.strokeStyle = '#FFC93C'; c.lineWidth = 7; c.lineCap = 'round'; c.beginPath();
       g.chain.forEach((p, i) => { if (i) c.lineTo(p.x, p.y); else c.moveTo(p.x, p.y); }); c.stroke();
