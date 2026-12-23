@@ -117,12 +117,12 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#CFE3F
 </sc-if>
 
 <sc-if value="{{ isMap }}" hint-placeholder-val="{{ false }}">
-<div style="width: 390px; height: 844px; position: relative">
+<div style="width: 390px; height: 844px; position: relative; color: {{ mapInk }}">
 <canvas ref="{{ mapRef }}" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; display: block"></canvas>
 <div style="position: absolute; left: 24px; right: 24px; top: 36px; display: flex; align-items: center; justify-content: space-between"><h1 style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 26px; line-height: 1.3">{{ chapName }}</h1><span style="font-size: 18px; font-weight: 800">★ {{ starSum }}/18</span></div>
 <sc-for list="{{ stops }}" as="stop" hint-placeholder-count="6">
 <button type="button" onClick="{{ stop.open }}" disabled="{{ stop.off }}" aria-label="{{ stop.label }}" style="position: absolute; left: {{ stop.left }}; top: {{ stop.top }}; width: 72px; height: 72px; padding: 0; border: 5px solid {{ stop.ring }}; border-radius: 36px; background: {{ stop.bg }}; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 26px">{{ stop.no }}</button>
-<div aria-hidden="true" style="position: absolute; left: {{ stop.textLeft }}; top: {{ stop.textTop }}; width: 132px; text-align: center; font-size: 14px; line-height: 1.35; font-weight: 800; pointer-events: none"><div>{{ stop.name }}</div><div style="font-size: 18px; color: #A86400">{{ stop.stars }}</div></div>
+<div aria-hidden="true" style="position: absolute; left: {{ stop.textLeft }}; top: {{ stop.textTop }}; width: 132px; text-align: center; font-size: 14px; line-height: 1.35; font-weight: 800; pointer-events: none"><div>{{ stop.name }}</div><div style="font-size: 18px; color: {{ mapStar }}">{{ stop.stars }}</div></div>
 </sc-for>
 <div style="position: absolute; left: 24px; right: 24px; bottom: 28px; display: flex; gap: 10px">
 <button type="button" onClick="{{ home }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800; font-size: 16px; padding: 0">もどる</button>
@@ -268,28 +268,38 @@ const STAGES = [
   { name: '魚市場', box: 8, boxRate: 0.05, gift: 3, talk: '「朝いちばんの 荷物なんだ。\nどんどん ひらいておくれ！」', need: [{ k: 'boxes', n: 6 }], pts: 40000, plus: { text: 'スキルを使わずに配達する', ok: (g) => g.uses === 0 } },
   { name: '船の工場', box: 8, boxRate: 0.04, gift: 3, talk: '「船に ぬる バターを たのむ。\nつるつる すべるように なるんだ」', need: [{ k: 'butters', n: 3 }, { k: 'breads', n: 110 }], pts: 50000, plus: { text: '7個つなげる', ok: (g) => g.longest >= 7 } },
   { name: '倉庫', box: 9, boxRate: 0.06, gift: 4, talk: '「倉庫が 木箱で いっぱいだ。\nオーブンの熱で 元気を おくれ！」', need: [{ k: 'fevers', n: 1 }, { k: 'boxes', n: 6 }], pts: 60000, plus: { text: '木箱を15個ひらく', ok: (g) => g.boxes >= 15 } },
-  { name: '大きな船', box: 11, boxRate: 0.07, gift: 4, talk: '船が もうすぐ 出発するよ！\n港町さいごの お届けだ。', need: [{ k: 'breads', n: 100 }, { k: 'boxes', n: 8 }], pts: 80000, plus: { text: 'バターを12個はじく', ok: (g) => g.butters >= 12 } }
+  { name: '大きな船', box: 11, boxRate: 0.07, gift: 4, talk: '船が もうすぐ 出発するよ！\n港町さいごの お届けだ。', need: [{ k: 'breads', n: 100 }, { k: 'boxes', n: 8 }], pts: 80000, plus: { text: 'バターを12個はじく', ok: (g) => g.butters >= 12 } },
+  // 第4章。dark: 暗さ（0〜1）。LIGHT_FROM 個以上つなげると「明かり」1回と数える
+  { name: '森の入口', dark: 0.6, talk: '「くらくて こわいよう……」\n消すと まわりが 明るくなるよ。', need: [{ k: 'lights', n: 5 }], pts: 22000, plus: { text: '6個つなげる', ok: (g) => g.longest >= 6 } },
+  { name: 'ふくろうの家', dark: 0.66, talk: '「黒パグの顔のパンは\n夜空みたいで すてきだホー」', need: [{ k: 'face', t: 1, n: 15 }], pts: 26000, plus: { text: '25コンボする', ok: (g) => g.maxCombo >= 25 } },
+  { name: 'きのこ村', dark: 0.7, talk: '「村の ランプが きえちゃった。\n明かりを わけて くださいな」', need: [{ k: 'lights', n: 8 }], pts: 30000, plus: { text: 'バターを3個はじく', ok: (g) => g.butters >= 3 } },
+  { name: 'ほたるの池', dark: 0.74, gift: 1, talk: '「ほたるは バターの\nきらきらが だいすきなの」', need: [{ k: 'butters', n: 1 }, { k: 'breads', n: 80 }], pts: 38000, plus: { text: '7個つなげる', ok: (g) => g.longest >= 7 } },
+  { name: '木の上の家', dark: 0.77, talk: '「オーブン全開の 明かりなら\n木の上まで とどくかな？」', need: [{ k: 'fevers', n: 1 }, { k: 'lights', n: 8 }], pts: 45000, plus: { text: 'スキルを使わずに配達する', ok: (g) => g.uses === 0 } },
+  { name: '森のおまつり', dark: 0.8, talk: '森じゅうを 明るく てらそう！\n夜の森さいごの お届けだよ。', need: [{ k: 'breads', n: 80 }, { k: 'lights', n: 9 }], pts: 60000, plus: { text: '明かりを25回ともす', ok: (g) => g.lights >= 25 } }
 ];
 const STOPS = 6; // 1章のマス数
 const SPOTS = [[92, 672], [286, 588], [104, 494], [286, 404], [104, 312], [270, 208]].map(([x, y]) => ({ x, y }));
-const CHAPTERS = [{ name: '商店街', intro: 'intro', end: 'end' }, { name: '雪の丘', intro: 'intro2', end: 'end2' }, { name: '港町', intro: 'intro3', end: 'end3' }];
+const CHAPTERS = [{ name: '商店街', intro: 'intro', end: 'end' }, { name: '雪の丘', intro: 'intro2', end: 'end2' }, { name: '港町', intro: 'intro3', end: 'end3' }, { name: '夜の森', intro: 'intro4', end: 'end4' }];
+const LIGHT_FROM = 4, LAMP_SEC = 6; // 大きな明かりがともる個数、明かりが続く秒数
 const chapterOf = (i) => Math.min(CHAPTERS.length - 1, Math.floor(i / STOPS));
 const ICE_MAX = 16, BOX_MAX = 11, BOX_COIN = 3;
 const shut = (p) => p.ice || p.box; // 凍っているか木箱の中で、つなげられない
 const STAR_PAY = 50, CHAPTER_PAY = 300;
 // お話で出会った相棒は安く迎えられる: 番号 → [見たお話, 値段]
-const FRIENDS = { 2: ['intro', 150], 3: ['intro2', 300], 4: ['intro3', 500] };
+const FRIENDS = { 2: ['intro', 150], 3: ['intro2', 300], 4: ['intro3', 500], 1: ['intro4', 750] };
 const TALKS = {
   intro: [[0, 'おじいちゃんの パン屋さん、\nきょうから ぼくが やるんだ！'], [2, 'いいにおい！ 配達なら まかせて。\n足には 自信が あるんだ'], [0, '町のみんなに パンを届けたら\n「パンまつり」に 出られるかな？'], [2, 'まずは 商店街から。\nいっしょに がんばろう！']],
   end: [[2, '商店街の 注文、\nぜんぶ 届けたよ！'], [0, 'お店に 旗を かざってもらったんだ。\nみんな ありがとう！'], [3, 'あの…… 雪の丘にも\nパンを 届けて くれますか？'], [0, 'もちろん！\nつぎは 雪の丘へ 出発だ！']],
   intro2: [[3, '雪の丘へ ようこそ。\nさむくて パンが 凍っちゃうんです'], [0, 'わあ、カチカチだ！\nどうしたら とけるのかな？'], [3, 'となりの パンを 消すと\nほかほかに なって とけますよ'], [0, 'よーし、あったかいパンを\nみんなに 届けよう！']],
   end2: [[3, '丘の みんなが あつまって\nお茶会を ひらいて くれました'], [0, '雪の中で たべる 焼きたてパン、\nさいこうだね！'], [4, 'おーい！ 港町にも パンを たのむ！\n荷物が いっぱいで 大変なんだ'], [0, 'つぎは 港町だね。\nまっててね！']],
   intro3: [[4, '港町へ ようこそ！\n船の荷物で 道が 通れないんだ'], [0, '大きな 木箱が いっぱいだ！\nひっぱっても あかないよ'], [4, 'バターを はじくと ひらくぞ。\nスキルで ひらく 相棒も いるんだ'], [0, 'なるほど！ それじゃ\n荷ほどきも がんばろう！']],
-  end3: [[4, 'ぜんぶ 片づいた！\n船が 出られるぞ。ありがとう！'], [0, '港の みんなも\nパンを よろこんで くれたね'], [1, '……夜の森にも\nおなかを すかせた子が いるんだ'], [0, 'まっくらな 森か……。\nよし、いってみよう！']]
+  end3: [[4, 'ぜんぶ 片づいた！\n船が 出られるぞ。ありがとう！'], [0, '港の みんなも\nパンを よろこんで くれたね'], [1, '……夜の森にも\nおなかを すかせた子が いるんだ'], [0, 'まっくらな 森か……。\nよし、いってみよう！']],
+  intro4: [[1, '……だれ？ こんな夜に\n森へ来るなんて めずらしいね'], [0, 'パンを 届けに きたよ！\nでも まっくらで 見えないや'], [1, 'つなげて消すと まわりが\n明るくなる。やってみて'], [0, 'ほんとだ！ たくさん つなげて\n森を 明るく しよう！']],
+  end4: [[1, '森が こんなに 明るいの、\nはじめて 見たよ'], [0, 'みんなの 明かりが\nお星さまみたいだね！'], [2, 'たいへんだ！ もうすぐ\n「パンまつり」が 始まるよ！'], [0, 'よーし、みんなで いこう！\nおまつりの 会場へ！']]
 };
 const needGot = (g, p) => (p.k === 'face' ? g.face[p.t] : g[p.k]);
-const needText = (p) => ({ breads: 'パンを' + p.n + '個消す', butters: 'バターを' + p.n + '個はじく', fevers: 'オーブン全開を' + p.n + '回', melted: '凍ったパンを' + p.n + '個とかす', boxes: '木箱を' + p.n + '個ひらく' })[p.k] || DOGS[p.t].name + 'を' + p.n + '個消す';
-const needName = (p) => ({ breads: 'パン', butters: 'バター', fevers: 'オーブン全開', melted: 'とかす', boxes: '木箱' })[p.k] || DOGS[p.t].name;
+const needText = (p) => ({ breads: 'パンを' + p.n + '個消す', butters: 'バターを' + p.n + '個はじく', fevers: 'オーブン全開を' + p.n + '回', melted: '凍ったパンを' + p.n + '個とかす', boxes: '木箱を' + p.n + '個ひらく', lights: '明かりを' + p.n + '回（' + LIGHT_FROM + '個以上つなげる）' })[p.k] || DOGS[p.t].name + 'を' + p.n + '個消す';
+const needName = (p) => ({ breads: 'パン', butters: 'バター', fevers: 'オーブン全開', melted: 'とかす', boxes: '木箱', lights: '明かり' })[p.k] || DOGS[p.t].name;
 const needMet = (g, st) => st.need.every((p) => needGot(g, p) >= p.n);
 // 星はビットで持つ（1=クリア、2=点、4=追加の条件）
 const starsOf = (g, st) => (needMet(g, st) ? 1 + (g.score >= st.pts ? 2 : 0) + (st.plus.ok(g) ? 4 : 0) : 0);
@@ -325,24 +335,35 @@ function drawBoat(c, x, y, k) {
   c.fillStyle = '#E2472A'; c.beginPath(); c.moveTo(-25, 2); c.lineTo(25, 2); c.lineTo(16, 15); c.lineTo(-16, 15); c.closePath(); c.fill();
   c.restore();
 }
-function drawTree(c, x, y) {
+function drawMoon(c, x, y, r, sky) { ell(c, x, y, r, r, '#FFE48F'); ell(c, x + r * 0.42, y - r * 0.2, r * 0.82, r * 0.82, sky); }
+function drawFly(c, x, y, r) { ell(c, x, y, r * 2.6, r * 2.6, 'rgba(255,228,143,0.25)'); ell(c, x, y, r, r, '#FFE48F'); }
+function drawTree(c, x, y, night) {
   c.fillStyle = '#8A6242'; c.fillRect(x - 4, y + 14, 8, 12);
   [[22, 14], [18, 0], [13, -13]].forEach(([w, d]) => {
-    c.beginPath(); c.moveTo(x - w, y + d); c.lineTo(x + w, y + d); c.lineTo(x, y + d - 24); c.closePath(); c.fillStyle = '#4E8F7B'; c.fill();
+    c.beginPath(); c.moveTo(x - w, y + d); c.lineTo(x + w, y + d); c.lineTo(x, y + d - 24); c.closePath(); c.fillStyle = night ? '#1F4D4B' : '#4E8F7B'; c.fill();
+    if (night) return;
     c.beginPath(); c.moveTo(x - w * 0.42, y + d - 14); c.lineTo(x + w * 0.42, y + d - 14); c.lineTo(x, y + d - 24); c.closePath(); c.fillStyle = '#FFFFFF'; c.fill();
   });
 }
-function drawShop(c, x, y, color, snow) {
-  c.fillStyle = '#FFFFFF'; c.beginPath(); c.roundRect(x - 36, y - 26, 72, 58, 8); c.fill();
-  c.fillStyle = '#2F4FC4'; c.fillRect(x - 27, y + 2, 24, 18); c.fillStyle = '#C9924A'; c.fillRect(x + 7, y, 19, 32);
+function drawShop(c, x, y, color, snow, night) {
+  c.fillStyle = night ? '#8E93BF' : '#FFFFFF'; c.beginPath(); c.roundRect(x - 36, y - 26, 72, 58, 8); c.fill();
+  c.fillStyle = night ? '#FFE48F' : '#2F4FC4'; c.fillRect(x - 27, y + 2, 24, 18); c.fillStyle = '#C9924A'; c.fillRect(x + 7, y, 19, 32);
   for (let i = 0; i < 6; i++) { c.fillStyle = i % 2 ? '#FFFFFF' : color; c.beginPath(); c.roundRect(x - 42 + i * 14, y - 32, 14, 24, [0, 0, 7, 7]); c.fill(); }
   if (snow) { c.fillStyle = '#FFFFFF'; c.beginPath(); c.roundRect(x - 40, y - 41, 80, 14, 7); c.fill(); }
 }
 function drawMap(c, next, chap) {
-  const snow = chap === 1, sea = chap === 2, pick = (land, white, blue) => (sea ? blue : snow ? white : land);
-  c.fillStyle = pick('#BFE3B4', '#B9D3EE', '#BFE6F0'); c.fillRect(0, 0, 390, 844);
-  c.fillStyle = '#CFE3FF'; c.fillRect(0, 0, 390, 108); ell(c, 90, 118, 150, 34, pick('#A9D69C', '#A5C5E6', '#8CCBE0')); ell(c, 310, 120, 170, 40, pick('#B4DDA8', '#AECCEA', '#A3D8E8'));
+  const snow = chap === 1, sea = chap === 2, night = chap === 3, pick = (land, white, blue, dark) => (night ? dark : sea ? blue : snow ? white : land);
+  c.fillStyle = pick('#BFE3B4', '#B9D3EE', '#BFE6F0', '#2B3A67'); c.fillRect(0, 0, 390, 844);
+  c.fillStyle = night ? '#1B2250' : '#CFE3FF'; c.fillRect(0, 0, 390, 108); ell(c, 90, 118, 150, 34, pick('#A9D69C', '#A5C5E6', '#8CCBE0', '#22305A')); ell(c, 310, 120, 170, 40, pick('#B4DDA8', '#AECCEA', '#A3D8E8', '#263661'));
   if (snow) [[356, 724], [356, 530], [22, 436], [356, 342], [40, 200], [330, 126]].forEach(([x, y]) => drawTree(c, x, y));
+  if (night) {
+    [[356, 724], [356, 530], [22, 436], [356, 342], [40, 200], [336, 150], [22, 560], [330, 780]].forEach(([x, y]) => drawTree(c, x, y, true));
+    for (let i = 0; i < 16; i++) {
+      const x = (i * 83 + 20) % 380, y = 150 + i * 41;
+      if (!SPOTS.some((p) => Math.abs(x - (p.x < 195 ? 70 : 320)) < 66 && Math.abs(y - p.y - 54) < 32)) drawFly(c, x, y, 2.5);
+    }
+    drawMoon(c, 60, 112, 17, '#22305A');
+  }
   if (sea) {
     c.strokeStyle = '#8CCBE0'; c.lineWidth = 3; c.lineCap = 'round';
     for (let i = 0; i < 26; i++) { const x = (i * 97) % 380, y = 160 + i * 25; c.beginPath(); c.arc(x, y, 9, Math.PI * 1.15, Math.PI * 1.85); c.arc(x + 17, y, 9, Math.PI * 1.15, Math.PI * 1.85); c.stroke(); }
@@ -353,10 +374,10 @@ function drawMap(c, next, chap) {
     [...SPOTS, { x: 170, y: 122 }].forEach((p) => { c.bezierCurveTo(px, (py + p.y) / 2, p.x, (py + p.y) / 2, p.x, p.y); px = p.x; py = p.y; });
     c.stroke();
   };
-  c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = pick('#E3C68F', '#8FB4E8', '#A8743A'); c.lineWidth = 40; road(); c.strokeStyle = pick('#FFF3DF', '#FFFFFF', '#E8C48C'); c.lineWidth = 32; road();
+  c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = pick('#E3C68F', '#8FB4E8', '#A8743A', '#5B5794'); c.lineWidth = 40; road(); c.strokeStyle = pick('#FFF3DF', '#FFFFFF', '#E8C48C', '#A9A4D6'); c.lineWidth = 32; road();
   const colors = ['#2F4FC4', '#3E9B57', '#F2789F', '#3AA6C9', '#8A62C9', '#E2472A'];
   if (sea) SPOTS.forEach((p) => ell(c, p.x < 195 ? 236 : 154, p.y + 24, 52, 17, '#F6E3B4'));
-  SPOTS.forEach((p, i) => drawShop(c, p.x < 195 ? 236 : 154, p.y - 6, colors[i], snow));
+  SPOTS.forEach((p, i) => drawShop(c, p.x < 195 ? 236 : 154, p.y - 6, colors[i], snow, night));
   const at = SPOTS[next - chap * STOPS];
   if (at) drawDog(c, 0, at.x + (at.x < 195 ? -52 : 54), at.y - 20, 21, 0);
 }
@@ -486,6 +507,7 @@ class Component extends DCLogic {
     if (this.save.map.end) drawFlags(c, 342, 0);
     if (this.save.map.end2) for (let i = 0; i < 9; i++) ell(c, i * 44, 152, 30, 11 + i % 3 * 4, '#FFFFFF');
     if (this.save.map.end3) drawBoat(c, 318, 112, 1);
+    if (this.save.map.end4) { drawMoon(c, 22, 108, 13, '#2F4FC4'); drawFly(c, 48, 92, 2); drawFly(c, 20, 82, 2); }
   };
   dogRefs = DOGS.map((d, t) => (el) => { if (el) drawDog(prep(el, 52, 52), t, 26, 27, 23, 0); });
   mateRef = (el) => { if (el) drawDog(prep(el, 54, 54), this.state.mate, 27, 28, 24, 0); };
@@ -543,9 +565,13 @@ class Component extends DCLogic {
   mapRef = (el) => { this.mapEl = el; this.paintMap(); };
   drawTalk() {
     if (!this.storyEl) return;
-    const c = prep(this.storyEl, 342, 360), who = TALKS[this.state.talk][this.state.line][0], k = this.state.talk, sea = k.endsWith('3'), snow = !sea && (who === 3 || k.endsWith('2'));
-    c.fillStyle = sea ? '#A3D8E8' : snow ? '#8FB4E8' : '#FFE0A8'; c.fillRect(0, 0, 342, 360);
-    if (sea) { c.fillStyle = '#4F9FC4'; c.fillRect(0, 190, 342, 90); drawBoat(c, 48, 190, 1.7); drawBoat(c, 304, 200, 1.3); c.fillStyle = '#C9924A'; c.fillRect(0, 268, 342, 92); c.fillStyle = '#A8743A'; for (let i = 0; i < 4; i++) c.fillRect(0, 268 + i * 24, 342, 3); }
+    const c = prep(this.storyEl, 342, 360), who = TALKS[this.state.talk][this.state.line][0], k = this.state.talk, sea = k.endsWith('3'), night = k.endsWith('4'), snow = !sea && !night && (who === 3 || k.endsWith('2'));
+    c.fillStyle = night ? '#1B2250' : sea ? '#A3D8E8' : snow ? '#8FB4E8' : '#FFE0A8'; c.fillRect(0, 0, 342, 360);
+    if (night) {
+      drawMoon(c, 286, 60, 26, '#1B2250'); c.fillStyle = '#23403F'; c.fillRect(0, 262, 342, 98);
+      [[34, 232], [84, 246], [262, 246], [312, 230]].forEach(([x, y]) => drawTree(c, x, y, true));
+      [[40, 90], [96, 140], [150, 60], [230, 110], [306, 160], [60, 310], [290, 320]].forEach(([x, y]) => drawFly(c, x, y, 3));
+    } else if (sea) { c.fillStyle = '#4F9FC4'; c.fillRect(0, 190, 342, 90); drawBoat(c, 48, 190, 1.7); drawBoat(c, 304, 200, 1.3); c.fillStyle = '#C9924A'; c.fillRect(0, 268, 342, 92); c.fillStyle = '#A8743A'; for (let i = 0; i < 4; i++) c.fillRect(0, 268 + i * 24, 342, 3); }
     else if (snow) { ell(c, 60, 330, 190, 80, '#FFFFFF'); ell(c, 290, 340, 180, 90, '#EDF3FF'); }
     else { drawShop(c, 62, 226, '#E2472A'); drawShop(c, 282, 226, '#2F4FC4'); c.fillStyle = '#E3C68F'; c.fillRect(0, 258, 342, 102); }
     if (this.state.talk.startsWith('end')) drawFlags(c, 342, 26);
@@ -604,7 +630,7 @@ class Component extends DCLogic {
     if (less) this.save.coins -= ITEM_PRICE;
     if (this.save.card.full) this.save.card = newCard(this.save.card.no + 1, this.save.mates);
     this.store();
-    const g = { stage, cleared: false, face: [0, 0, 0, 0, 0], uses: 0, melted: 0, boxes: 0, less, link: 0, breads: 0, butters: 0, multi: 0, b: [], chain: [], fx: [], pops: [], score: 0, coins: 0, time: this.props.seconds ?? 60, lead: 1.4, gauge: 0, fever: 0, skill: 0, combo: 0, comboT: 0, maxCombo: 0, longest: 0, freeze: 0, last: 0, tick: 0, acc: 0, ptr: null, fevers: 0, idle: 0, look: 0, hint: null, stuck: 0, ending: false, endT: 0, lastBonus: 0, bits: [], quake: 0, stop: 0, shakeT: 0, jam: 0, beep: 11, tosses: 0, tossT: 0 };
+    const g = { stage, cleared: false, face: [0, 0, 0, 0, 0], uses: 0, melted: 0, boxes: 0, lights: 0, lamps: [], flash: 3, night: 0, dark: stage === null ? 0 : STAGES[stage].dark || 0, less, link: 0, breads: 0, butters: 0, multi: 0, b: [], chain: [], fx: [], pops: [], score: 0, coins: 0, time: this.props.seconds ?? 60, lead: 1.4, gauge: 0, fever: 0, skill: 0, combo: 0, comboT: 0, maxCombo: 0, longest: 0, freeze: 0, last: 0, tick: 0, acc: 0, ptr: null, fevers: 0, idle: 0, look: 0, hint: null, stuck: 0, ending: false, endT: 0, lastBonus: 0, bits: [], quake: 0, stop: 0, shakeT: 0, jam: 0, beep: 11, tosses: 0, tossT: 0 };
     this.g = g;
     // 最初は互いちがいに並べて落とす（上で詰まらないように）
     for (let i = 0; i < COUNT; i++) {
@@ -689,6 +715,13 @@ class Component extends DCLogic {
     g.fx.forEach((f) => { f.life -= dt; }); g.fx = g.fx.filter((f) => f.life > 0);
     g.pops.forEach((p) => { p.life -= dt; }); g.pops = g.pops.filter((p) => p.life > 0);
     g.quake = Math.max(0, g.quake - dt);
+    if (g.dark) {
+      // はじめの数秒、スキルのあと、オーブン全開のあいだは全体が明るい
+      g.flash = Math.max(0, g.flash - dt);
+      const to = g.flash > 0 || g.fever > 0 || g.ending ? 0 : g.dark;
+      g.night += Math.max(-dt * 3, Math.min(dt * 0.8, to - g.night));
+      g.lamps.forEach((p) => { p.life -= dt; }); g.lamps = g.lamps.filter((p) => p.life > 0);
+    }
     g.bits.forEach((p) => { p.life -= dt; p.vy += 900 * dt; p.x += p.vx * dt; p.y += p.vy * dt; }); g.bits = g.bits.filter((p) => p.life > 0);
   }
   // 残り10秒から1秒ごとに音で知らせる
@@ -887,6 +920,8 @@ class Component extends DCLogic {
   clear(list, spot, chainLen, bySkill, mul) {
     const g = this.g, n = list.filter((p) => !p.butter).length;
     if (!list.length) return;
+    if (g.dark) g.lamps.push({ x: spot.x, y: spot.y, r: Math.min(190, 75 + list.length * 12), life: LAMP_SEC });
+    if (chainLen >= LIGHT_FROM) { g.lights += 1; if (g.dark) this.tone(1175, 0.12, 0.3, 0.07, 'sine'); }
     g.breads += n; list.forEach((p) => { if (!p.butter) g.face[p.t] += 1; }); g.idle = 0; g.hint = null; g.combo += 1; g.comboT = 3; g.maxCombo = Math.max(g.maxCombo, g.combo);
     const bonus = chainLen > 3 ? (chainLen - 3) ** 2 * 60 : 0;
     const gain = Math.round((n * 100 + bonus) * (1 + Math.min(50, g.combo - 1) * 0.02) * (g.fever > 0 ? 3 : 1) * (mul || 1));
@@ -920,7 +955,7 @@ class Component extends DCLogic {
   useSkill = () => {
     const g = this.g, m = this.state.mate;
     if (!g || this.state.paused || g.lead > 0 || g.ending || g.skill < this.skillNeed(m)) return;
-    g.skill = 0; g.uses += 1; g.chain = [];
+    g.skill = 0; g.uses += 1; g.flash = 3; g.chain = [];
     const mid = { x: W / 2, y: H * 0.55 }, up = this.level(m) - 1;
     if (m === 1) { g.freeze = 3; g.fx.push({ x: W / 2, y: H / 2, text: '3秒おやすみ', life: 1.4 }); this.fanfare(); return; }
     if (m === 3) { (up >= 4 ? [-114, -38, 38, 114] : [-76, 0, 76]).forEach((d) => this.addButter({ x: W / 2 + d, y: H * 0.5 })); this.fanfare(); return; }
@@ -942,6 +977,27 @@ class Component extends DCLogic {
     if (g.tosses < 1 || (g.tossT -= dt) > 0) return;
     g.tosses -= 1; g.tossT = 0.16;
     g.b.forEach((p) => { p.vx = (Math.random() - 0.5) * 2200; p.vy = -500 - Math.random() * 600; });
+  }
+
+  // 暗い幕をかけ、明かりのあるところだけ丸くぬく
+  paintNight(c) {
+    const g = this.g;
+    if (!this.veil) { this.veil = document.createElement('canvas'); this.veil.width = W; this.veil.height = H; }
+    const v = this.veil.getContext('2d');
+    v.globalCompositeOperation = 'source-over'; v.clearRect(0, 0, W, H);
+    v.fillStyle = 'rgba(10,14,44,' + g.night + ')'; v.fillRect(0, 0, W, H);
+    v.globalCompositeOperation = 'destination-out';
+    const glow = (x, y, r, a) => {
+      const q = v.createRadialGradient(x, y, r * 0.45, x, y, r);
+      q.addColorStop(0, 'rgba(0,0,0,' + a + ')'); q.addColorStop(1, 'rgba(0,0,0,0)');
+      v.fillStyle = q; v.beginPath(); v.arc(x, y, r, 0, Math.PI * 2); v.fill();
+    };
+    g.lamps.forEach((p) => glow(p.x, p.y, p.r, Math.min(1, p.life / 1.5)));
+    g.b.forEach((p) => { if (p.butter) glow(p.x, p.y, 75, 1); });
+    g.chain.forEach((p) => glow(p.x, p.y, 60, 1));
+    if (g.ptr) glow(g.ptr.x, g.ptr.y, 105, 1);
+    if (g.hint) g.hint.forEach((p) => glow(p.x, p.y, 50, 1));
+    c.globalAlpha = 1; c.drawImage(this.veil, 0, 0, W, H);
   }
 
   draw() {
@@ -970,6 +1026,7 @@ class Component extends DCLogic {
     }
     for (const p of g.bits) { c.globalAlpha = Math.min(1, p.life / 0.25); ell(c, p.x, p.y, p.r, p.r, p.color); }
     c.restore();
+    if (g.night > 0.01) this.paintNight(c);
     c.globalAlpha = 1; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
     const label = (s, x, y, size) => {
       c.font = size + 'px "Mochiy Pop One", "M PLUS Rounded 1c", sans-serif';
@@ -1017,7 +1074,7 @@ class Component extends DCLogic {
     const memo = inStage ? STAGES[g.stage].need.map((p) => needName(p) + ' ' + Math.min(p.n, needGot(g, p)) + '/' + p.n).join('　') : '';
     return {
       isMap: s.screen === 'map', isStory: s.screen === 'story', isStage: s.screen === 'stage', isDone: s.screen === 'done',
-      openMap: this.openMap, toMap: this.toMap, prevMap: this.prevMap, nextMap: this.nextMap, prevOff, nextOff, prevBg: prevOff ? '#D5DCE8' : '#1B2250', prevInk: prevOff ? '#5A6280' : '#FFFFFF', nextBg: nextOff ? '#D5DCE8' : '#1B2250', nextInk: nextOff ? '#5A6280' : '#FFFFFF', chapName: '第' + (s.chap + 1) + '章 ' + CHAPTERS[s.chap].name, replayStory: this.replayStory, nextTalk: this.nextTalk, skipStory: this.endTalk, goStage: this.goStage,
+      openMap: this.openMap, toMap: this.toMap, mapInk: s.chap === 3 ? '#FFFFFF' : '#1B2250', mapStar: s.chap === 3 ? '#FFC93C' : '#A86400', prevMap: this.prevMap, nextMap: this.nextMap, prevOff, nextOff, prevBg: prevOff ? '#D5DCE8' : (s.chap === 3 ? '#FFFFFF' : '#1B2250'), prevInk: prevOff ? '#5A6280' : (s.chap === 3 ? '#1B2250' : '#FFFFFF'), nextBg: nextOff ? '#D5DCE8' : '#1B2250', nextInk: nextOff ? '#5A6280' : '#FFFFFF', chapName: '第' + (s.chap + 1) + '章 ' + CHAPTERS[s.chap].name, replayStory: this.replayStory, nextTalk: this.nextTalk, skipStory: this.endTalk, goStage: this.goStage,
       mapRef: this.mapRef, storyRef: this.storyRef, starSum: m.stars.slice(first, first + STOPS).reduce((a, b) => a + starCount(b), 0),
       stops: SPOTS.map((x, k) => {
         const i = first + k, b = m.stars[i], off = i > next, n = starCount(b), left = x.x < 195;
