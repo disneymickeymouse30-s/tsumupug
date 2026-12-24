@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#CFE3FF">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png?v=2">
@@ -27,6 +27,8 @@ button:disabled{cursor:default}
 </style>
 <style>
 html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#CFE3FF}
+/* 画面の外まで広がる飾りを切り取る枠。これがないと、スワイプで画面ごと横へずれてしまう */
+#frame{position:fixed;left:0;top:0;width:100%;height:100vh;overflow:hidden;overflow:clip;contain:strict}
 #app{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;touch-action:manipulation}
 #back{position:fixed;left:0;top:0;display:none}
 #safe{position:fixed;left:0;top:0;width:0;height:100vh;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
@@ -65,7 +67,7 @@ repeating-linear-gradient(90deg,#E2472A 0 26px,#FFF 26px 52px) 0 600px/100% 16.5
 </head>
 <body>
 <canvas id="back" aria-hidden="true"></canvas>
-<div id="app"></div>
+<div id="frame"><div id="app"></div></div>
 <div id="safe"></div>
 <template id="tpl">
 <div class="awning" aria-hidden="true" style="display: {{ awning }}"></div>
@@ -1889,6 +1891,12 @@ class Component extends DCLogic {
     if (document.hidden && game.state.screen === 'play' && !game.state.paused) game.togglePause();
   });
   app.addEventListener('contextmenu', (e) => { if (!e.target.closest('textarea, .pick')) e.preventDefault(); });
+  // 1本指で画面ごと引っぱられないようにする。文字の入力や選択、拡大表示のじゃまはしない
+  const frame = document.getElementById('frame'), free = (el) => !!(el && el.closest && el.closest('textarea, .pick'));
+  document.addEventListener('touchmove', (e) => { if (e.cancelable && e.touches.length === 1 && !free(e.target) && !(window.visualViewport && window.visualViewport.scale > 1.01)) e.preventDefault(); }, { passive: false });
+  // それでもずれたら、すぐもどす
+  const settle = () => { if (free(document.activeElement)) return; [document.documentElement, document.body, frame].forEach((el) => { if (el.scrollLeft || el.scrollTop) el.scrollLeft = el.scrollTop = 0; }); };
+  [window, document.body, frame].forEach((el) => el.addEventListener('scroll', settle));
   // キーボードを閉じたあと、画面のずれをもどす
   app.addEventListener('focusout', () => setTimeout(() => { window.scrollTo(0, 0); fit(); }, 100));
 })();
