@@ -77,6 +77,7 @@ repeating-linear-gradient(90deg,#E2472A 0 26px,#FFF 26px 52px) 0 600px/100% 16.5
 <h1 class="logo" style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 50px; line-height: 1.12">ころパグ<br><b>ベーカリー</b></h1>
 <p style="margin: 0; font-size: 16px; line-height: 1.5">同じ顔のパンを3つ以上なぞって、<br>60秒で焼きあげよう</p>
 </div>
+<button class="milk {{ guideNew }}" type="button" onClick="{{ openGuide }}" aria-label="あそびかた" style="position: absolute; top: 48px; right: 82px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 16px; color: #2F4FC4; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 26px; line-height: 1">？</button>
 <button class="milk" type="button" onClick="{{ openSet }}" aria-label="せってい" style="position: absolute; top: 48px; right: 24px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 16px; color: #1B2250; display: flex; align-items: center; justify-content: center">
 <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 8h20M4 14h20M4 20h20"></path><g fill="#FFFFFF"><circle cx="10" cy="8" r="3"></circle><circle cx="19" cy="14" r="3"></circle><circle cx="8" cy="20" r="3"></circle></g></svg>
 </button>
@@ -149,6 +150,7 @@ repeating-linear-gradient(90deg,#E2472A 0 26px,#FFF 26px 52px) 0 600px/100% 16.5
 <button class="tile" type="button" onClick="{{ sw.flip }}" aria-pressed="{{ sw.on }}" style="width: 110px; height: 60px; padding: 0; border: 0; border-radius: 20px; background: {{ sw.bg }}; color: #1B2250; font-size: 14px; line-height: 1.4; font-weight: 800"><span style="display: block">{{ sw.short }}</span><span style="display: block">{{ sw.state }}</span></button>
 </sc-for>
 </div>
+<button class="milk" type="button" onClick="{{ openGuide }}" style="width: 240px; height: 60px; border: 0; border-radius: 30px; color: #1B2250; font-size: 20px; font-weight: 800">あそびかた</button>
 <button class="milk" type="button" onClick="{{ home }}" style="width: 240px; height: 60px; border: 0; border-radius: 30px; color: #1B2250; font-size: 20px; font-weight: 800">やめて最初にもどる</button>
 </div>
 </sc-if>
@@ -237,6 +239,21 @@ repeating-linear-gradient(90deg,#E2472A 0 26px,#FFF 26px 52px) 0 600px/100% 16.5
 <div class="card" style="background: #FFFFFF; border-radius: 24px; padding: 14px 20px; font-size: 16px; line-height: 1.8"><div>{{ doneMemo }}</div><div>コイン +{{ coins }}枚{{ starPay }}（いま{{ purse }}枚）</div><div>{{ doneNews }}</div></div>
 <button class="bun" type="button" onClick="{{ doneGo }}" style="margin-top: auto; height: 64px; flex: none; border: 0; border-radius: 32px; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 24px">{{ doneGoText }}</button>
 <div style="display: flex; gap: 10px"><sc-if value="{{ doneOk }}" hint-placeholder-val="{{ true }}"><button class="milk" type="button" onClick="{{ goStage }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; color: #1B2250; font-size: 18px; font-weight: 800">もう一回</button></sc-if><button class="milk" type="button" onClick="{{ toMap }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; color: #1B2250; font-size: 18px; font-weight: 800">{{ leaveShort }}</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isGuide }}" hint-placeholder-val="{{ false }}">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 40px 24px 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between"><h1 class="sign" style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 32px; line-height: 1.3">あそびかた</h1><button class="milk" type="button" onClick="{{ closeGuide }}" style="width: 96px; height: 48px; border: 0; border-radius: 28px; color: #1B2250; font-size: 16px; font-weight: 800">とじる</button></div>
+<canvas ref="{{ guideRef }}" role="img" aria-label="{{ guideTitle }}の絵" style="width: 342px; height: 240px; flex: none; display: block; border-radius: 28px; box-shadow: 0 0 0 4px #FFFFFF, 0 6px 0 4px #A9C6F2"></canvas>
+<div class="card" aria-live="polite" style="margin-top: 4px; background: #FFFFFF; border-radius: 24px; padding: 18px 20px; height: 272px; box-sizing: border-box; word-break: auto-phrase"><div style="font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 21px; line-height: 1.4; color: #2F4FC4">{{ guideTitle }}</div>
+<sc-for list="{{ guideLines }}" as="tip" hint-placeholder-count="3"><div style="display: {{ tip.show }}; gap: 8px; margin-top: 9px; font-size: 16px; line-height: 1.5"><span aria-hidden="true" style="color: #E2472A">♥</span><span>{{ tip.text }}</span></div></sc-for>
+</div>
+<div aria-label="{{ guidePage }}" role="img" style="display: flex; justify-content: center; gap: 10px"><sc-for list="{{ guideDots }}" as="dot" hint-placeholder-count="7"><span style="width: 12px; height: 12px; border-radius: 6px; background: {{ dot.bg }}"></span></sc-for></div>
+<div style="margin-top: auto; display: flex; gap: 10px">
+<button class="milk" type="button" onClick="{{ guidePrev }}" disabled="{{ guideFirst }}" style="width: 120px; height: 64px; padding: 0; border: 0; border-radius: 32px; color: #1B2250; font-size: 18px; font-weight: 800; opacity: {{ guideFade }}">まえへ</button>
+<button class="bun" type="button" onClick="{{ guideNext }}" style="flex: 1; height: 64px; padding: 0; border: 0; border-radius: 32px; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 22px">{{ guideGo }}</button>
+</div>
 </div>
 </sc-if>
 
@@ -707,6 +724,70 @@ const CHEERS = [[9, 'てんさい！'], [7, 'すごい！'], [5, 'いいね！']
 const CRUMBS = ['#F0C78A', '#5C5D78', '#EE8A33', '#FFFFFF', '#F7A8B8'];
 const SHAKE_WAIT = 1.5;
 
+// ---- あそびかた（説明書） ----
+const GUIDE = [
+  ['なぞって つなげよう', ['同じ顔のパンを 3つ以上なぞって、指をはなすと消える', 'ななめや、少し離れたパンもつながる', '来た道をもどると、つなげたパンを取り消せる', '1回60秒。長くつなげるほど 高得点！']],
+  ['バターを はじこう', ['6個以上つなげると バターが出る', 'バターをタップすると、まわりのパンをまとめて消せる', '7個からは、時間やコインが増える 特別なバターが出ることも']],
+  ['オーブン全開で 3倍！', ['パンを消すと、上の「オーブンの温度」が上がる', '満タンで8秒間、スコア3倍。時間も3秒ふえる', '3秒以内に次を消すと「コンボ」。続けるほど 得点アップ']],
+  ['スキルと まぜる', ['相棒と同じ顔のパンを消すと、下のゲージがたまる', '「いま使える！」になったら、左下の丸いボタンを押そう', 'つながるパンがないときは「まぜる」', '相棒はコインで育つ。レベル3で 2つ目のスキルも']],
+  ['配達マップを 進もう', ['マスごとの「お届け」をかなえると、次のマスへ', '星は1マスに3つ。はじめて取ると、1つにつき コイン' + STAR_PAY + '枚', '章の6マスを届けると、お話が進んで 次の章へ']],
+  ['氷・木箱・夜の とおり方', ['凍ったパンは なぞれない。となりのパンを消すと とける', '木箱は、バターかスキルで開く。コインも入っている', '夜は、パンを消したまわりが明るくなる。' + LIGHT_FROM + '個以上で「明かり」1回']],
+  ['もっと 楽しもう', ['お題カード：1列そろうと コイン' + LINE_PAY + '枚', '今週の配達：週がわりの特別なマス', '見分けにくいときは、せっていの「見分けやすい表示」', '機種を変えるときは、せっていの「記録の引っこし」']]
+];
+function drawHand(c, x, y) {
+  c.save(); c.translate(x, y); c.rotate(-0.35); c.lineJoin = 'round'; c.beginPath(); c.moveTo(-6, 4); c.quadraticCurveTo(-6, -4, 0, -4); c.quadraticCurveTo(6, -4, 6, 4); c.lineTo(6, 19); c.quadraticCurveTo(24, 19, 23, 30); c.lineTo(20, 46); c.quadraticCurveTo(18, 52, 10, 52); c.lineTo(-4, 52); c.quadraticCurveTo(-10, 50, -13, 42); c.lineTo(-19, 29); c.quadraticCurveTo(-18, 21, -10, 26); c.lineTo(-6, 30); c.closePath();
+  c.fillStyle = '#FFFFFF'; c.fill(); c.strokeStyle = '#1B2250'; c.lineWidth = 3; c.stroke(); c.lineWidth = 2; c.beginPath(); c.moveTo(12, 22); c.lineTo(12, 30); c.moveTo(18, 24); c.lineTo(18, 31); c.stroke(); c.restore();
+}
+// t は秒。動きを減らす設定のときは、いちばん分かりやすい時点で止める
+function drawGuide(c, page, t) {
+  const say = (s, x, y, size, color) => { c.font = size + 'px "Mochiy Pop One", "M PLUS Rounded 1c", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = 7; c.strokeStyle = '#1B2250'; c.strokeText(s, x, y); c.fillStyle = color || '#FFFFFF'; c.fillText(s, x, y); };
+  const bar = (x, y, w, h, k) => { c.fillStyle = '#FFFFFF'; c.beginPath(); c.roundRect(x, y, w, h, h / 2); c.fill(); c.save(); c.clip(); c.fillStyle = '#FFC93C'; c.fillRect(x, y, w * Math.min(1, k), h); c.restore(); c.strokeStyle = '#1B2250'; c.lineWidth = 3; c.beginPath(); c.roundRect(x, y, w, h, h / 2); c.stroke(); };
+  const k = page === 0 ? t % 4 : page === 1 ? t % 3.6 : page === 5 ? t % 3 : t % 4;
+  c.fillStyle = page === 2 && k > 2 ? '#E2472A' : page === 6 ? '#8CCBE0' : '#2F4FC4'; c.fillRect(0, 0, 342, 240);
+  if (page !== 4 && page !== 6) for (let i = 0; i < 28; i++) drawHeart(c, 24 + (i % 7) * 49, 28 + Math.floor(i / 7) * 60 + (i % 2) * 22, 0.7, 'rgba(255,255,255,0.09)');
+  if (page === 0) {
+    const all = [[0, 60, 62], [2, 122, 52], [0, 112, 114], [4, 60, 168], [0, 172, 146], [3, 188, 84], [0, 232, 112], [1, 120, 190], [2, 238, 178], [4, 252, 50], [3, 298, 146], [1, 304, 86]], path = [0, 2, 4, 6].map((i) => all[i]);
+    const go = Math.min(3, Math.max(0, (k - 0.4) / 0.7)), n = Math.floor(go), gone = k > 3, on = path.slice(0, n + 1);
+    all.forEach((p) => { if (path.includes(p)) { if (gone) { [[-9, -6], [8, -8], [0, 9], [11, 6]].forEach((q) => ell(c, p[1] + q[0] * (k - 2.6), p[2] + q[1] * (k - 2.6), 3, 3, '#FFE48F')); return; } if (on.includes(p)) ell(c, p[1], p[2], 31, 31, '#FFC93C'); } c.globalAlpha = path.includes(p) ? 1 : 0.6; drawDog(c, p[0], p[1], p[2], 27, 0); c.globalAlpha = 1; });
+    const q = path[Math.min(3, n + 1)], x = path[n][1] + (q[1] - path[n][1]) * (go - n), y = path[n][2] + (q[2] - path[n][2]) * (go - n);
+    if (!gone) { c.lineCap = 'round'; c.beginPath(); on.forEach((p) => c.lineTo(p[1], p[2])); c.lineTo(x, y); c.strokeStyle = '#C98A00'; c.lineWidth = 10; c.stroke(); c.strokeStyle = '#FFC93C'; c.lineWidth = 6.5; c.stroke(); say(String(n + 1), x + 4, y - 44, 28); } else say('+460', 172, 100, 32, '#FFE48F');
+    drawHand(c, x, y);
+  } else if (page === 1) {
+    const boom = k > 2, d = [[0, 116, 62], [2, 226, 62], [3, 80, 118], [4, 262, 118], [1, 126, 168], [0, 216, 168]];
+    d.forEach((p) => { if (boom) { if (k < 2.7) { c.globalAlpha = 1 - (k - 2) / 0.7; drawDog(c, p[0], 171 + (p[1] - 171) * (1 + (k - 2) * 0.7), 114 + (p[2] - 114) * (1 + (k - 2) * 0.7), 27, (k - 2) * 2); c.globalAlpha = 1; } } else drawDog(c, p[0], p[1], p[2], 27, 0); });
+    if (!boom) { drawButter(c, 171, 114, 31 + Math.sin(k * 6) * 1.5, 0, 0); drawHand(c, 180, 122 + Math.max(0, 1.6 - k) * 30); } else say('ぽんっ！', 171, 110, 38, '#FFE48F');
+    [[1, 62, '時間+2秒'], [2, 171, 'コイン+10'], [3, 280, '得点2倍']].forEach(([b, x, w]) => { c.fillStyle = '#FFFFFF'; c.beginPath(); c.roundRect(x - 52, 203, 104, 29, 14); c.fill(); drawButter(c, x - 37, 217, 15, 0, b); c.fillStyle = '#1B2250'; c.font = '800 13px "M PLUS Rounded 1c", sans-serif'; c.textAlign = 'center'; c.fillText(w, x + 14, 218); });
+  } else if (page === 2) {
+    const hot = k > 2; bar(36, 30, 270, 26, hot ? 1 - (k - 2) / 4 : k / 2);
+    c.save(); c.translate(0, 18); c.fillStyle = '#C9924A'; c.beginPath(); c.roundRect(76, 82, 190, 126, 24); c.fill(); c.fillStyle = '#7A4A2E'; c.beginPath(); c.roundRect(94, 108, 154, 88, 18); c.fill(); c.fillStyle = hot ? '#FFC93C' : '#F2905A'; c.beginPath(); c.roundRect(100, 114, 142, 76, 14); c.fill();
+    [[0, 136], [2, 206]].forEach(([d, x], i) => drawDog(c, d, x, 156 - (hot ? Math.abs(Math.sin(k * 7 + i)) * 7 : 0), 27, 0)); [104, 138, 172, 206, 238].forEach((x) => ell(c, x, 95, 4.5, 4.5, '#FFF3DF')); c.restore();
+    if (hot) { say('スコア3倍！', 171, 78, 28, '#FFE48F'); say('+3秒', 302, 124, 20); }
+  } else if (page === 3) {
+    const n = Math.min(1, k / 2.2), ok = n >= 1;
+    [0, 0, 0].forEach((d, i) => { const q = Math.min(1, Math.max(0, k / 1.6 - i * 0.3)); if (q < 1) drawDog(c, 0, 150 + i * 62 - q * (72 + i * 62), 60 + q * 74, 25 * (1 - q * 0.55), 0); });
+    ell(c, 78, 150, 47, 47, ok ? '#E2472A' : '#1B2250'); ell(c, 78, 150, 41, 41, '#FFFFFF'); c.save(); c.beginPath(); c.arc(78, 150, 41, 0, Math.PI * 2); c.clip(); c.fillStyle = '#FFC93C'; c.fillRect(37, 191 - 82 * n, 82, 82); c.restore(); drawDog(c, 0, 78, 152, 29, 0);
+    bar(138, 148, 112, 26, n); c.fillStyle = '#1B2250'; c.font = '800 13px "M PLUS Rounded 1c", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(ok ? 'いま使える！' : 'ためよう', 194, 162);
+    ell(c, 296, 156, 34, 34, '#1B2250'); c.fillStyle = '#FFFFFF'; c.font = '800 15px "M PLUS Rounded 1c", sans-serif'; c.fillText('まぜる', 296, 156);
+    if (ok) { say('スキル発動！', 200, 88, 28, '#FFE48F'); drawHand(c, 84, 172); }
+  } else if (page === 4) {
+    c.fillStyle = '#BFE3B4'; c.fillRect(0, 0, 342, 240); c.fillStyle = '#CFE3FF'; c.fillRect(0, 0, 342, 54); drawCloud(c, 60, 26, 0.7, '#FFFFFF'); drawCloud(c, 270, 30, 0.8, '#FFFFFF'); ell(c, 80, 62, 130, 24, '#A9D69C'); ell(c, 270, 64, 140, 26, '#B4DDA8');
+    c.lineCap = 'round'; [['#E3C68F', 34], ['#FFF3DF', 27]].forEach(([col, w]) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(-20, 212); c.bezierCurveTo(90, 220, 110, 140, 176, 152); c.bezierCurveTo(250, 166, 250, 110, 360, 104); c.stroke(); });
+    drawShop(c, 118, 104, '#3E9B57', false, false, 2); drawShop(c, 254, 194, '#E2472A', false, false, 0); drawBush(c, 24, 126, 0.9); drawBush(c, 322, 176, 0.8);
+    const q = Math.min(1, k / 1.6), x = 62 + 118 * q, y = 176 - 22 * q; [[62, 196, '1'], [180, 152, '2'], [300, 110, '3']].forEach(([a, b, w], i) => { ell(c, a, b, 23, 23, '#FFFFFF'); ell(c, a, b, 19, 19, i === 0 || (i === 1 && q === 1) ? '#FFC93C' : '#D5DCE8'); c.fillStyle = '#1B2250'; c.font = '18px "Mochiy Pop One", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(w, a, b + 1); });
+    const hop = q < 1 ? Math.abs(Math.sin(q * 12)) * 12 : 0; drawDog(c, 0, x, y - 26 - hop, 20, 0); drawWear(c, 0, x, y - 26 - hop, 20); if (q === 1) say('★★★', 180, 200, 24, '#FFC93C');
+  } else if (page === 5) {
+    c.fillStyle = '#131A3E'; c.fillRect(228, 0, 114, 240); c.strokeStyle = 'rgba(255,255,255,0.5)'; c.lineWidth = 2; c.setLineDash([5, 6]); c.beginPath(); c.moveTo(114, 14); c.lineTo(114, 226); c.moveTo(228, 14); c.lineTo(228, 226); c.stroke(); c.setLineDash([]);
+    const ok = k > 1.3; drawDog(c, 3, 57, 74, 27, 0); if (!ok) { drawIce(c, 57, 74, 31); drawDog(c, 0, 57, 136, 25, 0); } else [[-24, -20], [24, -16], [-22, 20], [24, 22]].forEach((p) => ell(c, 57 + p[0], 74 + p[1], 4, 4, '#D8F0FF'));
+    if (!ok) { drawBox(c, 171, 74, 31, 0); drawButter(c, 171, 138, 27, 0, 0); } else { drawDog(c, 2, 171, 74, 27, 0); [[-26, -18], [27, -14], [-24, 22], [25, 24]].forEach((p) => { c.fillStyle = '#D9A35F'; c.fillRect(171 + p[0] - 4, 74 + p[1] - 3, 9, 6); }); }
+    if (ok) ell(c, 285, 104, 54, 54, '#5C72C4'); [[1, 263, 78], [4, 307, 78], [1, 263, 130], [4, 307, 130]].forEach((p) => { c.globalAlpha = ok ? 1 : 0.22; drawDog(c, p[0], p[1], p[2], 21, 0); }); c.globalAlpha = 1;
+    say('とける', 57, 206, 21); say('ひらく', 171, 206, 21); say('明るく', 285, 206, 21); if (ok) say('キラッ', 285, 28, 18, '#FFE48F');
+  } else {
+    c.fillStyle = '#C9924A'; c.fillRect(0, 196, 342, 44); for (let i = 0; i < 11; i++) ell(c, i * 34, 200, 18, 13, '#FFFFFF'); drawFlags(c, 342, 14);
+    c.save(); c.translate(82, 112); c.rotate(-0.08); c.fillStyle = '#FFFFFF'; c.beginPath(); c.roundRect(-44, -48, 88, 96, 12); c.fill(); for (let i = 0; i < 9; i++) { const x = -26 + i % 3 * 26, y = -28 + Math.floor(i / 3) * 27; c.fillStyle = i % 4 === 0 ? '#FFC93C' : '#E3ECFB'; c.beginPath(); c.roundRect(x - 11, y - 11, 22, 22, 6); c.fill(); if (i % 4 === 0) drawPaw(c, x, y + 1, 0.8, '#C98A00'); } c.restore();
+    drawShop(c, 262, 128, '#F2789F', false, false, 4); [[1, 122], [2, 172], [4, 222]].forEach(([d, x], i) => { const y = 182 - Math.abs(Math.sin(t * 3 + i)) * 8; drawDog(c, d, x, y, 21, 0); drawWear(c, d, x, y, 21); });
+  }
+}
+
 function ell(c, x, y, rx, ry, fill, rot) {
   c.beginPath(); c.ellipse(x, y, rx, ry, rot || 0, 0, Math.PI * 2); c.fillStyle = fill; c.fill();
 }
@@ -812,7 +893,7 @@ const MAJOR = [0, 2, 4, 5, 7, 9, 11], MINOR = [0, 2, 3, 5, 7, 8, 10];
 const pitch = (song, deg) => song.root + (song.minor ? MINOR : MAJOR)[(deg - 1) % 7] + 12 * Math.floor((deg - 1) / 7);
 
 class Component extends DCLogic {
-  state = { screen: 'title', mate: 0, paused: false, hud: 0, best: 0, newBest: false, sound: true, item: false, bgm: true, easy: false, from: 'title', news: null, stage: 0, talk: 'intro', line: 0, gain: 0, chap: 0, again: false, copied: false, note: '' };
+  state = { screen: 'title', mate: 0, paused: false, hud: 0, best: 0, newBest: false, sound: true, item: false, bgm: true, easy: false, from: 'title', news: null, stage: 0, talk: 'intro', line: 0, gain: 0, chap: 0, again: false, page: 0, guideFrom: 'title', guideSeen: true, copied: false, note: '' };
   save = loadSave(0);
   g = null; raf = 0; board = null; calm = false;
 
@@ -845,7 +926,7 @@ class Component extends DCLogic {
     if (this.mq && this.mq.addEventListener) this.mq.addEventListener('change', this.onMq);
     try { const b = Number(localStorage.getItem('koropug-best')) || 0; this.save = loadSave(b); this.setState({ best: b }); const off = localStorage.getItem('koropug-sound') === 'off', bgm = localStorage.getItem('koropug-bgm');
       // 音を消していた人には、BGMも切った状態ではじめる
-      this.setState({ sound: !off, bgm: bgm ? bgm === 'on' : !off, easy: localStorage.getItem('koropug-easy') === 'on' }); } catch (e) {}
+      this.setState({ sound: !off, bgm: bgm ? bgm === 'on' : !off, easy: localStorage.getItem('koropug-easy') === 'on', guideSeen: b > 0 || localStorage.getItem('koropug-guide') === 'on' }); } catch (e) {}
     this.newWeek();
   }
   componentWillUnmount() {
@@ -1007,6 +1088,29 @@ class Component extends DCLogic {
   }
   open(screen) { this.setState((s) => ({ screen, from: s.screen })); }
   back = () => this.setState((s) => ({ screen: s.from }));
+  // 説明書。一時停止中に開いたときは、とじると同じところへもどる
+  openGuide = () => {
+    try { localStorage.setItem('koropug-guide', 'on'); } catch (e) {}
+    this.wake(); this.setState((s) => ({ screen: 'guide', page: 0, guideFrom: s.screen, guideSeen: true })); this.showGuide();
+  };
+  closeGuide = () => {
+    cancelAnimationFrame(this.guideRaf); this.setState((s) => ({ screen: s.guideFrom }));
+    if (this.state.screen === 'play' && this.g) { this.g.last = 0; cancelAnimationFrame(this.raf); this.raf = requestAnimationFrame(this.loop); }
+  };
+  turnGuide(d) { if (this.state.page + d >= GUIDE.length) { this.closeGuide(); return; } this.tone(this.note(this.state.page + d + 1), 0, 0.12, 0.08); this.setState((s) => ({ page: Math.max(0, s.page + d) })); this.showGuide(); }
+  guidePrev = () => this.turnGuide(-1);
+  guideNext = () => this.turnGuide(1);
+  guideRef = (el) => { this.guideEl = el; };
+  showGuide() {
+    cancelAnimationFrame(this.guideRaf); const born = performance.now();
+    const paint = (now) => {
+      if (this.state.screen !== 'guide' || !this.guideEl) return;
+      const still = [2.6, 1.5, 3, 3, 3, 2, 0][this.state.page];
+      drawGuide(prep(this.guideEl, 342, 240), this.state.page, this.calm ? still : Math.max(0, now - born) / 1000);
+      if (!this.calm) this.guideRaf = requestAnimationFrame(paint);
+    };
+    paint(born);
+  }
   toggleItem = () => this.setState((s) => ({ item: !s.item && this.save.coins >= ITEM_PRICE }));
   // 1回の結果をお題カードに書きこみ、そろった列のコインをわたす
   score() {
@@ -1661,6 +1765,8 @@ class Component extends DCLogic {
     const time = g ? Math.max(0, Math.ceil(g.time)) : 60;
     return {
       awning: s.screen === 'play' || s.screen === 'map' ? 'none' : 'block', trayClass: hot ? 'tray hot' : 'tray',
+      isGuide: s.screen === 'guide', openGuide: this.openGuide, closeGuide: this.closeGuide, guidePrev: this.guidePrev, guideNext: this.guideNext, guideRef: this.guideRef, guideNew: s.guideSeen ? '' : 'ready',
+      guideTitle: GUIDE[s.page][0], guideLines: [0, 1, 2, 3].map((i) => ({ text: GUIDE[s.page][1][i] || '', show: GUIDE[s.page][1][i] ? 'flex' : 'none' })), guidePage: (s.page + 1) + 'ページ目。全部で' + GUIDE.length + 'ページ', guideDots: GUIDE.map((x, i) => ({ bg: i === s.page ? '#E2472A' : '#A9C6F2' })), guideFirst: s.page === 0, guideFade: s.page ? '1' : '0.4', guideGo: s.page + 1 < GUIDE.length ? 'つぎへ' : (s.guideFrom === 'play' ? 'ゲームにもどる' : 'わかった！'),
       isTitle: s.screen === 'title', isPlay: s.screen === 'play', isResult: s.screen === 'result', paused: s.paused,
       heroRef: this.heroRef, boardRef: this.boardRef, mateRef: this.mateRef, resultRef: this.resultRef,
       dogs: DOGS.map((x, i) => ({ name: x.name, selected: i === s.mate, ref: this.dogRefs[i], ring: i === s.mate ? '#1B2250' : '#FFFFFF', bg: i === s.mate ? '#FFC93C' : '#FFFFFF', pick: () => this.pick(i), buy: () => this.buy(i), ...this.shop(i) })),
