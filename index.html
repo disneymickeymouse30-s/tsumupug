@@ -20,6 +20,7 @@ a{color:#1B2250}a:hover{color:#2F4FC4}
 button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid #1B2250;outline-offset:3px}
 button:disabled{cursor:default}
+.pick,textarea{user-select:text;-webkit-user-select:text}
 </style>
 <style>
 html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#CFE3FF}
@@ -204,7 +205,42 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#CFE3F
 <button type="button" onClick="{{ sw.flip }}" aria-pressed="{{ sw.on }}" style="min-height: 88px; padding: 12px 18px; border: 0; border-radius: 22px; background: #FFFFFF; color: #1B2250; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left"><span><span style="display: block; font-size: 18px; line-height: 1.5; font-weight: 800">{{ sw.name }}</span><span style="display: block; font-size: 14px; line-height: 1.5; font-weight: 700">{{ sw.note }}</span></span><span style="width: 72px; height: 44px; flex: none; border-radius: 22px; background: {{ sw.bg }}; font-size: 16px; line-height: 44px; text-align: center; font-weight: 800">{{ sw.state }}</span></button>
 </sc-for>
 <canvas ref="{{ sampleRef }}" role="img" aria-label="5匹のパンの見え方" style="width: 342px; height: 170px; flex: none; display: block; border-radius: 24px"></canvas>
+<button type="button" onClick="{{ openMove }}" style="height: 56px; flex: none; border: 0; border-radius: 20px; background: #1B2250; color: #FFFFFF; font-size: 18px; font-weight: 800">記録の引っこし</button>
 <button type="button" onClick="{{ back }}" style="margin-top: auto; height: 60px; flex: none; border: 0; border-radius: 30px; background: #FFC93C; color: #1B2250; font-size: 20px; font-weight: 800">もどる</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isMove }}" hint-placeholder-val="{{ false }}">
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 40px 24px 28px; display: flex; flex-direction: column; gap: 12px">
+<h1 style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.3">記録の引っこし</h1>
+<div style="padding: 14px 16px; border-radius: 22px; background: #FFFFFF">
+<div style="font-size: 17px; line-height: 1.5; font-weight: 800">1. いまの記録を コピーする</div>
+<div style="font-size: 14px; line-height: 1.5">{{ moveNow }}</div>
+<div class="pick" style="margin: 8px 0; padding: 10px 12px; border-radius: 14px; background: #EDF3FF; font-family: ui-monospace, Menlo, monospace; font-size: 14px; line-height: 1.45; font-weight: 600; overflow-wrap: anywhere">{{ moveCode }}</div>
+<button type="button" onClick="{{ copyCode }}" style="width: 100%; height: 48px; border: 0; border-radius: 24px; background: #FFC93C; color: #1B2250; font-size: 17px; font-weight: 800">{{ copyText }}</button>
+</div>
+<sc-if value="{{ moveAsk }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 14px 16px; border-radius: 22px; background: #FFFFFF; border: 3px solid #FFC93C">
+<div style="font-size: 17px; line-height: 1.5; font-weight: 800">この記録に 入れかえますか？</div>
+<div style="margin-top: 4px; font-size: 15px; line-height: 1.6; white-space: pre-line">{{ moveCompare }}</div>
+<div style="display: flex; gap: 10px; margin-top: 10px">
+<button type="button" onClick="{{ cancelMove }}" style="flex: 1; height: 48px; padding: 0; border: 0; border-radius: 24px; background: #E3EAF7; color: #1B2250; font-size: 17px; font-weight: 800">やめる</button>
+<button type="button" onClick="{{ applyMove }}" style="flex: 1; height: 48px; padding: 0; border: 0; border-radius: 24px; background: #FFC93C; color: #1B2250; font-size: 17px; font-weight: 800">入れかえる</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ moveEnter }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 14px 16px; border-radius: 22px; background: #FFFFFF">
+<div style="font-size: 17px; line-height: 1.5; font-weight: 800">2. 引っこし先で はりつける</div>
+<textarea ref="{{ codeRef }}" aria-label="引っこしの文字" placeholder="KORO- からはじまる文字" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" style="display: block; width: 100%; height: 112px; box-sizing: border-box; margin: 8px 0; padding: 10px 12px; border: 2px solid #A9BBDD; border-radius: 14px; background: #FFFFFF; color: #1B2250; font-family: ui-monospace, Menlo, monospace; font-size: 16px; line-height: 1.35; resize: none"></textarea>
+<button type="button" onClick="{{ readCode }}" style="width: 100%; height: 48px; border: 0; border-radius: 24px; background: #1B2250; color: #FFFFFF; font-size: 17px; font-weight: 800">記録を読む</button>
+</div>
+</sc-if>
+<div role="status" style="min-height: 24px; font-size: 15px; line-height: 1.5; font-weight: 800; text-align: center">{{ moveNote }}</div>
+<sc-if value="{{ canUndo }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ undoMove }}" style="height: 48px; flex: none; border: 0; border-radius: 24px; background: #FFFFFF; color: #1B2250; font-size: 16px; font-weight: 800">入れかえる前の記録にもどす</button>
+</sc-if>
+<button type="button" onClick="{{ closeMove }}" style="margin-top: auto; height: 56px; flex: none; border: 0; border-radius: 28px; background: #FFC93C; color: #1B2250; font-size: 20px; font-weight: 800">もどる</button>
 </div>
 </sc-if>
 
@@ -276,6 +312,52 @@ const GOALS = {
   breads: { goal: [300, 600, 900, 1200, 1500], sum: true, text: (n) => 'あわせて\n' + n.toLocaleString('ja-JP') + '個消す' },
   butter: { goal: [10, 20, 30, 40, 60], sum: true, text: (n) => 'あわせて\nバター' + n + '個\nはじく' }
 };
+// ---- 記録の引っこし ----
+// 記録を短い文字にする。まぎらわしい I・L・O・U は使わない。先頭に版の番号、うしろに写しまちがいを見つける4文字
+const ABC = '0123456789ABCDEFGHJKMNPQRSTVWXYZ', MOVE_VER = 1;
+const checkOf = (t) => { let h = 2166136261; for (const c of t) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; h ^= h >>> 15; return [0, 5, 10, 15].map((k) => ABC[h >>> k & 31]).join(''); };
+function packSave(save, best) {
+  let bits = '';
+  const put = (n, w) => { bits += n.toString(2).padStart(w, '0'); };
+  const big = (n) => { const b = Math.min(1e9, Math.max(0, Math.floor(n))).toString(2); put(b.length, 5); bits += b; }; // けた数を先に書き、小さい数は短くする
+  const keys = Object.keys(GOALS), c = save.card, m = save.map, w = save.week;
+  put(MOVE_VER, 5); big(best); big(save.coins); save.mates.forEach((x) => put(x, 3));
+  put(m.stars.length, 8); m.stars.forEach((x) => put(x, 3));
+  put(CHAPTERS.length, 5); CHAPTERS.forEach((x) => { put(+m[x.intro], 1); put(+m[x.end], 1); });
+  big(w.no); put(w.stars, 3); big(w.best); big(w.done);
+  big(c.no); put(c.mate, 3); c.cells.forEach((x) => { put(keys.indexOf(x.k), 4); big(x.p); });
+  LINES.forEach((x, i) => put(+c.lines.includes(i), 1)); put(+c.full, 1);
+  let t = ''; for (let i = 0; i < bits.length; i += 5) t += ABC[parseInt(bits.slice(i, i + 5).padEnd(5, '0'), 2)];
+  return 'KORO-' + (t + checkOf(t)).match(/.{1,4}/g).join('-');
+}
+// 読めたら { save, best }、読めなければ null
+function unpackSave(text) {
+  // 全角や小文字、空白、前後の文章がまざっていても読む
+  const all = text.normalize('NFKC').toUpperCase().replace(/[‐‑‒–—―−ー_]/g, '-'), at = all.lastIndexOf('KORO');
+  if (at < 0) return null;
+  const raw = (all.slice(at + 4).match(/^[\s\-0-9A-Z]*/)[0]).replace(/[\s-]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1');
+  // うしろに別の文字が続いていても、確認の文字が合うところまでを使う
+  for (let n = raw.length; n > 40; n--) {
+    const t = raw.slice(0, n - 4);
+    if (checkOf(t) !== raw.slice(n - 4, n)) continue;
+    try {
+      const bits = [...t].map((x) => { const v = ABC.indexOf(x); if (v < 0) throw 0; return v.toString(2).padStart(5, '0'); }).join('');
+      let p = 0;
+      const get = (w) => { if (p + w > bits.length) throw 0; p += w; return parseInt(bits.slice(p - w, p) || '0', 2); }, big = () => get(get(5));
+      const keys = Object.keys(GOALS), d = { map: {}, week: {}, card: {} };
+      if (get(5) !== MOVE_VER) throw 0;
+      const best = big(); d.coins = big(); d.mates = DOGS.map(() => get(3));
+      d.map.stars = Array.from({ length: get(8) }, () => get(3));
+      for (let i = 0, k = get(5); i < k; i++) { const a = get(1) === 1, b = get(1) === 1; if (CHAPTERS[i]) { d.map[CHAPTERS[i].intro] = a; d.map[CHAPTERS[i].end] = b; } }
+      d.week = { no: big(), stars: get(3), best: big(), done: big() };
+      d.card = { no: big(), mate: get(3), cells: Array.from({ length: 9 }, () => ({ k: keys[get(4)], p: big() })) };
+      d.card.lines = LINES.map((x, i) => (get(1) ? i : -1)).filter((i) => i >= 0); d.card.full = get(1) === 1;
+      if (bits.length - p > 4) throw 0;
+      return { save: loadSave(best, d), best };
+    } catch (e) {}
+  }
+  return null;
+}
 const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
 // ---- 配達マップ ----
 // need: クリア条件（全部みたすと星1）、pts: 星2の点、plus: 星3の条件
@@ -482,10 +564,10 @@ function newCard(no, mates) {
 const target = (card, cell) => GOALS[cell.k].goal[Math.min(4, card.no)];
 const cellDone = (card, cell) => cell.p >= target(card, cell);
 // 保存データ。mates は相棒ごとのレベル（0はまだ迎えていない）
-function loadSave(best) {
+function loadSave(best, given) {
   const num = (x, max) => (Number.isFinite(x) && x >= 0 ? Math.min(max, Math.floor(x)) : 0);
-  let d = null;
-  try { d = JSON.parse(localStorage.getItem('koropug-save')); } catch (e) {}
+  let d = given || null;
+  if (!given) try { d = JSON.parse(localStorage.getItem('koropug-save')); } catch (e) {}
   // 前の版で遊んだことがある人は、全員を迎えた状態からはじめる
   const old = d && Array.isArray(d.mates) ? d.mates : DOGS.map((x, i) => (i === 0 || best > 0 ? 1 : 0));
   const mates = DOGS.map((x, i) => Math.max(i ? 0 : 1, num(old[i], GROW.length + 1)));
@@ -594,7 +676,7 @@ const MAJOR = [0, 2, 4, 5, 7, 9, 11], MINOR = [0, 2, 3, 5, 7, 8, 10];
 const pitch = (song, deg) => song.root + (song.minor ? MINOR : MAJOR)[(deg - 1) % 7] + 12 * Math.floor((deg - 1) / 7);
 
 class Component extends DCLogic {
-  state = { screen: 'title', mate: 0, paused: false, hud: 0, best: 0, newBest: false, sound: true, item: false, bgm: true, easy: false, from: 'title', news: null, stage: 0, talk: 'intro', line: 0, gain: 0, chap: 0, again: false };
+  state = { screen: 'title', mate: 0, paused: false, hud: 0, best: 0, newBest: false, sound: true, item: false, bgm: true, easy: false, from: 'title', news: null, stage: 0, talk: 'intro', line: 0, gain: 0, chap: 0, again: false, copied: false, note: '' };
   save = loadSave(0);
   g = null; raf = 0; board = null; calm = false;
 
@@ -732,6 +814,54 @@ class Component extends DCLogic {
     this.wake(); this.fanfare(); this.setState({});
   }
   pick(m) { if (this.save.mates[m]) this.setState({ mate: m }); else this.open('room'); }
+  // ---- 記録の引っこし ----
+  openMove = () => { this.incoming = null; this.setState({ screen: 'move', copied: false, note: '' }); };
+  closeMove = () => { this.incoming = null; this.setState({ screen: 'set', from: 'title' }); };
+  codeRef = (el) => { this.codeEl = el; };
+  copyCode = async () => {
+    const code = packSave(this.save, this.state.best); let ok = false;
+    try { await navigator.clipboard.writeText(code); ok = true; } catch (e) {
+      // コピーの許可がない所では、見えない入力らんを使う
+      const t = document.createElement('textarea'); t.value = code; t.readOnly = true; t.style.cssText = 'position:fixed;left:0;top:0;opacity:0;font-size:16px';
+      document.body.appendChild(t); t.select(); t.setSelectionRange(0, code.length);
+      try { ok = document.execCommand('copy'); } catch (err) {} t.remove();
+    }
+    this.setState({ copied: ok, note: ok ? '' : '上の文字を 長おしして コピーしてね' });
+  };
+  readCode = async () => {
+    const el = this.codeEl; if (!el) return;
+    if (!el.value.trim()) { try { el.value = await navigator.clipboard.readText(); } catch (e) {} }
+    if (!el.value.trim()) { this.setState({ note: '文字を はりつけてね' }); return; }
+    const got = unpackSave(el.value);
+    if (!got) { this.setState({ note: '読めませんでした。文字が ぜんぶ あるか 見てね' }); return; }
+    if (packSave(got.save, got.best) === packSave(this.save, this.state.best)) { this.setState({ note: 'いまと同じ記録です' }); return; }
+    el.blur(); this.incoming = got; this.setState({ note: '' });
+  };
+  cancelMove = () => { this.incoming = null; this.setState({ note: '' }); };
+  held() { try { return unpackSave(localStorage.getItem('koropug-before') || ''); } catch (e) { return null; } }
+  // いまの記録をとっておいてから入れかえる。とっておけないときは入れかえない
+  swapSave(next, note) {
+    const keep = packSave(this.save, this.state.best);
+    try {
+      localStorage.setItem('koropug-before', keep);
+      if (localStorage.getItem('koropug-before') !== keep) throw 0;
+      localStorage.setItem('koropug-save', JSON.stringify(next.save)); localStorage.setItem('koropug-best', String(next.best));
+    } catch (e) { try { this.store(); localStorage.setItem('koropug-best', String(this.state.best)); } catch (err) {} this.incoming = null; this.setState({ note: '保存できないため、入れかえませんでした' }); return; }
+    this.save = next.save; this.incoming = null; this.newWeek();
+    this.setState({ best: next.best, mate: this.save.mates[this.state.mate] ? this.state.mate : 0, item: false, news: null, copied: false, note });
+  }
+  applyMove = () => { if (this.incoming) this.swapSave(this.incoming, '入れかえました！'); };
+  undoMove = () => { const was = this.held(); if (was) this.swapSave(was, 'もとの記録に もどしました'); };
+  moveView() {
+    if (this.state.screen !== 'move') return { isMove: false };
+    const say = (save, best) => 'コイン' + save.coins.toLocaleString('ja-JP') + '枚、星' + save.map.stars.reduce((a, b) => a + starCount(b), 0) + '個、最高' + best.toLocaleString('ja-JP') + '点', to = this.incoming;
+    return {
+      isMove: true, openMove: this.openMove, closeMove: this.closeMove, codeRef: this.codeRef, copyCode: this.copyCode, readCode: this.readCode, cancelMove: this.cancelMove, applyMove: this.applyMove, undoMove: this.undoMove,
+      moveNow: say(this.save, this.state.best), moveCode: packSave(this.save, this.state.best), copyText: this.state.copied ? 'コピーしました！' : 'コピーする',
+      moveAsk: !!to, moveEnter: !to, moveCompare: to ? '読んだ記録：\n' + say(to.save, to.best) + '\nいまの記録（消えて 入れかわる）：\n' + say(this.save, this.state.best) : '',
+      moveNote: this.state.note, canUndo: !to && !!this.held()
+    };
+  }
   open(screen) { this.setState((s) => ({ screen, from: s.screen })); }
   back = () => this.setState((s) => ({ screen: s.from }));
   toggleItem = () => this.setState((s) => ({ item: !s.item && this.save.coins >= ITEM_PRICE }));
@@ -1347,7 +1477,7 @@ class Component extends DCLogic {
       ...this.mapView(), ...this.cardView(), toggleItem: this.toggleItem,
       mateName: d.name, skillName: d.skill, skillText: this.skillText(s.mate) + '（' + d.name + 'を' + dNeed + '個つなげると使える）',
       start: this.start, home: this.home, togglePause: this.togglePause, useSkill: this.useSkill, shake: this.shake,
-      switches: this.switches(), isSet: s.screen === 'set', openSet: () => this.open('set'), sampleRef: this.sampleRef, lastBonus: (g ? g.lastBonus : 0).toLocaleString('ja-JP'),
+      switches: this.switches(), ...this.moveView(), openMove: this.openMove, isSet: s.screen === 'set', openSet: () => this.open('set'), sampleRef: this.sampleRef, lastBonus: (g ? g.lastBonus : 0).toLocaleString('ja-JP'),
       down: this.down, move: this.move, up: this.up,
       scoreText: (g ? g.score : 0).toLocaleString('ja-JP'), timeText: String(time),
       timeBg: g && g.freeze > 0 ? '#FFC93C' : (time <= 10 ? '#C93416' : '#FFFFFF'), timeInk: time <= 10 && !(g && g.freeze > 0) ? '#FFFFFF' : '#1B2250',
@@ -1459,7 +1589,9 @@ class Component extends DCLogic {
     game.music();
     if (document.hidden && game.state.screen === 'play' && !game.state.paused) game.togglePause();
   });
-  app.addEventListener('contextmenu', (e) => e.preventDefault());
+  app.addEventListener('contextmenu', (e) => { if (!e.target.closest('textarea, .pick')) e.preventDefault(); });
+  // キーボードを閉じたあと、画面のずれをもどす
+  app.addEventListener('focusout', () => setTimeout(() => { window.scrollTo(0, 0); fit(); }, 100));
 })();
 </script>
 </body>
