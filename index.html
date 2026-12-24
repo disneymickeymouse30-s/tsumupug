@@ -32,48 +32,79 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#CFE3F
 #safe{position:fixed;left:0;top:0;width:0;height:100vh;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
 @media (display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh}}
 </style>
+<style>
+/* 絵本のパン屋さん風のかざり。色と大きさは各部品の style、ここは縫い目・影・もようだけ */
+body{background-image:linear-gradient(90deg,rgba(255,255,255,.34) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.34) 50%,transparent 50%);background-size:28px 28px}
+.awning{position:absolute;left:-1040px;width:2470px;top:-600px;height:630px;pointer-events:none;background:
+radial-gradient(circle at 13px 0,#E2472A 12.5px,transparent 13px) 0 616px/52px 14px repeat-x,radial-gradient(circle at 39px 0,#FFF 12.5px,transparent 13px) 0 616px/52px 14px repeat-x,
+radial-gradient(circle at 13px 0,rgba(27,34,80,.16) 12.5px,transparent 13px) 0 619px/26px 14px repeat-x,
+linear-gradient(rgba(27,34,80,.16),rgba(27,34,80,.16)) 0 600px/100% 3px no-repeat,linear-gradient(#E2472A,#E2472A) 0 0/100% 600px no-repeat,
+repeating-linear-gradient(90deg,#E2472A 0 26px,#FFF 26px 52px) 0 600px/100% 16.5px no-repeat}
+.sign{text-shadow:0 2px 0 #FFF,0 -2px 0 #FFF,2px 0 0 #FFF,-2px 0 0 #FFF,1.5px 1.5px 0 #FFF,-1.5px 1.5px 0 #FFF,1.5px -1.5px 0 #FFF,-1.5px -1.5px 0 #FFF,0 5px 0 #A9C6F2}
+.logo{color:#E2472A;text-shadow:0 3px 0 #FFF,0 -3px 0 #FFF,3px 0 0 #FFF,-3px 0 0 #FFF,2px 2px 0 #FFF,-2px 2px 0 #FFF,2px -2px 0 #FFF,-2px -2px 0 #FFF,0 7px 0 #A9C6F2}
+.logo b{font-weight:400;color:#2F4FC4}
+.card{box-shadow:0 4px 0 #A9C6F2;outline:2px dashed #C9DBF8;outline-offset:-6px}
+.tile{box-shadow:0 4px 0 rgba(47,79,196,.28)}
+.bun,.milk,.berry{position:relative}
+.bun{background:linear-gradient(#FFE08A,#FFC93C 45%,#FBB92B);box-shadow:0 5px 0 #C98A00,inset 0 2px 0 rgba(255,255,255,.7)}
+.milk{background:#FFF;box-shadow:0 4px 0 #A9C6F2}
+.berry{background:linear-gradient(#2A3470,#1B2250);box-shadow:0 4px 0 #0E1436}
+.bun::after,.milk::after,.berry::after{content:"";position:absolute;inset:4px;border-radius:inherit;border:2px dashed rgba(255,255,255,.85);pointer-events:none}
+.milk::after{border-color:#C9DBF8}
+.berry::after{border-color:rgba(255,255,255,.3)}
+.bun:active,.milk:active,.berry:active,.tile:active{translate:0 3px}
+.coin{width:20px;height:20px;vertical-align:-4px;margin-right:4px}
+.stick{position:absolute;left:-10px;top:-15px;width:29px;height:29px;rotate:-8deg;filter:drop-shadow(0 2px 0 rgba(27,34,80,.35))}
+.oven{border:3px solid #FFF;box-shadow:0 3px 0 #A9C6F2,inset 0 0 0 1px #C9DBF8}
+.jam{background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.38) 0 8px,transparent 8px 18px)}
+.round{box-shadow:0 4px 0 rgba(27,34,80,.3),inset 0 0 0 3px #FFF}
+.cookie{position:absolute;inset:3px;border-radius:50%;border:2px dashed rgba(27,34,80,.28);pointer-events:none}
+.tray{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2290%22 height=%2290%22%3E%3Cg fill=%22none%22 stroke=%22%234364D8%22 stroke-width=%222%22 stroke-dasharray=%225 6%22%3E%3Cpath d=%22M0 45L45 0L90 45L45 90z%22/%3E%3C/g%3E%3Cg fill=%22%233E5FD4%22%3E%3Cpath d=%22M45 54c-14-9-7-19 0-12 7-7 14 3 0 12z%22/%3E%3Cellipse cx=%220%22 cy=%224%22 rx=%226%22 ry=%225%22/%3E%3Cellipse cx=%2290%22 cy=%224%22 rx=%226%22 ry=%225%22/%3E%3Cellipse cx=%220%22 cy=%2294%22 rx=%226%22 ry=%225%22/%3E%3Cellipse cx=%2290%22 cy=%2294%22 rx=%226%22 ry=%225%22/%3E%3Ccircle cx=%228%22 cy=%22-3%22 r=%222.700%22/%3E%3Ccircle cx=%223%22 cy=%22-7%22 r=%222.700%22/%3E%3Ccircle cx=%2287%22 cy=%2287%22 r=%222.700%22/%3E%3Ccircle cx=%2282%22 cy=%2287%22 r=%220%22/%3E%3Ccircle cx=%223%22 cy=%2283%22 r=%222.700%22/%3E%3Ccircle cx=%228%22 cy=%2287%22 r=%222.700%22/%3E%3C/g%3E%3C/svg%3E") center/90px #2F4FC4;box-shadow:0 0 0 4px #FFF,0 5px 0 4px #A9C6F2,inset 0 0 0 5px #4A6ADC}
+.tray.hot{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2290%22 height=%2290%22%3E%3Cg fill=%22none%22 stroke=%22%23F0694F%22 stroke-width=%222%22 stroke-dasharray=%225 6%22%3E%3Cpath d=%22M0 45L45 0L90 45L45 90z%22/%3E%3C/g%3E%3Cg fill=%22%23EC6147%22%3E%3Cpath d=%22M45 54c-14-9-7-19 0-12 7-7 14 3 0 12z%22/%3E%3Cellipse cx=%220%22 cy=%224%22 rx=%226%22 ry=%225%22/%3E%3Cellipse cx=%2290%22 cy=%224%22 rx=%226%22 ry=%225%22/%3E%3Cellipse cx=%220%22 cy=%2294%22 rx=%226%22 ry=%225%22/%3E%3Cellipse cx=%2290%22 cy=%2294%22 rx=%226%22 ry=%225%22/%3E%3Ccircle cx=%228%22 cy=%22-3%22 r=%222.700%22/%3E%3Ccircle cx=%223%22 cy=%22-7%22 r=%222.700%22/%3E%3Ccircle cx=%2287%22 cy=%2287%22 r=%222.700%22/%3E%3Ccircle cx=%2282%22 cy=%2287%22 r=%220%22/%3E%3Ccircle cx=%223%22 cy=%2283%22 r=%222.700%22/%3E%3Ccircle cx=%228%22 cy=%2287%22 r=%222.700%22/%3E%3C/g%3E%3C/svg%3E") center/90px #E2472A;box-shadow:0 0 0 4px #FFE48F,0 5px 0 4px #C98A00,inset 0 0 0 5px #F2694F}
+</style>
 </head>
 <body>
 <canvas id="back" aria-hidden="true"></canvas>
 <div id="app"></div>
 <div id="safe"></div>
 <template id="tpl">
+<div class="awning" aria-hidden="true" style="display: {{ awning }}"></div>
 <div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; color: #1B2250; font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Yu Gothic', sans-serif; font-weight: 700; user-select: none; -webkit-user-select: none">
 
 <sc-if value="{{ isTitle }}" hint-placeholder-val="{{ true }}">
 <div style="width: 390px; height: 844px; box-sizing: border-box; padding: 44px 24px 28px; display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<h1 style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 50px; line-height: 1.12">ころパグ<br>ベーカリー</h1>
+<h1 class="logo" style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 50px; line-height: 1.12">ころパグ<br><b>ベーカリー</b></h1>
 <p style="margin: 0; font-size: 16px; line-height: 1.5">同じ顔のパンを3つ以上なぞって、<br>60秒で焼きあげよう</p>
 </div>
-<button type="button" onClick="{{ openSet }}" aria-label="せってい" style="position: absolute; top: 48px; right: 24px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 16px; background: #FFFFFF; color: #1B2250; display: flex; align-items: center; justify-content: center">
+<button class="milk" type="button" onClick="{{ openSet }}" aria-label="せってい" style="position: absolute; top: 48px; right: 24px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 16px; color: #1B2250; display: flex; align-items: center; justify-content: center">
 <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 8h20M4 14h20M4 20h20"></path><g fill="#FFFFFF"><circle cx="10" cy="8" r="3"></circle><circle cx="19" cy="14" r="3"></circle><circle cx="8" cy="20" r="3"></circle></g></svg>
 </button>
-<canvas ref="{{ heroRef }}" role="img" aria-label="天板にぎっしり並んだ、犬の顔のパン" style="width: 342px; height: 150px; flex: none; display: block; border-radius: 28px; background: #2F4FC4"></canvas>
+<canvas ref="{{ heroRef }}" role="img" aria-label="パン屋の棚とカウンターに並んだ、犬の顔のパン" style="width: 342px; height: 150px; flex: none; display: block; border-radius: 28px; box-sizing: border-box; box-shadow: 0 0 0 4px #FFFFFF, 0 6px 0 4px #A9C6F2"></canvas>
 <div style="display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-size: 16px; line-height: 1.4; font-weight: 800; display: flex; justify-content: space-between"><span>相棒をえらぶ</span><span>コイン {{ purse }}枚</span></h2>
+<h2 style="margin: 0; font-size: 16px; line-height: 1.4; font-weight: 800; display: flex; justify-content: space-between"><span>相棒をえらぶ</span><span><svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#C98A00"></circle><circle cx="10" cy="9.4" r="8" fill="#FFC93C"></circle><g fill="#C98A00"><ellipse cx="10" cy="12" rx="3.4" ry="2.7"></ellipse><circle cx="6" cy="8.6" r="1.4"></circle><circle cx="8.6" cy="6.2" r="1.4"></circle><circle cx="11.6" cy="6.2" r="1.4"></circle><circle cx="14" cy="8.6" r="1.4"></circle></g></svg>コイン {{ purse }}枚</span></h2>
 <div style="display: flex; gap: 8px; justify-content: space-between">
 <sc-for list="{{ dogs }}" as="dog" hint-placeholder-count="5">
-<button type="button" onClick="{{ dog.pick }}" aria-label="{{ dog.label }}" aria-pressed="{{ dog.selected }}" style="width: 62px; height: 62px; padding: 0; border: 3px solid {{ dog.ring }}; border-radius: 20px; background: {{ dog.bg }}; display: flex; align-items: center; justify-content: center">
+<button class="tile" type="button" onClick="{{ dog.pick }}" aria-label="{{ dog.label }}" aria-pressed="{{ dog.selected }}" style="width: 62px; height: 62px; padding: 0; border: 3px solid {{ dog.ring }}; border-radius: 20px; background: {{ dog.bg }}; display: flex; align-items: center; justify-content: center">
 <canvas ref="{{ dog.ref }}" aria-hidden="true" style="width: 52px; height: 52px; display: block; opacity: {{ dog.fade }}"></canvas>
 </button>
 </sc-for>
 </div>
-<div style="background: #FFFFFF; border-radius: 18px; padding: 12px 16px; display: flex; align-items: center; gap: 10px">
+<div class="card" style="background: #FFFFFF; border-radius: 18px; padding: 12px 16px; display: flex; align-items: center; gap: 10px">
 <div style="flex: 1"><div style="font-size: 16px; line-height: 1.4; font-weight: 800">{{ mateName }}：{{ skillName }}</div>
 <div style="margin-top: 2px; font-size: 14px; line-height: 1.5">{{ skillText }}</div></div>
-<sc-if value="{{ hasSecond }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ swapSkill }}" disabled="{{ swapOff }}" style="width: 88px; height: 52px; flex: none; padding: 0; border: 0; border-radius: 16px; background: {{ swapBg }}; color: #1B2250; font-size: 13px; line-height: 1.4; font-weight: 800; white-space: pre-line">{{ swapText }}</button></sc-if>
+<sc-if value="{{ hasSecond }}" hint-placeholder-val="{{ false }}"><button class="tile" type="button" onClick="{{ swapSkill }}" disabled="{{ swapOff }}" style="width: 88px; height: 52px; flex: none; padding: 0; border: 0; border-radius: 16px; background: {{ swapBg }}; color: #1B2250; font-size: 13px; line-height: 1.4; font-weight: 800; white-space: pre-line">{{ swapText }}</button></sc-if>
 </div>
 </div>
 <div style="display: flex; gap: 10px">
-<button type="button" onClick="{{ openRoom }}" style="flex: 1; height: 56px; padding: 0; border: 0; border-radius: 18px; background: #1B2250; color: #FFFFFF; font-size: 14px; line-height: 1.4; font-weight: 800">相棒のへや</button>
-<button type="button" onClick="{{ openCard }}" style="flex: 1; height: 56px; padding: 0; border: 0; border-radius: 18px; background: #1B2250; color: #FFFFFF; font-size: 14px; line-height: 1.4; font-weight: 800"><span style="display: block">お題カード</span><span style="display: block">{{ cardCount }}/9</span></button>
-<button type="button" onClick="{{ openWeek }}" style="flex: 1; height: 56px; padding: 0; border: 0; border-radius: 18px; background: #1B2250; color: #FFFFFF; font-size: 14px; line-height: 1.4; font-weight: 800"><span style="display: block">今週の配達</span><span style="display: block; color: #FFC93C">{{ weekStars }}</span></button>
+<button class="berry" type="button" onClick="{{ openRoom }}" style="flex: 1; height: 56px; padding: 0; border: 0; border-radius: 18px; color: #FFFFFF; font-size: 14px; line-height: 1.4; font-weight: 800"><svg class="stick" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#FFFFFF"></circle><path d="M7 16l9-8 9 8" fill="none" stroke="#E2472A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 16v8h12v-8l-6-5z" fill="#FFE0A8"></path><path d="M16 22.5c-4-2.600-3-5 0-3.500 3-1.500 4 .9 0 3.500z" fill="#F2789F"></path></svg>相棒のへや</button>
+<button class="berry" type="button" onClick="{{ openCard }}" style="flex: 1; height: 56px; padding: 0; border: 0; border-radius: 18px; color: #FFFFFF; font-size: 14px; line-height: 1.4; font-weight: 800"><svg class="stick" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#FFFFFF"></circle><rect x="8" y="7" width="16" height="18" rx="3" fill="#8CCBE0"></rect><path d="M11.500 12h9M11.500 16h9" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path><path d="M12.500 21l2.500 2 5-5" fill="none" stroke="#E2472A" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="display: block">お題カード</span><span style="display: block">{{ cardCount }}/9</span></button>
+<button class="berry" type="button" onClick="{{ openWeek }}" style="flex: 1; height: 56px; padding: 0; border: 0; border-radius: 18px; color: #FFFFFF; font-size: 14px; line-height: 1.4; font-weight: 800"><svg class="stick" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#FFFFFF"></circle><path d="M6 11h12v10H6z" fill="#FFC93C"></path><path d="M18 14h4.500l3.500 3.500V21h-8z" fill="#E2472A"></path><circle cx="11" cy="22" r="2.500" fill="#1B2250"></circle><circle cx="21" cy="22" r="2.500" fill="#1B2250"></circle><path d="M12 18.500c-3-2-2.200-3.800 0-2.700 2.200-1.100 3 .7 0 2.700z" fill="#FFFFFF"></path></svg><span style="display: block">今週の配達</span><span style="display: block; color: #FFC93C">{{ weekStars }}</span></button>
 </div>
-<button type="button" onClick="{{ toggleItem }}" disabled="{{ itemOff }}" aria-pressed="{{ itemOn }}" style="height: 50px; flex: none; padding: 0 16px; border: 3px solid {{ itemRing }}; border-radius: 18px; background: {{ itemBg }}; color: #1B2250; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 800"><span>パンを1種類へらす</span><span>{{ itemText }}</span></button>
+<button class="tile" type="button" onClick="{{ toggleItem }}" disabled="{{ itemOff }}" aria-pressed="{{ itemOn }}" style="height: 50px; flex: none; padding: 0 16px; border: 3px solid {{ itemRing }}; border-radius: 18px; background: {{ itemBg }}; color: #1B2250; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 800"><span>パンを1種類へらす</span><span>{{ itemText }}</span></button>
 <div style="margin-top: auto; display: flex; gap: 10px">
-<button type="button" onClick="{{ openMap }}" style="flex: 1; height: 64px; padding: 0; border: 0; border-radius: 32px; background: #FFC93C; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; box-shadow: 0 6px 0 #C98A00; font-size: 19px">配達マップ</button>
-<button type="button" onClick="{{ start }}" style="flex: 1; height: 64px; padding: 0; border: 0; border-radius: 32px; background: #FFC93C; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; box-shadow: 0 6px 0 #C98A00; font-size: 19px">焼きはじめる</button>
+<button class="bun" type="button" onClick="{{ openMap }}" style="flex: 1; height: 64px; padding: 0; border: 0; border-radius: 32px; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 19px">配達マップ</button>
+<button class="bun" type="button" onClick="{{ start }}" style="flex: 1; height: 64px; padding: 0; border: 0; border-radius: 32px; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 19px">焼きはじめる</button>
 </div>
 </div>
 </sc-if>
@@ -81,67 +112,67 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#CFE3F
 <sc-if value="{{ isPlay }}" hint-placeholder-val="{{ false }}">
 <div style="width: 390px; height: 844px; box-sizing: border-box; padding: 20px 16px 12px; display: flex; flex-direction: column; gap: 10px">
 <div style="height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<button type="button" onClick="{{ togglePause }}" aria-label="一時停止" style="width: 48px; height: 48px; flex: none; padding: 0; border: 0; border-radius: 16px; background: #FFFFFF; color: #1B2250; display: flex; align-items: center; justify-content: center">
+<button class="milk" type="button" onClick="{{ togglePause }}" aria-label="一時停止" style="width: 48px; height: 48px; flex: none; padding: 0; border: 0; border-radius: 16px; color: #1B2250; display: flex; align-items: center; justify-content: center">
 <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v14M14 3v14" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path></svg>
 </button>
-<div style="flex: 1; text-align: center; font-family: 'Mochiy Pop One', sans-serif; font-size: 32px; line-height: 1.2; font-variant-numeric: tabular-nums">{{ scoreText }}</div>
-<div aria-label="残り時間" style="width: 60px; height: 48px; flex: none; border-radius: 16px; background: {{ timeBg }}; color: {{ timeInk }}; display: flex; align-items: center; justify-content: center; font-family: 'Mochiy Pop One', sans-serif; font-size: 24px">{{ timeText }}</div>
+<div class="sign" style="flex: 1; text-align: center; font-family: 'Mochiy Pop One', sans-serif; font-size: 32px; line-height: 1.2; font-variant-numeric: tabular-nums">{{ scoreText }}</div>
+<div aria-label="残り時間" class="tile" style="width: 60px; height: 48px; flex: none; border-radius: 16px; background: {{ timeBg }}; color: {{ timeInk }}; display: flex; align-items: center; justify-content: center; font-family: 'Mochiy Pop One', sans-serif; font-size: 24px">{{ timeText }}</div>
 </div>
-<div style="height: 26px; border-radius: 13px; background: #FFFFFF; position: relative; overflow: hidden">
-<div style="position: absolute; left: 0; top: 0; bottom: 0; width: {{ feverWidth }}; background: #FFC93C"></div>
-<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800">{{ feverText }}</div>
+<div class="oven" style="height: 26px; box-sizing: border-box; border-radius: 13px; background: #FFFFFF; position: relative; overflow: hidden">
+<div class="jam" style="position: absolute; left: 0; top: 0; bottom: 0; width: {{ feverWidth }}; background: #FFC93C"></div>
+<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; gap: 5px"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M7 0c1 4 6 5 6 10a6 6 0 0 1-12 0c0-2 1-3 2-4 .3 1.500 1 2 1.700 2C6 5.500 5 3 7 0z" fill="#E2472A"></path><path d="M7 8c.5 2 3 2.500 3 4.600a3 3 0 0 1-6 0C4 11 6.500 10 7 8z" fill="#FFC93C"></path></svg>{{ feverText }}</div>
 </div>
 <sc-if value="{{ inStage }}" hint-placeholder-val="{{ false }}"><div style="height: 22px; flex: none; border-radius: 11px; background: {{ memoBg }}; color: {{ memoInk }}; text-align: center; font-size: 14px; line-height: 22px; font-weight: 800">{{ memoText }}</div></sc-if>
-<canvas ref="{{ boardRef }}" role="img" aria-label="パンの天板。同じ顔を3つ以上なぞってつなげます" onPointerDown="{{ down }}" onPointerMove="{{ move }}" onPointerUp="{{ up }}" onPointerCancel="{{ up }}" style="width: 358px; height: 580px; flex: none; display: block; border-radius: 28px; background: #2F4FC4; touch-action: none; cursor: pointer"></canvas>
+<canvas ref="{{ boardRef }}" class="{{ trayClass }}" role="img" aria-label="パンの天板。同じ顔を3つ以上なぞってつなげます" onPointerDown="{{ down }}" onPointerMove="{{ move }}" onPointerUp="{{ up }}" onPointerCancel="{{ up }}" style="width: 358px; height: 580px; flex: none; display: block; border-radius: 28px; touch-action: none; cursor: pointer"></canvas>
 <div style="height: 84px; display: flex; align-items: center; gap: 12px">
-<button type="button" class="{{ skillClass }}" onClick="{{ useSkill }}" disabled="{{ skillOff }}" aria-label="スキル、{{ skillName }}、{{ skillState }}" style="position: relative; overflow: hidden; width: 80px; height: 80px; flex: none; padding: 0; border: 5px solid {{ skillRing }}; border-radius: 40px; background: #FFFFFF">
+<button type="button" class="round {{ skillClass }}" onClick="{{ useSkill }}" disabled="{{ skillOff }}" aria-label="スキル、{{ skillName }}、{{ skillState }}" style="position: relative; overflow: hidden; width: 80px; height: 80px; flex: none; padding: 0; border: 5px solid {{ skillRing }}; border-radius: 40px; background: #FFFFFF">
 <span style="position: absolute; left: 0; right: 0; bottom: 0; height: {{ skillFill }}; background: #FFC93C"></span>
 <canvas ref="{{ mateRef }}" aria-hidden="true" style="position: absolute; left: 8px; top: 8px; width: 54px; height: 54px; display: block; opacity: {{ skillFade }}"></canvas>
 </button>
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
 <div style="font-size: 16px; line-height: 1.3; font-weight: 800; text-align: center; white-space: nowrap">{{ skillName }}</div>
 <div role="progressbar" aria-label="スキルゲージ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ skillNow }}" style="height: 30px; box-sizing: border-box; border: 3px solid #1B2250; border-radius: 15px; background: #FFFFFF; position: relative; overflow: hidden">
-<div style="position: absolute; left: 0; top: 0; bottom: 0; width: {{ skillFill }}; background: #FFC93C"></div>
+<div class="jam" style="position: absolute; left: 0; top: 0; bottom: 0; width: {{ skillFill }}; background: #FFC93C"></div>
 <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800">{{ skillState }}</div>
 </div>
 </div>
-<button type="button" onClick="{{ shake }}" disabled="{{ shakeOff }}" style="opacity: {{ shakeFade }}; width: 80px; height: 80px; flex: none; padding: 0; border: 0; border-radius: 40px; background: #1B2250; color: #FFFFFF; font-size: 16px; font-weight: 800">まぜる</button>
+<button class="berry" type="button" onClick="{{ shake }}" disabled="{{ shakeOff }}" style="opacity: {{ shakeFade }}; width: 80px; height: 80px; flex: none; padding: 0; border: 0; border-radius: 40px; color: #FFFFFF; font-size: 16px; font-weight: 800">まぜる</button>
 </div>
 </div>
 <sc-if value="{{ paused }}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: -2000px; background: rgba(27,34,80,0.82); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; color: #FFFFFF">
 <h2 style="margin: 0 0 8px; font-family: 'Mochiy Pop One', sans-serif; font-weight: 400; font-size: 34px">ひとやすみ</h2>
 <div style="font-size: 15px; line-height: 1.9">6個つなげる：バターが出る<br>7個：ときどき いちごバター（時間+2秒）<br>8個：ときどき チョコバター（コイン+10枚）<br>9個から：金のバター（得点2倍）</div>
-<button type="button" onClick="{{ togglePause }}" style="width: 240px; height: 60px; border: 0; border-radius: 30px; background: #FFC93C; color: #1B2250; font-size: 20px; font-weight: 800">つづける</button>
+<button class="bun" type="button" onClick="{{ togglePause }}" style="width: 240px; height: 60px; border: 0; border-radius: 30px; color: #1B2250; font-size: 20px; font-weight: 800">つづける</button>
 <div style="display: flex; gap: 8px">
 <sc-for list="{{ switches }}" as="sw" hint-placeholder-count="3">
-<button type="button" onClick="{{ sw.flip }}" aria-pressed="{{ sw.on }}" style="width: 110px; height: 60px; padding: 0; border: 0; border-radius: 20px; background: {{ sw.bg }}; color: #1B2250; font-size: 14px; line-height: 1.4; font-weight: 800"><span style="display: block">{{ sw.short }}</span><span style="display: block">{{ sw.state }}</span></button>
+<button class="tile" type="button" onClick="{{ sw.flip }}" aria-pressed="{{ sw.on }}" style="width: 110px; height: 60px; padding: 0; border: 0; border-radius: 20px; background: {{ sw.bg }}; color: #1B2250; font-size: 14px; line-height: 1.4; font-weight: 800"><span style="display: block">{{ sw.short }}</span><span style="display: block">{{ sw.state }}</span></button>
 </sc-for>
 </div>
-<button type="button" onClick="{{ home }}" style="width: 240px; height: 60px; border: 0; border-radius: 30px; background: #FFFFFF; color: #1B2250; font-size: 20px; font-weight: 800">やめて最初にもどる</button>
+<button class="milk" type="button" onClick="{{ home }}" style="width: 240px; height: 60px; border: 0; border-radius: 30px; color: #1B2250; font-size: 20px; font-weight: 800">やめて最初にもどる</button>
 </div>
 </sc-if>
 </sc-if>
 
 <sc-if value="{{ isResult }}" hint-placeholder-val="{{ false }}">
 <div style="width: 390px; height: 844px; box-sizing: border-box; padding: 36px 24px 28px; display: flex; flex-direction: column; gap: 14px; align-items: stretch">
-<h1 style="margin: 0; font-family: 'Mochiy Pop One', sans-serif; font-weight: 400; font-size: 42px; line-height: 1.2; text-align: center">焼きあがり</h1>
+<h1 class="sign" style="margin: 0; font-family: 'Mochiy Pop One', sans-serif; font-weight: 400; font-size: 42px; line-height: 1.2; text-align: center">焼きあがり</h1>
 <canvas ref="{{ resultRef }}" aria-hidden="true" style="width: 84px; height: 84px; flex: none; align-self: center; display: block"></canvas>
 <div style="text-align: center; display: flex; flex-direction: column; gap: 4px">
 <div style="font-family: 'Mochiy Pop One', sans-serif; font-size: 54px; line-height: 1.15">{{ scoreText }}</div>
 <div style="font-size: 16px; font-weight: 800">{{ bestText }}</div>
 </div>
-<div style="background: #FFFFFF; border-radius: 24px; padding: 8px 20px; font-size: 18px">
+<div class="card" style="background: #FFFFFF; border-radius: 24px; padding: 8px 20px; font-size: 18px">
 <div style="display: flex; justify-content: space-between; padding: 12px 0"><span>いちばん長いチェーン</span><span style="font-weight: 800">{{ longest }}個</span></div>
 <div style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 2px solid #CFE3FF"><span>最大コンボ</span><span style="font-weight: 800">{{ maxCombo }}回</span></div>
 <div style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 2px solid #CFE3FF"><span>さいごのバター</span><span style="font-weight: 800">+{{ lastBonus }}</span></div>
 <div style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 2px solid #CFE3FF"><span>コイン</span><span style="font-weight: 800">+{{ coins }}枚（いま{{ purse }}枚）</span></div>
 </div>
-<button type="button" onClick="{{ openCard }}" style="flex: none; min-height: 60px; padding: 8px 16px; border: 0; border-radius: 18px; background: {{ newsBg }}; color: {{ newsInk }}; font-size: 15px; line-height: 1.5; font-weight: 800; text-align: left">{{ newsText }}</button>
-<button type="button" onClick="{{ toggleItem }}" disabled="{{ itemOff }}" aria-pressed="{{ itemOn }}" style="height: 50px; flex: none; padding: 0 16px; border: 3px solid {{ itemRing }}; border-radius: 18px; background: {{ itemBg }}; color: #1B2250; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 800"><span>パンを1種類へらす</span><span>{{ itemText }}</span></button>
+<button class="tile" type="button" onClick="{{ openCard }}" style="flex: none; min-height: 60px; padding: 8px 16px; border: 0; border-radius: 18px; background: {{ newsBg }}; color: {{ newsInk }}; font-size: 15px; line-height: 1.5; font-weight: 800; text-align: left">{{ newsText }}</button>
+<button class="tile" type="button" onClick="{{ toggleItem }}" disabled="{{ itemOff }}" aria-pressed="{{ itemOn }}" style="height: 50px; flex: none; padding: 0 16px; border: 3px solid {{ itemRing }}; border-radius: 18px; background: {{ itemBg }}; color: #1B2250; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 800"><span>パンを1種類へらす</span><span>{{ itemText }}</span></button>
 <div style="margin-top: auto; display: flex; flex-direction: column; gap: 16px">
-<button type="button" onClick="{{ start }}" style="height: 64px; border: 0; border-radius: 32px; background: #FFC93C; color: #1B2250; font-family: 'Mochiy Pop One', sans-serif; font-size: 24px; box-shadow: 0 6px 0 #C98A00">もう一回</button>
-<button type="button" onClick="{{ home }}" style="height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">相棒をえらびなおす</button>
+<button class="bun" type="button" onClick="{{ start }}" style="height: 64px; border: 0; border-radius: 32px; color: #1B2250; font-family: 'Mochiy Pop One', sans-serif; font-size: 24px; box-shadow: 0 6px 0 #C98A00">もう一回</button>
+<button class="milk" type="button" onClick="{{ home }}" style="height: 56px; border: 0; border-radius: 28px; color: #1B2250; font-size: 18px; font-weight: 800">相棒をえらびなおす</button>
 </div>
 </div>
 </sc-if>
@@ -149,34 +180,34 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#CFE3F
 <sc-if value="{{ isMap }}" hint-placeholder-val="{{ false }}">
 <div style="width: 390px; height: 844px; position: relative; color: {{ mapInk }}">
 <canvas ref="{{ mapRef }}" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; display: block"></canvas>
-<div style="position: absolute; left: 24px; right: 24px; top: 36px; display: flex; align-items: center; justify-content: space-between"><h1 style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 26px; line-height: 1.3">{{ chapName }}</h1><span style="font-size: 18px; font-weight: 800">★ {{ starSum }}/18</span></div>
+<div style="position: absolute; left: 24px; right: 24px; top: 36px; display: flex; align-items: center; justify-content: space-between"><h1 class="{{ mapSign }}" style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 26px; line-height: 1.3">{{ chapName }}</h1><span style="font-size: 18px; font-weight: 800">★ {{ starSum }}/18</span></div>
 <sc-for list="{{ stops }}" as="stop" hint-placeholder-count="6">
-<button type="button" onClick="{{ stop.open }}" disabled="{{ stop.off }}" aria-label="{{ stop.label }}" style="position: absolute; left: {{ stop.left }}; top: {{ stop.top }}; width: 72px; height: 72px; padding: 0; border: 5px solid {{ stop.ring }}; border-radius: 36px; background: {{ stop.bg }}; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 26px">{{ stop.no }}</button>
+<button class="tile" type="button" onClick="{{ stop.open }}" disabled="{{ stop.off }}" aria-label="{{ stop.label }}" style="position: absolute; left: {{ stop.left }}; top: {{ stop.top }}; width: 72px; height: 72px; padding: 0; border: 5px solid {{ stop.ring }}; border-radius: 36px; background: {{ stop.bg }}; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 26px"><span class="cookie" aria-hidden="true"></span>{{ stop.no }}</button>
 <div aria-hidden="true" style="position: absolute; left: {{ stop.textLeft }}; top: {{ stop.textTop }}; width: 132px; text-align: center; font-size: 14px; line-height: 1.35; font-weight: 800; pointer-events: none"><div>{{ stop.name }}</div><div style="font-size: 18px; color: {{ mapStar }}">{{ stop.stars }}</div></div>
 </sc-for>
 <div style="position: absolute; left: 24px; right: 24px; bottom: 28px; display: flex; gap: 10px">
-<button type="button" onClick="{{ home }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800; font-size: 16px; padding: 0">もどる</button>
-<button type="button" onClick="{{ replayStory }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800; font-size: 16px; padding: 0">お話をよむ</button>
-<button type="button" onClick="{{ prevMap }}" disabled="{{ prevOff }}" aria-label="前の章へ" style="width: 52px; height: 56px; flex: none; padding: 0; border: 0; border-radius: 20px; background: {{ prevBg }}; color: {{ prevInk }}; font-size: 20px; font-weight: 800">◀</button>
-<button type="button" onClick="{{ nextMap }}" disabled="{{ nextOff }}" aria-label="次の章へ" style="width: 52px; height: 56px; flex: none; padding: 0; border: 0; border-radius: 20px; background: {{ nextBg }}; color: {{ nextInk }}; font-size: 20px; font-weight: 800">▶</button>
+<button class="milk" type="button" onClick="{{ home }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; color: #1B2250; font-size: 18px; font-weight: 800; font-size: 16px; padding: 0">もどる</button>
+<button class="milk" type="button" onClick="{{ replayStory }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; color: #1B2250; font-size: 18px; font-weight: 800; font-size: 16px; padding: 0">お話をよむ</button>
+<button class="tile" type="button" onClick="{{ prevMap }}" disabled="{{ prevOff }}" aria-label="前の章へ" style="width: 52px; height: 56px; flex: none; padding: 0; border: 0; border-radius: 20px; background: {{ prevBg }}; color: {{ prevInk }}; font-size: 20px; font-weight: 800">◀</button>
+<button class="tile" type="button" onClick="{{ nextMap }}" disabled="{{ nextOff }}" aria-label="次の章へ" style="width: 52px; height: 56px; flex: none; padding: 0; border: 0; border-radius: 20px; background: {{ nextBg }}; color: {{ nextInk }}; font-size: 20px; font-weight: 800">▶</button>
 </div>
 </div>
 </sc-if>
 
 <sc-if value="{{ isStory }}" hint-placeholder-val="{{ false }}">
 <div style="width: 390px; height: 844px; box-sizing: border-box; padding: 40px 24px 28px; display: flex; flex-direction: column; gap: 14px">
-<button type="button" onClick="{{ skipStory }}" style="align-self: flex-end; width: 96px; height: 48px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800; font-size: 16px">とばす</button>
+<button class="milk" type="button" onClick="{{ skipStory }}" style="align-self: flex-end; width: 96px; height: 48px; border: 0; border-radius: 28px; color: #1B2250; font-size: 18px; font-weight: 800; font-size: 16px">とばす</button>
 <canvas ref="{{ storyRef }}" aria-hidden="true" style="width: 342px; height: 360px; flex: none; display: block; border-radius: 28px"></canvas>
-<div aria-live="polite" style="background: #FFFFFF; border-radius: 24px; padding: 18px 20px; min-height: 132px"><div style="font-size: 16px; font-weight: 800; color: #2F4FC4">{{ talkName }}</div><div style="margin-top: 6px; font-size: 19px; line-height: 1.6; white-space: pre-line">{{ talkText }}</div></div>
-<button type="button" onClick="{{ nextTalk }}" style="margin-top: auto; height: 64px; flex: none; border: 0; border-radius: 32px; background: #FFC93C; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; box-shadow: 0 6px 0 #C98A00; font-size: 22px">{{ talkNext }}</button>
+<div class="card" aria-live="polite" style="background: #FFFFFF; border-radius: 24px; padding: 18px 20px; min-height: 132px"><div style="font-size: 16px; font-weight: 800; color: #2F4FC4">{{ talkName }}</div><div style="margin-top: 6px; font-size: 19px; line-height: 1.6; white-space: pre-line">{{ talkText }}</div></div>
+<button class="bun" type="button" onClick="{{ nextTalk }}" style="margin-top: auto; height: 64px; flex: none; border: 0; border-radius: 32px; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 22px">{{ talkNext }}</button>
 </div>
 </sc-if>
 
 <sc-if value="{{ isStage }}" hint-placeholder-val="{{ false }}">
 <div style="width: 390px; height: 844px; box-sizing: border-box; padding: 40px 24px 28px; display: flex; flex-direction: column; gap: 14px">
-<h1 style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.3">{{ stageName }}</h1>
-<div style="background: #FFFFFF; border-radius: 24px; padding: 16px 18px; font-size: 17px; line-height: 1.6; white-space: pre-line">{{ stageTalk }}</div>
-<div style="background: #FFFFFF; border-radius: 24px; padding: 6px 18px">
+<h1 class="sign" style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.3">{{ stageName }}</h1>
+<div class="card" style="background: #FFFFFF; border-radius: 24px; padding: 16px 18px; font-size: 17px; line-height: 1.6; white-space: pre-line">{{ stageTalk }}</div>
+<div class="card" style="background: #FFFFFF; border-radius: 24px; padding: 6px 18px">
 <sc-for list="{{ marks }}" as="mark" hint-placeholder-count="3">
 <div style="display: flex; align-items: center; gap: 12px; min-height: 46px; font-size: 16px; font-weight: 800"><span aria-label="{{ mark.label }}" style="font-size: 26px; line-height: 1; color: {{ mark.ink }}">{{ mark.star }}</span><span>{{ mark.text }}</span></div>
 </sc-for>
@@ -184,102 +215,102 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#CFE3F
 <h2 style="margin: 4px 0 0; font-size: 16px; line-height: 1.4; font-weight: 800">いっしょに行く相棒</h2>
 <div style="display: flex; gap: 8px; justify-content: space-between">
 <sc-for list="{{ dogs }}" as="dog" hint-placeholder-count="5">
-<button type="button" onClick="{{ dog.pick }}" aria-label="{{ dog.label }}" aria-pressed="{{ dog.selected }}" style="width: 62px; height: 62px; padding: 0; border: 3px solid {{ dog.ring }}; border-radius: 20px; background: {{ dog.bg }}; display: flex; align-items: center; justify-content: center"><canvas ref="{{ dog.ref }}" aria-hidden="true" style="width: 52px; height: 52px; display: block; opacity: {{ dog.fade }}"></canvas></button>
+<button class="tile" type="button" onClick="{{ dog.pick }}" aria-label="{{ dog.label }}" aria-pressed="{{ dog.selected }}" style="width: 62px; height: 62px; padding: 0; border: 3px solid {{ dog.ring }}; border-radius: 20px; background: {{ dog.bg }}; display: flex; align-items: center; justify-content: center"><canvas ref="{{ dog.ref }}" aria-hidden="true" style="width: 52px; height: 52px; display: block; opacity: {{ dog.fade }}"></canvas></button>
 </sc-for>
 </div>
-<div style="display: flex; align-items: center; gap: 10px"><div style="flex: 1; font-size: 14px; line-height: 1.5">{{ mateName }}：{{ skillName }}<br>{{ skillText }}</div><sc-if value="{{ hasSecond }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ swapSkill }}" disabled="{{ swapOff }}" style="width: 88px; height: 52px; flex: none; padding: 0; border: 0; border-radius: 16px; background: {{ swapBg }}; color: #1B2250; font-size: 13px; line-height: 1.4; font-weight: 800; white-space: pre-line">{{ swapText }}</button></sc-if></div>
-<button type="button" onClick="{{ goStage }}" style="margin-top: auto; height: 64px; flex: none; border: 0; border-radius: 32px; background: #FFC93C; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; box-shadow: 0 6px 0 #C98A00; font-size: 24px">出発！</button>
-<button type="button" onClick="{{ toMap }}" style="height: 56px; flex: none; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">{{ leaveText }}</button>
+<div style="display: flex; align-items: center; gap: 10px"><div style="flex: 1; font-size: 14px; line-height: 1.5">{{ mateName }}：{{ skillName }}<br>{{ skillText }}</div><sc-if value="{{ hasSecond }}" hint-placeholder-val="{{ false }}"><button class="tile" type="button" onClick="{{ swapSkill }}" disabled="{{ swapOff }}" style="width: 88px; height: 52px; flex: none; padding: 0; border: 0; border-radius: 16px; background: {{ swapBg }}; color: #1B2250; font-size: 13px; line-height: 1.4; font-weight: 800; white-space: pre-line">{{ swapText }}</button></sc-if></div>
+<button class="bun" type="button" onClick="{{ goStage }}" style="margin-top: auto; height: 64px; flex: none; border: 0; border-radius: 32px; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 24px">出発！</button>
+<button class="milk" type="button" onClick="{{ toMap }}" style="height: 56px; flex: none; border: 0; border-radius: 28px; color: #1B2250; font-size: 18px; font-weight: 800">{{ leaveText }}</button>
 </div>
 </sc-if>
 
 <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
 <div style="width: 390px; height: 844px; box-sizing: border-box; padding: 40px 24px 28px; display: flex; flex-direction: column; gap: 14px">
-<h1 style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 36px; line-height: 1.3; text-align: center">{{ doneTitle }}</h1>
+<h1 class="sign" style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 36px; line-height: 1.3; text-align: center">{{ doneTitle }}</h1>
 <canvas ref="{{ resultRef }}" aria-hidden="true" style="width: 84px; height: 84px; flex: none; align-self: center; display: block"></canvas>
 <div style="text-align: center; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 48px; line-height: 1.2">{{ scoreText }}</div>
-<div style="background: #FFFFFF; border-radius: 24px; padding: 6px 18px">
+<div class="card" style="background: #FFFFFF; border-radius: 24px; padding: 6px 18px">
 <sc-for list="{{ marks }}" as="mark" hint-placeholder-count="3">
 <div style="display: flex; align-items: center; gap: 12px; min-height: 46px; font-size: 16px; font-weight: 800"><span aria-label="{{ mark.label }}" style="font-size: 26px; line-height: 1; color: {{ mark.ink }}">{{ mark.star }}</span><span>{{ mark.text }}</span></div>
 </sc-for>
 </div>
-<div style="background: #FFFFFF; border-radius: 24px; padding: 14px 20px; font-size: 16px; line-height: 1.8"><div>{{ doneMemo }}</div><div>コイン +{{ coins }}枚{{ starPay }}（いま{{ purse }}枚）</div><div>{{ doneNews }}</div></div>
-<button type="button" onClick="{{ doneGo }}" style="margin-top: auto; height: 64px; flex: none; border: 0; border-radius: 32px; background: #FFC93C; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; box-shadow: 0 6px 0 #C98A00; font-size: 24px">{{ doneGoText }}</button>
-<div style="display: flex; gap: 10px"><sc-if value="{{ doneOk }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ goStage }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">もう一回</button></sc-if><button type="button" onClick="{{ toMap }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; background: #FFFFFF; color: #1B2250; font-size: 18px; font-weight: 800">{{ leaveShort }}</button></div>
+<div class="card" style="background: #FFFFFF; border-radius: 24px; padding: 14px 20px; font-size: 16px; line-height: 1.8"><div>{{ doneMemo }}</div><div>コイン +{{ coins }}枚{{ starPay }}（いま{{ purse }}枚）</div><div>{{ doneNews }}</div></div>
+<button class="bun" type="button" onClick="{{ doneGo }}" style="margin-top: auto; height: 64px; flex: none; border: 0; border-radius: 32px; color: #1B2250; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 24px">{{ doneGoText }}</button>
+<div style="display: flex; gap: 10px"><sc-if value="{{ doneOk }}" hint-placeholder-val="{{ true }}"><button class="milk" type="button" onClick="{{ goStage }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; color: #1B2250; font-size: 18px; font-weight: 800">もう一回</button></sc-if><button class="milk" type="button" onClick="{{ toMap }}" style="flex: 1; height: 56px; border: 0; border-radius: 28px; color: #1B2250; font-size: 18px; font-weight: 800">{{ leaveShort }}</button></div>
 </div>
 </sc-if>
 
 <sc-if value="{{ isSet }}" hint-placeholder-val="{{ false }}">
 <div style="width: 390px; height: 844px; box-sizing: border-box; padding: 40px 24px 28px; display: flex; flex-direction: column; gap: 14px">
-<h1 style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 34px; line-height: 1.3">せってい</h1>
+<h1 class="sign" style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 34px; line-height: 1.3">せってい</h1>
 <sc-for list="{{ switches }}" as="sw" hint-placeholder-count="3">
-<button type="button" onClick="{{ sw.flip }}" aria-pressed="{{ sw.on }}" style="min-height: 88px; padding: 12px 18px; border: 0; border-radius: 22px; background: #FFFFFF; color: #1B2250; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left"><span><span style="display: block; font-size: 18px; line-height: 1.5; font-weight: 800">{{ sw.name }}</span><span style="display: block; font-size: 14px; line-height: 1.5; font-weight: 700">{{ sw.note }}</span></span><span style="width: 72px; height: 44px; flex: none; border-radius: 22px; background: {{ sw.bg }}; font-size: 16px; line-height: 44px; text-align: center; font-weight: 800">{{ sw.state }}</span></button>
+<button class="milk" type="button" onClick="{{ sw.flip }}" aria-pressed="{{ sw.on }}" style="min-height: 88px; padding: 12px 18px; border: 0; border-radius: 22px; color: #1B2250; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left"><span><span style="display: block; font-size: 18px; line-height: 1.5; font-weight: 800">{{ sw.name }}</span><span style="display: block; font-size: 14px; line-height: 1.5; font-weight: 700">{{ sw.note }}</span></span><span style="width: 72px; height: 44px; flex: none; border-radius: 22px; background: {{ sw.bg }}; font-size: 16px; line-height: 44px; text-align: center; font-weight: 800">{{ sw.state }}</span></button>
 </sc-for>
 <canvas ref="{{ sampleRef }}" role="img" aria-label="5匹のパンの見え方" style="width: 342px; height: 170px; flex: none; display: block; border-radius: 24px"></canvas>
-<button type="button" onClick="{{ openMove }}" style="height: 56px; flex: none; border: 0; border-radius: 20px; background: #1B2250; color: #FFFFFF; font-size: 18px; font-weight: 800">記録の引っこし</button>
-<button type="button" onClick="{{ back }}" style="margin-top: auto; height: 60px; flex: none; border: 0; border-radius: 30px; background: #FFC93C; color: #1B2250; font-size: 20px; font-weight: 800">もどる</button>
+<button class="berry" type="button" onClick="{{ openMove }}" style="height: 56px; flex: none; border: 0; border-radius: 20px; color: #FFFFFF; font-size: 18px; font-weight: 800">記録の引っこし</button>
+<button class="bun" type="button" onClick="{{ back }}" style="margin-top: auto; height: 60px; flex: none; border: 0; border-radius: 30px; color: #1B2250; font-size: 20px; font-weight: 800">もどる</button>
 </div>
 </sc-if>
 
 <sc-if value="{{ isMove }}" hint-placeholder-val="{{ false }}">
 <div style="width: 390px; height: 844px; box-sizing: border-box; padding: 40px 24px 28px; display: flex; flex-direction: column; gap: 12px">
-<h1 style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.3">記録の引っこし</h1>
-<div style="padding: 14px 16px; border-radius: 22px; background: #FFFFFF">
+<h1 class="sign" style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.3">記録の引っこし</h1>
+<div class="card" style="padding: 14px 16px; border-radius: 22px; background: #FFFFFF">
 <div style="font-size: 17px; line-height: 1.5; font-weight: 800">1. いまの記録を コピーする</div>
 <div style="font-size: 14px; line-height: 1.5">{{ moveNow }}</div>
 <div class="pick" style="margin: 8px 0; padding: 10px 12px; border-radius: 14px; background: #EDF3FF; font-family: ui-monospace, Menlo, monospace; font-size: 14px; line-height: 1.45; font-weight: 600; overflow-wrap: anywhere">{{ moveCode }}</div>
-<button type="button" onClick="{{ copyCode }}" style="width: 100%; height: 48px; border: 0; border-radius: 24px; background: #FFC93C; color: #1B2250; font-size: 17px; font-weight: 800">{{ copyText }}</button>
+<button class="bun" type="button" onClick="{{ copyCode }}" style="width: 100%; height: 48px; border: 0; border-radius: 24px; color: #1B2250; font-size: 17px; font-weight: 800">{{ copyText }}</button>
 </div>
 <sc-if value="{{ moveAsk }}" hint-placeholder-val="{{ false }}">
-<div style="padding: 14px 16px; border-radius: 22px; background: #FFFFFF; border: 3px solid #FFC93C">
+<div class="card" style="padding: 14px 16px; border-radius: 22px; background: #FFFFFF; border: 3px solid #FFC93C">
 <div style="font-size: 17px; line-height: 1.5; font-weight: 800">この記録に 入れかえますか？</div>
 <div style="margin-top: 4px; font-size: 15px; line-height: 1.6; white-space: pre-line">{{ moveCompare }}</div>
 <div style="display: flex; gap: 10px; margin-top: 10px">
 <button type="button" onClick="{{ cancelMove }}" style="flex: 1; height: 48px; padding: 0; border: 0; border-radius: 24px; background: #E3EAF7; color: #1B2250; font-size: 17px; font-weight: 800">やめる</button>
-<button type="button" onClick="{{ applyMove }}" style="flex: 1; height: 48px; padding: 0; border: 0; border-radius: 24px; background: #FFC93C; color: #1B2250; font-size: 17px; font-weight: 800">入れかえる</button>
+<button class="bun" type="button" onClick="{{ applyMove }}" style="flex: 1; height: 48px; padding: 0; border: 0; border-radius: 24px; color: #1B2250; font-size: 17px; font-weight: 800">入れかえる</button>
 </div>
 </div>
 </sc-if>
 <sc-if value="{{ moveEnter }}" hint-placeholder-val="{{ true }}">
-<div style="padding: 14px 16px; border-radius: 22px; background: #FFFFFF">
+<div class="card" style="padding: 14px 16px; border-radius: 22px; background: #FFFFFF">
 <div style="font-size: 17px; line-height: 1.5; font-weight: 800">2. 引っこし先で はりつける</div>
 <textarea ref="{{ codeRef }}" aria-label="引っこしの文字" placeholder="KORO- からはじまる文字" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" style="display: block; width: 100%; height: 112px; box-sizing: border-box; margin: 8px 0; padding: 10px 12px; border: 2px solid #A9BBDD; border-radius: 14px; background: #FFFFFF; color: #1B2250; font-family: ui-monospace, Menlo, monospace; font-size: 16px; line-height: 1.35; resize: none"></textarea>
-<button type="button" onClick="{{ readCode }}" style="width: 100%; height: 48px; border: 0; border-radius: 24px; background: #1B2250; color: #FFFFFF; font-size: 17px; font-weight: 800">記録を読む</button>
+<button class="berry" type="button" onClick="{{ readCode }}" style="width: 100%; height: 48px; border: 0; border-radius: 24px; color: #FFFFFF; font-size: 17px; font-weight: 800">記録を読む</button>
 </div>
 </sc-if>
 <div role="status" style="min-height: 24px; font-size: 15px; line-height: 1.5; font-weight: 800; text-align: center">{{ moveNote }}</div>
 <sc-if value="{{ canUndo }}" hint-placeholder-val="{{ false }}">
-<button type="button" onClick="{{ undoMove }}" style="height: 48px; flex: none; border: 0; border-radius: 24px; background: #FFFFFF; color: #1B2250; font-size: 16px; font-weight: 800">入れかえる前の記録にもどす</button>
+<button class="milk" type="button" onClick="{{ undoMove }}" style="height: 48px; flex: none; border: 0; border-radius: 24px; color: #1B2250; font-size: 16px; font-weight: 800">入れかえる前の記録にもどす</button>
 </sc-if>
-<button type="button" onClick="{{ closeMove }}" style="margin-top: auto; height: 56px; flex: none; border: 0; border-radius: 28px; background: #FFC93C; color: #1B2250; font-size: 20px; font-weight: 800">もどる</button>
+<button class="bun" type="button" onClick="{{ closeMove }}" style="margin-top: auto; height: 56px; flex: none; border: 0; border-radius: 28px; color: #1B2250; font-size: 20px; font-weight: 800">もどる</button>
 </div>
 </sc-if>
 
 <sc-if value="{{ isRoom }}" hint-placeholder-val="{{ false }}">
 <div style="width: 390px; height: 844px; box-sizing: border-box; padding: 40px 24px 28px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; align-items: center; justify-content: space-between"><h1 style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.2">相棒のへや</h1><span style="font-size: 16px; font-weight: 800">コイン {{ purse }}枚</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between"><h1 class="sign" style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.2">相棒のへや</h1><span style="font-size: 16px; font-weight: 800"><svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#C98A00"></circle><circle cx="10" cy="9.4" r="8" fill="#FFC93C"></circle><g fill="#C98A00"><ellipse cx="10" cy="12" rx="3.4" ry="2.7"></ellipse><circle cx="6" cy="8.6" r="1.4"></circle><circle cx="8.6" cy="6.2" r="1.4"></circle><circle cx="11.6" cy="6.2" r="1.4"></circle><circle cx="14" cy="8.6" r="1.4"></circle></g></svg>コイン {{ purse }}枚</span></div>
 <p style="margin: 0; font-size: 14px; line-height: 1.5">そだてるとスキルが早くたまる。効果が大きくなる相棒もいるよ</p>
 <sc-for list="{{ dogs }}" as="dog" hint-placeholder-count="5">
-<div style="background: #FFFFFF; border-radius: 20px; padding: 12px; display: flex; align-items: center; gap: 10px; min-height: 84px">
+<div class="card" style="background: #FFFFFF; border-radius: 20px; padding: 12px; display: flex; align-items: center; gap: 10px; min-height: 84px">
 <canvas ref="{{ dog.ref }}" aria-hidden="true" style="width: 52px; height: 52px; flex: none; display: block; opacity: {{ dog.fade }}"></canvas>
 <div style="flex: 1"><div style="font-size: 16px; line-height: 1.4; font-weight: 800">{{ dog.name }} {{ dog.level }}</div><div style="font-size: 13px; line-height: 1.4">{{ dog.text }}（{{ dog.need }}個）</div><div style="font-size: 13px; line-height: 1.4; color: #2F4FC4; font-weight: 800">{{ dog.extra }}</div></div>
-<button type="button" onClick="{{ dog.buy }}" disabled="{{ dog.buyOff }}" aria-label="{{ dog.name }}、{{ dog.buyTop }}、{{ dog.buyText }}" style="width: 92px; height: 56px; flex: none; padding: 0; border: 0; border-radius: 16px; background: {{ dog.buyBg }}; color: #1B2250; font-size: 14px; line-height: 1.4; font-weight: 800"><span style="display: block">{{ dog.buyTop }}</span><span style="display: block">{{ dog.buyText }}</span></button>
+<button class="tile" type="button" onClick="{{ dog.buy }}" disabled="{{ dog.buyOff }}" aria-label="{{ dog.name }}、{{ dog.buyTop }}、{{ dog.buyText }}" style="width: 92px; height: 56px; flex: none; padding: 0; border: 0; border-radius: 16px; background: {{ dog.buyBg }}; color: #1B2250; font-size: 14px; line-height: 1.4; font-weight: 800"><span style="display: block">{{ dog.buyTop }}</span><span style="display: block">{{ dog.buyText }}</span></button>
 </div>
 </sc-for>
-<button type="button" onClick="{{ back }}" style="margin-top: auto; height: 60px; flex: none; border: 0; border-radius: 30px; background: #FFC93C; color: #1B2250; font-size: 20px; font-weight: 800">もどる</button>
+<button class="bun" type="button" onClick="{{ back }}" style="margin-top: auto; height: 60px; flex: none; border: 0; border-radius: 30px; color: #1B2250; font-size: 20px; font-weight: 800">もどる</button>
 </div>
 </sc-if>
 
 <sc-if value="{{ isCard }}" hint-placeholder-val="{{ false }}">
 <div style="width: 390px; height: 844px; box-sizing: border-box; padding: 40px 24px 28px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; align-items: center; justify-content: space-between"><h1 style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.2">お題カード</h1><span style="font-size: 16px; font-weight: 800">コイン {{ purse }}枚</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between"><h1 class="sign" style="margin: 0; font-family: 'Mochiy Pop One', 'M PLUS Rounded 1c', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.2">お題カード</h1><span style="font-size: 16px; font-weight: 800"><svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#C98A00"></circle><circle cx="10" cy="9.4" r="8" fill="#FFC93C"></circle><g fill="#C98A00"><ellipse cx="10" cy="12" rx="3.4" ry="2.7"></ellipse><circle cx="6" cy="8.6" r="1.4"></circle><circle cx="8.6" cy="6.2" r="1.4"></circle><circle cx="11.6" cy="6.2" r="1.4"></circle><circle cx="14" cy="8.6" r="1.4"></circle></g></svg>コイン {{ purse }}枚</span></div>
 <p style="margin: 0; font-size: 14px; line-height: 1.5">{{ cardNote }}</p>
 <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px">
 <sc-for list="{{ cells }}" as="cell" hint-placeholder-count="9">
-<div style="height: 142px; box-sizing: border-box; padding: 10px 8px; border-radius: 18px; background: {{ cell.bg }}; display: flex; flex-direction: column; justify-content: space-between; text-align: center"><span style="font-size: 14px; line-height: 1.45; font-weight: 800; white-space: pre-line">{{ cell.text }}</span><span style="font-size: 14px; font-weight: 800">{{ cell.state }}</span></div>
+<div class="card" style="height: 142px; box-sizing: border-box; padding: 10px 8px; border-radius: 18px; background: {{ cell.bg }}; display: flex; flex-direction: column; justify-content: space-between; text-align: center"><span style="font-size: 14px; line-height: 1.45; font-weight: 800; white-space: pre-line">{{ cell.text }}</span><span style="font-size: 14px; font-weight: 800">{{ cell.state }}</span></div>
 </sc-for>
 </div>
-<button type="button" onClick="{{ back }}" style="margin-top: auto; height: 60px; flex: none; border: 0; border-radius: 30px; background: #FFC93C; color: #1B2250; font-size: 20px; font-weight: 800">もどる</button>
+<button class="bun" type="button" onClick="{{ back }}" style="margin-top: auto; height: 60px; flex: none; border: 0; border-radius: 30px; color: #1B2250; font-size: 20px; font-weight: 800">もどる</button>
 </div>
 </sc-if>
 </div>
@@ -468,6 +499,36 @@ const needMet = (g, st) => st.need.every((p) => needGot(g, p) >= p.n);
 const starsOf = (g, st) => (needMet(g, st) ? 1 + (g.score >= st.pts ? 2 : 0) + (st.plus.ok(g) ? 4 : 0) : 0);
 const starCount = (bits) => (bits & 1) + (bits >> 1 & 1) + (bits >> 2 & 1);
 
+// ---- 小物の絵（すべてオリジナル） ----
+function drawPaw(c, x, y, k, color) { [[0, 3, 5.4, 4.4], [-6.4, -2.4, 2.2, 2.8], [-2.4, -6.2, 2.2, 2.9], [2.4, -6.2, 2.2, 2.9], [6.4, -2.4, 2.2, 2.8]].forEach((p) => ell(c, x + p[0] * k, y + p[1] * k, p[2] * k, p[3] * k, color)); }
+function drawHeart(c, x, y, k, color) { c.beginPath(); c.moveTo(x, y + 7 * k); c.bezierCurveTo(x - 13 * k, y - k, x - 6 * k, y - 10 * k, x, y - 4 * k); c.bezierCurveTo(x + 6 * k, y - 10 * k, x + 13 * k, y - k, x, y + 7 * k); c.fillStyle = color; c.fill(); }
+function drawFlower(c, x, y, r, color, mid) { for (let i = 0; i < 5; i++) { const a = i * Math.PI * 0.4 - Math.PI / 2; ell(c, x + Math.cos(a) * r * 0.62, y + Math.sin(a) * r * 0.62, r * 0.46, r * 0.46, color); } ell(c, x, y, r * 0.36, r * 0.36, mid || '#FFC93C'); }
+function drawCloud(c, x, y, k, color) { [[-20, 3, 12], [-7, -4, 15], [10, -2, 13], [22, 4, 10]].forEach((p) => ell(c, x + p[0] * k, y + p[1] * k, p[2] * k, p[2] * k * 0.86, color)); c.fillStyle = color; c.beginPath(); c.roundRect(x - 30 * k, y + 2 * k, 60 * k, 11 * k, 6 * k); c.fill(); }
+function drawWheat(c, x, y, k, a) {
+  c.save(); c.translate(x, y); c.rotate(a || 0); c.scale(k, k); c.strokeStyle = '#C98A00'; c.lineWidth = 2; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, 18); c.lineTo(0, -10); c.stroke();
+  for (let i = 0; i < 4; i++) [-1, 1].forEach((s) => ell(c, s * 4.4, 5 - i * 6.4, 2.7, 4.9, '#FFC93C', s * 0.5)); ell(c, 0, -20, 2.7, 5.2, '#FFC93C'); c.restore();
+}
+// 棚にならべるパン（0 クロワッサン、1 食パン、2 メロンパン、3 バゲット、4 いちごケーキ、5 プレッツェル）
+function drawBread(c, n, x, y, k) {
+  c.save(); c.translate(x, y); c.scale(k, k); c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = '#B9762A'; c.lineWidth = 1.8;
+  if (n === 0) { [[-13, 2, 6, 5, 0.6], [13, 2, 6, 5, -0.6], [-7, -3, 7, 8, 0.25], [7, -3, 7, 8, -0.25], [0, -5, 6.5, 9, 0]].forEach((p) => { ell(c, ...p.slice(0, 4), '#EBA84C', p[4]); c.stroke(); }); }
+  else if (n === 1) { c.fillStyle = '#D98F3E'; c.beginPath(); c.roundRect(-13, -13, 26, 22, [10, 10, 3, 3]); c.fill(); c.fillStyle = '#FFF0D2'; c.beginPath(); c.roundRect(-10, -10, 20, 16, [7, 7, 2, 2]); c.fill(); drawHeart(c, 0, -1, 0.5, '#F2A1A8'); }
+  else if (n === 2) { ell(c, 0, -1, 14, 11, '#F2C94C'); c.save(); c.clip(); c.strokeStyle = '#D9A21F'; c.lineWidth = 1.6; c.beginPath(); for (let i = -3; i < 4; i++) { c.moveTo(i * 7 - 12, -14); c.lineTo(i * 7 + 12, 12); c.moveTo(i * 7 + 12, -14); c.lineTo(i * 7 - 12, 12); } c.stroke(); c.restore(); }
+  else if (n === 3) { c.rotate(-0.25); c.fillStyle = '#DB9440'; c.beginPath(); c.roundRect(-20, -6, 40, 13, 7); c.fill(); c.strokeStyle = '#FFE3B0'; c.lineWidth = 3; c.beginPath(); [-11, -2, 7].forEach((p) => { c.moveTo(p, 3); c.lineTo(p + 5, -3); }); c.stroke(); }
+  else if (n === 4) { c.fillStyle = '#F7D9A0'; c.beginPath(); c.roundRect(-12, -4, 24, 13, 3); c.fill(); c.fillStyle = '#F2789F'; c.fillRect(-12, 1, 24, 3); c.fillStyle = '#FFFFFF'; c.beginPath(); c.roundRect(-13, -8, 26, 7, 4); c.fill(); [-8, 0, 8].forEach((p) => ell(c, p, -2, 3, 3, '#FFFFFF')); drawHeart(c, 0, -12, 0.75, '#E2472A'); }
+  else { c.strokeStyle = '#B9702A'; c.lineWidth = 5; c.beginPath(); c.moveTo(-8, 7); c.bezierCurveTo(16, -4, 14, -17, 0, -7); c.bezierCurveTo(-14, -17, -16, -4, 8, 7); c.stroke(); [[-9, -8], [9, -8], [0, -4], [6, 3], [-6, 3]].forEach((p) => ell(c, p[0], p[1], 0.9, 0.9, '#FFFFFF')); }
+  c.restore();
+}
+// 相棒のおしゃれ（パグ 帽子、黒パグ ナイトキャップ、しば スカーフ、わたいぬ リボン、ブル 花）。盤面では見分けやすさのため付けない
+function drawWear(c, t, x, y, r) {
+  c.save(); c.translate(x, y); c.scale(r / 30, r / 30); c.lineJoin = 'round'; c.lineCap = 'round'; c.lineWidth = 1.8; c.strokeStyle = '#A9BBDD';
+  if (t === 0) { c.fillStyle = '#FFFFFF'; c.beginPath(); c.moveTo(-13, -25); c.bezierCurveTo(-27, -34, -17, -48, -8, -43); c.bezierCurveTo(-4, -52, 8, -51, 9, -43); c.bezierCurveTo(20, -47, 26, -33, 13, -25); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(-5, -31); c.lineTo(-6, -38); c.moveTo(5, -31); c.lineTo(6, -38); c.stroke(); c.fillStyle = '#2F4FC4'; c.beginPath(); c.roundRect(-15, -29, 30, 8, 3); c.fill(); drawHeart(c, 0, -25, 0.42, '#FFFFFF'); }
+  else if (t === 1) { c.fillStyle = '#6E8FE8'; c.beginPath(); c.moveTo(-18, -20); c.quadraticCurveTo(-10, -44, 12, -41); c.quadraticCurveTo(28, -38, 30, -19); c.quadraticCurveTo(22, -29, 14, -20); c.closePath(); c.fill(); [[-6, -29], [6, -34], [6, -25], [17, -32]].forEach((p) => ell(c, p[0], p[1], 1.9, 1.9, '#FFE48F')); c.fillStyle = '#FFFFFF'; c.beginPath(); c.roundRect(-20, -24, 37, 8, 4); c.fill(); ell(c, 30, -17, 5.4, 5.4, '#FFFFFF'); }
+  else if (t === 2) { c.fillStyle = '#3E9B57'; c.beginPath(); c.moveTo(-22, 20); c.quadraticCurveTo(0, 31, 22, 20); c.lineTo(3, 41); c.quadraticCurveTo(0, 43, -3, 41); c.closePath(); c.fill(); [[-9, 27], [0, 31], [9, 27], [0, 37]].forEach((p) => ell(c, p[0], p[1], 1.6, 1.6, '#FFFFFF')); }
+  else if (t === 3) { [-1, 1].forEach((s) => { c.fillStyle = '#F2789F'; c.beginPath(); c.moveTo(15, -23); c.quadraticCurveTo(15 + s * 8, -35, 15 + s * 14, -28); c.quadraticCurveTo(15 + s * 15, -18, 15 + s * 11, -14); c.closePath(); c.fill(); }); ell(c, 15, -23, 4, 4, '#D9507C'); }
+  else { drawFlower(c, -13, -24, 10, '#FFFFFF'); drawFlower(c, -2, -27, 6, '#FFC93C', '#E2472A'); }
+  c.restore();
+}
 function drawFlags(c, w, y) {
   c.strokeStyle = '#FFFFFF'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, y); c.quadraticCurveTo(w / 2, y + 14, w, y); c.stroke();
   for (let i = 0; i < 12; i++) {
@@ -480,6 +541,7 @@ function drawIce(c, x, y, r) {
   c.beginPath(); c.roundRect(-28, -28, 56, 56, 13); c.fillStyle = 'rgba(150,212,250,0.4)'; c.fill();
   c.strokeStyle = '#FFFFFF'; c.lineWidth = 3; c.stroke(); c.lineCap = 'round'; c.lineWidth = 4;
   c.beginPath(); c.moveTo(-19, -8); c.lineTo(-8, -19); c.moveTo(-19, 3); c.lineTo(-14, -2); c.stroke();
+  c.lineWidth = 1.8; c.beginPath(); for (let i = 0; i < 3; i++) { const a = i * Math.PI / 3, p = Math.cos(a) * 6, q = Math.sin(a) * 6; c.moveTo(17 - p, 17 - q); c.lineTo(17 + p, 17 + q); } c.stroke(); // 雪の結晶
   c.restore();
 }
 // 見分けやすい表示のしるし（パグ●、黒パグ★、しば▲、わたいぬ■、ブル♥）
@@ -499,6 +561,8 @@ function drawBox(c, x, y, r, a) {
   c.lineWidth = 2; c.beginPath(); [-9, 9].forEach((d) => { c.moveTo(-25, d); c.lineTo(25, d); }); c.stroke();
   c.strokeStyle = '#A8693A'; c.lineWidth = 9; c.beginPath(); c.moveTo(-20, 20); c.lineTo(20, -20); c.stroke();
   [[-19, -19], [19, -19], [-19, 19], [19, 19]].forEach((p) => ell(c, p[0], p[1], 2.4, 2.4, '#4A3328'));
+  // 肉球の荷札
+  c.rotate(-0.12); c.fillStyle = '#FFF8EC'; c.strokeStyle = '#7A4A2E'; c.lineWidth = 1.6; c.beginPath(); c.roundRect(-11, -10, 22, 20, 5); c.fill(); c.stroke(); drawPaw(c, 0, 1, 0.62, '#E2472A');
   c.restore();
 }
 function drawBoat(c, x, y, k) {
@@ -525,23 +589,53 @@ function drawCrown(c, x, y, k, color) {
   c.fillStyle = color; c.fill(); c.strokeStyle = '#1B2250'; c.lineWidth = 2; c.lineJoin = 'round'; c.stroke(); ell(c, 0, 1, 2.6, 2.6, '#E2472A'); c.restore();
 }
 function drawTree(c, x, y, night) {
-  c.fillStyle = '#8A6242'; c.fillRect(x - 4, y + 14, 8, 12);
-  [[22, 14], [18, 0], [13, -13]].forEach(([w, d]) => {
-    c.beginPath(); c.moveTo(x - w, y + d); c.lineTo(x + w, y + d); c.lineTo(x, y + d - 24); c.closePath(); c.fillStyle = night ? '#1F4D4B' : '#4E8F7B'; c.fill();
-    if (night) return;
-    c.beginPath(); c.moveTo(x - w * 0.42, y + d - 14); c.lineTo(x + w * 0.42, y + d - 14); c.lineTo(x, y + d - 24); c.closePath(); c.fillStyle = '#FFFFFF'; c.fill();
+  ell(c, x, y + 27, 19, 5, night ? 'rgba(10,14,44,0.35)' : 'rgba(60,90,130,0.2)');
+  c.fillStyle = night ? '#5E4636' : '#8A6242'; c.beginPath(); c.roundRect(x - 4, y + 12, 8, 15, 3); c.fill();
+  [[23, 14], [18, 0], [13, -13]].forEach(([w, d]) => {
+    const leaf = (k, h, color) => { c.beginPath(); c.moveTo(x, y + d - 25); c.quadraticCurveTo(x + w * k * 0.5, y + d - 8 - h, x + w * k, y + d - h); c.quadraticCurveTo(x + w * k * 0.5, y + d + 5 - h, x, y + d + 1 - h); c.quadraticCurveTo(x - w * k * 0.5, y + d + 5 - h, x - w * k, y + d - h); c.quadraticCurveTo(x - w * k * 0.5, y + d - 8 - h, x, y + d - 25); c.fillStyle = color; c.fill(); };
+    leaf(1, 0, night ? '#1F4D4B' : '#4E8F7B'); leaf(0.6, night ? 9 : 10, night ? '#2B6461' : '#FFFFFF');
   });
+  drawFlower(c, x, y - 38, 6, '#FFC93C', '#FFF0B0');
 }
-function drawShop(c, x, y, color, snow, night) {
-  c.fillStyle = night ? '#8E93BF' : '#FFFFFF'; c.beginPath(); c.roundRect(x - 36, y - 26, 72, 58, 8); c.fill();
-  c.fillStyle = night ? '#FFE48F' : '#2F4FC4'; c.fillRect(x - 27, y + 2, 24, 18); c.fillStyle = '#C9924A'; c.fillRect(x + 7, y, 19, 32);
-  for (let i = 0; i < 6; i++) { c.fillStyle = i % 2 ? '#FFFFFF' : color; c.beginPath(); c.roundRect(x - 42 + i * 14, y - 32, 14, 24, [0, 0, 7, 7]); c.fill(); }
-  if (snow) { c.fillStyle = '#FFFFFF'; c.beginPath(); c.roundRect(x - 40, y - 41, 80, 14, 7); c.fill(); }
+// 丸い木。りんごがなっている
+function drawBush(c, x, y, k) {
+  ell(c, x, y + 24 * k, 18 * k, 5 * k, 'rgba(60,110,70,0.25)'); c.fillStyle = '#9A6B43'; c.beginPath(); c.roundRect(x - 3.5 * k, y + 6 * k, 7 * k, 18 * k, 3 * k); c.fill();
+  [[-10, 1, 13], [10, 1, 13], [0, -9, 15]].forEach((p) => ell(c, x + p[0] * k, y + p[1] * k, p[2] * k, p[2] * k, '#5FAE6B')); ell(c, x - 5 * k, y - 13 * k, 6 * k, 4 * k, '#8CCB8E'); [[-11, 3], [3, -3], [12, 4]].forEach((p) => ell(c, x + p[0] * k, y + p[1] * k, 2.8 * k, 2.8 * k, '#E2472A'));
+}
+function drawShop(c, x, y, color, snow, night, sign) {
+  const wall = night ? '#8E93BF' : '#FFFBF2', line = night ? '#6B70A3' : '#E4D3BA', glass = night ? '#FFE48F' : '#BFE1FA', wood = night ? '#6B4A4A' : '#B87C45';
+  ell(c, x, y + 33, 44, 6, night ? 'rgba(10,14,44,0.35)' : 'rgba(80,70,60,0.18)');
+  // えんとつ、屋根、かべ
+  c.fillStyle = night ? '#6B70A3' : '#D98C6A'; c.fillRect(x + 17, y - 58, 9, 20); c.fillStyle = snow ? '#FFFFFF' : wood; c.beginPath(); c.roundRect(x + 15, y - 60, 13, 5, 2); c.fill();
+  c.fillStyle = color; c.beginPath(); c.moveTo(x - 38, y - 28); c.lineTo(x - 26, y - 50); c.quadraticCurveTo(x, y - 55, x + 26, y - 50); c.lineTo(x + 38, y - 28); c.closePath(); c.fill();
+  c.strokeStyle = 'rgba(255,255,255,0.45)'; c.lineWidth = 1.8; c.lineCap = 'round'; c.beginPath(); for (let k = 0; k < 2; k++) for (let i = 0; i < 5; i++) { const q = x - 26 + i * 12 + k * 5; if (k || i) { c.moveTo(q - 3, y - 45 + k * 7); c.arc(q, y - 45 + k * 7, 3, Math.PI, 0, true); } } c.stroke();
+  c.fillStyle = wall; c.beginPath(); c.roundRect(x - 35, y - 28, 70, 60, [2, 2, 5, 5]); c.fill(); c.fillStyle = line; c.fillRect(x - 35, y + 26, 70, 6);
+  // 窓とパン、花だん
+  c.fillStyle = wood; c.beginPath(); c.roundRect(x - 30, y - 4, 32, 22, 4); c.fill(); c.fillStyle = glass; c.beginPath(); c.roundRect(x - 27, y - 1, 26, 16, 2); c.fill();
+  drawBread(c, 0, x - 21, y + 11, 0.36); drawBread(c, 2, x - 9, y + 11, 0.4); c.strokeStyle = wood; c.lineWidth = 2; c.beginPath(); c.moveTo(x - 14, y - 1); c.lineTo(x - 14, y + 5); c.stroke();
+  c.fillStyle = wood; c.beginPath(); c.roundRect(x - 31, y + 19, 34, 6, 2); c.fill(); [-26, -18, -10, -2].forEach((d, i) => ell(c, x + d, y + 18, 3, 3, snow ? '#FFFFFF' : ['#F2789F', '#FFC93C', '#FFFFFF'][i % 3]));
+  // とびら
+  c.fillStyle = wood; c.beginPath(); c.roundRect(x + 9, y - 4, 20, 36, [10, 10, 0, 0]); c.fill(); c.fillStyle = glass; c.beginPath(); c.arc(x + 19, y + 7, 5.4, 0, Math.PI * 2); c.fill(); ell(c, x + 25, y + 19, 1.5, 1.5, '#FFE48F');
+  // ひさし
+  for (let i = 0; i < 7; i++) { c.fillStyle = i % 2 ? '#FFFFFF' : color; c.beginPath(); c.roundRect(x - 42 + i * 12, y - 30, 12, 21, [i ? 0 : 5, i < 6 ? 0 : 5, 6, 6]); c.fill(); } c.fillStyle = 'rgba(27,34,80,0.14)'; c.fillRect(x - 40, y - 14, 80, 1.5);
+  // 丸い看板
+  if (sign !== undefined) { ell(c, x - 6, y - 40, 11, 11, wood); ell(c, x - 6, y - 40, 9, 9, '#FFFBF2'); drawBread(c, sign % 6, x - 6, y - 38.5, 0.42); }
+  if (snow) { c.fillStyle = '#FFFFFF'; c.beginPath(); c.moveTo(x - 32, y - 43); c.quadraticCurveTo(x - 26, y - 56, x, y - 57); c.quadraticCurveTo(x + 26, y - 56, x + 32, y - 43); c.quadraticCurveTo(x + 26, y - 36, x + 20, y - 44); c.quadraticCurveTo(x + 13, y - 37, x + 8, y - 47); c.lineTo(x - 18, y - 48); c.quadraticCurveTo(x - 25, y - 36, x - 32, y - 43); c.fill(); }
 }
 function drawMap(c, next, chap) {
   const snow = chap === 1, sea = chap === 2, night = chap === 3, fest = chap === 4, pick = (land, white, blue, dark, party) => (fest ? party : night ? dark : sea ? blue : snow ? white : land);
   c.fillStyle = pick('#BFE3B4', '#B9D3EE', '#BFE6F0', '#2B3A67', '#FFE3C2'); c.fillRect(0, 0, 390, 844);
-  c.fillStyle = night ? '#1B2250' : '#CFE3FF'; c.fillRect(0, 0, 390, 108); ell(c, 90, 118, 150, 34, pick('#A9D69C', '#A5C5E6', '#8CCBE0', '#22305A', '#F9B79C')); ell(c, 310, 120, 170, 40, pick('#B4DDA8', '#AECCEA', '#A3D8E8', '#263661', '#FCC7AE'));
+  c.fillStyle = night ? '#1B2250' : '#CFE3FF'; c.fillRect(0, 0, 390, 108);
+  if (night) for (let i = 0; i < 22; i++) ell(c, 10 + (i * 71) % 372, 8 + (i * 37) % 80, 1 + i % 3 * 0.5, 1 + i % 3 * 0.5, '#FFF0B0'); else [[60, 26, 0.8], [216, 18, 0.6], [338, 34, 0.9]].forEach((p) => drawCloud(c, ...p, '#FFFFFF'));
+  ell(c, 90, 118, 150, 34, pick('#A9D69C', '#A5C5E6', '#8CCBE0', '#22305A', '#F9B79C')); ell(c, 310, 120, 170, 40, pick('#B4DDA8', '#AECCEA', '#A3D8E8', '#263661', '#FCC7AE'));
+  // 地面のもよう。道とお店はあとから上に描く
+  for (let i = 0; i < 64; i++) {
+    const x = 14 + (i * 89 + (i % 7) * 13) % 362, y = 158 + i * 10.6, m = i % 4;
+    if (snow) { if (m < 2) ell(c, x, y, 13, 3.5, '#CFE1F5'); else if (m === 2) ell(c, x, y, 2.4, 2.4, '#FFFFFF'); else { c.strokeStyle = '#E8F2FF'; c.lineWidth = 1.8; c.lineCap = 'round'; c.beginPath(); for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; c.moveTo(x - Math.cos(a) * 6, y - Math.sin(a) * 6); c.lineTo(x + Math.cos(a) * 6, y + Math.sin(a) * 6); } c.stroke(); } }
+    else if (sea) continue;
+    else if (!fest || m === 1) { c.strokeStyle = pick('#93C884', '', '', '#3C4F80', '#F2BE8C'); c.lineWidth = 2; c.lineCap = 'round'; c.beginPath(); c.moveTo(x - 4, y - 5); c.lineTo(x - 1, y); c.moveTo(x + 1, y - 7); c.lineTo(x + 1, y); c.moveTo(x + 6, y - 5); c.lineTo(x + 3, y); c.stroke(); if (!night && !fest && m === 2) drawFlower(c, x, y - 8, 6, ['#FFFFFF', '#F2A1BE', '#FFE48F'][i % 3], i % 3 === 2 ? '#F2905A' : '#FFC93C'); if (night && m === 2) { ell(c, x + 12, y - 2, 6, 4, '#E8806A'); c.fillStyle = '#E8DFF2'; c.fillRect(x + 10, y - 1, 4, 6); } }
+  }
+  if (chap === 0) [[362, 700, 1], [360, 512, 0.9], [24, 420, 1], [362, 330, 0.9], [34, 204, 0.9], [342, 140, 0.8]].forEach((p) => drawBush(c, ...p));
   if (snow) [[356, 724], [356, 530], [22, 436], [356, 342], [40, 200], [330, 126]].forEach(([x, y]) => drawTree(c, x, y));
   if (fest) {
     const bright = ['#E2472A', '#FFC93C', '#2F4FC4', '#3E9B57', '#F2789F'];
@@ -563,6 +657,7 @@ function drawMap(c, next, chap) {
   if (sea) {
     c.strokeStyle = '#8CCBE0'; c.lineWidth = 3; c.lineCap = 'round';
     for (let i = 0; i < 26; i++) { const x = (i * 97) % 380, y = 160 + i * 25; c.beginPath(); c.arc(x, y, 9, Math.PI * 1.15, Math.PI * 1.85); c.arc(x + 17, y, 9, Math.PI * 1.15, Math.PI * 1.85); c.stroke(); }
+    [[24, 334, 1], [364, 344, -1], [22, 612, 1], [366, 470, -1], [362, 706, -1], [106, 792, 1], [352, 768, -1]].forEach(([x, y, d]) => { ell(c, x, y, 8, 5, '#F2905A'); c.fillStyle = '#F2905A'; c.beginPath(); c.moveTo(x - d * 6, y); c.lineTo(x - d * 14, y - 5); c.lineTo(x - d * 14, y + 5); c.closePath(); c.fill(); ell(c, x + d * 4, y - 1, 1.2, 1.2, '#1B2250'); });
     [[330, 130, 1], [34, 214, 0.8], [360, 524, 0.7]].forEach((b) => drawBoat(c, ...b));
   }
   const road = () => {
@@ -571,11 +666,12 @@ function drawMap(c, next, chap) {
     c.stroke();
   };
   c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = pick('#E3C68F', '#8FB4E8', '#A8743A', '#5B5794', '#E2472A'); c.lineWidth = 40; road(); c.strokeStyle = pick('#FFF3DF', '#FFFFFF', '#E8C48C', '#A9A4D6', '#FFF8EC'); c.lineWidth = 32; road();
+  c.setLineDash([1, 15]); c.strokeStyle = pick('#E9CFA0', '#C9DDF5', '#C9985A', '#8F89C4', '#F7A58F'); c.lineWidth = 5; road(); c.setLineDash([]);
   const colors = ['#2F4FC4', '#3E9B57', '#F2789F', '#3AA6C9', '#8A62C9', '#E2472A'];
-  if (sea) SPOTS.forEach((p) => ell(c, p.x < 195 ? 236 : 154, p.y + 24, 52, 17, '#F6E3B4'));
-  SPOTS.forEach((p, i) => drawShop(c, p.x < 195 ? 236 : 154, p.y - 6, colors[i], snow, night));
+  if (sea) SPOTS.forEach((p) => ell(c, p.x < 195 ? 229 : 161, p.y + 24, 52, 17, '#F6E3B4'));
+  SPOTS.forEach((p, i) => drawShop(c, p.x < 195 ? 229 : 161, p.y - 6, colors[i], snow, night, i + chap));
   const at = SPOTS[next - chap * STOPS];
-  if (at) drawDog(c, 0, at.x + (at.x < 195 ? -52 : 54), at.y - 20, 21, 0);
+  if (at) { const x = at.x + (at.x < 195 ? -52 : 54); drawDog(c, 0, x, at.y - 14, 21, 0); drawWear(c, 0, x, at.y - 14, 21); }
 }
 
 function newCard(no, mates) {
@@ -614,6 +710,10 @@ const SHAKE_WAIT = 1.5;
 function ell(c, x, y, rx, ry, fill, rot) {
   c.beginPath(); c.ellipse(x, y, rx, ry, rot || 0, 0, Math.PI * 2); c.fillStyle = fill; c.fill();
 }
+// 左右一組を1回でぬる（盤面に48個ならぶので、ぬる回数を減らして軽くする）
+function duo(c, x, y, rx, ry, fill, rot, dx = 0) {
+  c.beginPath(); c.ellipse(dx - x, y, rx, ry, -(rot || 0), 0, Math.PI * 2); c.closePath(); c.moveTo(dx + x, y); c.ellipse(dx + x, y, rx, ry, rot || 0, 0, Math.PI * 2); c.fillStyle = fill; c.fill();
+}
 // 半径30を基準にした、オリジナルの犬パンの顔
 function drawDog(c, t, x, y, r, a) {
   c.save(); c.translate(x, y); c.rotate(a || 0); c.scale(r / 30, r / 30);
@@ -622,44 +722,54 @@ function drawDog(c, t, x, y, r, a) {
   const edge = ['#C9924A', '#A9AEC9', '#B95A12', '#A9BBDD', '#CC6C82'][t];
   c.lineJoin = 'round'; c.lineCap = 'round';
   ell(c, 0, 0, 29.5, 28.5, edge); ell(c, 0, -0.8, 27.4, 26.2, body);
+  // こんがり焼けたふち（下がわの三日月だけをぬる）
+  c.beginPath(); c.ellipse(0, -0.8, 27.4, 26.2, 0, 0.1, Math.PI - 0.1); c.quadraticCurveTo(0, 42, 27.2, 1.8); c.closePath(); c.fillStyle = ['#E2B06C', '#2C2C3C', '#DD7620', '#E1EAFA', '#EE93A7'][t]; c.fill();
   if (t === 0 || t === 1) {
     const ear = t === 0 ? '#4A3328' : '#15151F';
     [-1, 1].forEach((s) => {
       c.beginPath(); c.moveTo(s * 9, -23); c.quadraticCurveTo(s * 27, -25, s * 26, -5);
       c.quadraticCurveTo(s * 17, -7, s * 9, -23); c.fillStyle = ear; c.fill();
     });
+    duo(c, 20.5, -15.5, 2.2, 4.6, t === 0 ? '#7A5540' : '#4A4A60', -0.5);
     ell(c, 0, 9, 15.5, 11.5, t === 0 ? '#4A3328' : '#5C5D78');
     c.strokeStyle = t === 0 ? '#A8743A' : '#A9AEC9'; c.lineWidth = 2;
     c.beginPath(); c.arc(0, -8, 6, Math.PI * 1.2, Math.PI * 1.8); c.stroke();
     c.beginPath(); c.arc(0, -13, 6, Math.PI * 1.25, Math.PI * 1.75); c.stroke();
+    if (r > 26 && r !== R) { const dot = t === 0 ? '#A8743A' : '#A9AEC9'; duo(c, 9, 8, 0.9, 0.9, dot); duo(c, 11, 11, 0.9, 0.9, dot); } // 小さすぎて見えない盤面では省く
   } else if (t === 2) {
     [-1, 1].forEach((s) => {
       c.beginPath(); c.moveTo(s * 7, -20); c.lineTo(s * 21, -29); c.lineTo(s * 24, -11); c.closePath();
       c.fillStyle = body; c.strokeStyle = edge; c.lineWidth = 2; c.fill(); c.stroke();
-      ell(c, s * 14, 7, 11, 11, '#FFF3DF'); ell(c, s * 9, -11, 3.6, 2.4, '#FFF3DF');
+      c.beginPath(); c.moveTo(s * 12.5, -19.5); c.lineTo(s * 19.6, -24.5); c.lineTo(s * 21, -15); c.closePath(); c.fillStyle = '#FFD9B0'; c.fill();
     });
+    duo(c, 14, 7, 11, 11, '#FFF3DF'); duo(c, 9, -11, 3.6, 2.4, '#FFF3DF');
     ell(c, 0, 10, 11, 10, '#FFF3DF');
   } else if (t === 3) {
-    [-1, 1].forEach((s) => { ell(c, s * 23, 1, 7, 13, '#C4D3F0', s * -0.15); });
+    duo(c, 23, 1, 7, 13, '#C4D3F0', -0.15);
     [[-10, -18], [0, -21], [10, -18]].forEach((p) => { ell(c, p[0], p[1], 7.5, 6.5, '#E3ECFB'); });
     ell(c, 0, 9, 11, 9, '#EDF3FF');
+    c.strokeStyle = '#A9BBDD'; c.lineWidth = 1.8; c.beginPath(); [[-10, -17], [0, -20], [10, -17]].forEach((p) => { c.moveTo(p[0] + 3, p[1]); c.arc(p[0], p[1], 3, 0, Math.PI * 1.35); }); c.stroke(); // くるくるの毛
   } else {
-    [-1, 1].forEach((s) => {
-      ell(c, s * 18, -20, 6.5, 10, body, s * 0.35);
-      ell(c, s * 18, -19, 3.4, 6.5, '#CC5C78', s * 0.35);
-      ell(c, s * 8, 11, 10, 8.5, '#FFE3E8');
-    });
+    duo(c, 18, -20, 6.5, 10, body, 0.35); duo(c, 18, -19, 3.4, 6.5, '#CC5C78', 0.35); duo(c, 8, 11, 10, 8.5, '#FFE3E8');
+    c.strokeStyle = '#D97C92'; c.lineWidth = 1.8; c.beginPath(); c.arc(0, -10, 5, Math.PI * 1.2, Math.PI * 1.8); c.stroke();
   }
   const ey = t === 4 ? -3 : -1;
-  [-1, 1].forEach((s) => {
-    if (t < 2) ell(c, s * 12.5, ey, 6.2, 6.2, '#FFFFFF');
-    ell(c, s * 12.5, ey, t < 2 ? 4.6 : 3.9, t < 2 ? 4.6 : 4.4, INK);
-    ell(c, s * 12.5 + 1.4, ey - 1.6, 1.4, 1.4, '#FFFFFF');
-  });
-  ell(c, 0, 5, 4.6, 3.2, INK);
+  duo(c, 20.5, t === 4 ? 4.5 : 6.5, 4.2, 2.8, ['#F0957A', '#C9718C', '#FF9DAE', '#FFB3C1', '#F06E8C'][t]); // ほっぺ
+  if (t === 2 || t === 4) ell(c, 0, 14.6, 3.2, 3.6, '#F0607A');
+  if (t < 2) duo(c, 12.5, ey, 6.2, 6.2, '#FFFFFF');
+  duo(c, 12.5, ey, t < 2 ? 4.6 : 3.9, t < 2 ? 4.6 : 4.4, INK);
+  duo(c, 12.5, ey - 1.7, 1.6, 1.6, '#FFFFFF', 0, 1.4); duo(c, 12.5, ey + 1.7, 0.8, 0.8, '#FFFFFF', 0, -1.5);
+  ell(c, 0, 5, 4.6, 3.2, INK); if (r !== R) ell(c, -1.2, 3.9, 1.5, 0.8, '#8A8AA0');
   c.strokeStyle = t === 0 ? '#F0C78A' : (t === 1 ? '#15151F' : INK); c.lineWidth = 2;
   c.beginPath(); c.moveTo(-6, 11); c.quadraticCurveTo(-3, 14.5, 0, 10.5); c.quadraticCurveTo(3, 14.5, 6, 11); c.stroke();
   c.restore();
+}
+// 重い端末（解像度を下げたとき）だけ、顔を一度描いた絵を使い回す。高い解像度では毎回描くほうが速かった
+const STAMPS = {};
+function stampDog(c, t, x, y, a, k) {
+  const key = t + '/' + k; let im = STAMPS[key];
+  if (!im) { im = STAMPS[key] = document.createElement('canvas'); im.width = im.height = Math.ceil(76 * k); const q = im.getContext('2d'); q.scale(k, k); drawDog(q, t, 38, 38, R, 0); }
+  c.save(); c.translate(x, y); c.rotate(a || 0); c.drawImage(im, -38, -38, im.width / k, im.height / k); c.restore();
 }
 function drawButter(c, x, y, r, a, bk) {
   const main = ['#FFC93C', '#E8506A', '#7A4A2E', '#FFB300'][bk || 0], top = ['#FFE48F', '#FF9DAE', '#B07A55', '#FFF0B0'][bk || 0];
@@ -669,7 +779,9 @@ function drawButter(c, x, y, r, a, bk) {
   c.beginPath(); c.rect(-15, -8, 30, 19); c.fill(); c.stroke();
   c.strokeStyle = top; c.fillStyle = top;
   c.beginPath(); c.moveTo(-15, -8); c.lineTo(-9, -14); c.lineTo(18, -14); c.lineTo(15, -8); c.closePath(); c.fill(); c.stroke();
-  ell(c, -7, 1, 2.4, 2.8, '#1B1B2F'); ell(c, 7, 1, 2.4, 2.8, '#1B1B2F');
+  ell(c, -7, 1, 2.4, 2.8, '#1B1B2F'); ell(c, 7, 1, 2.4, 2.8, '#1B1B2F'); ell(c, -6.3, 0, 0.9, 0.9, '#FFFFFF'); ell(c, 7.7, 0, 0.9, 0.9, '#FFFFFF');
+  ell(c, -11.5, 5, 2.4, 1.6, bk === 1 ? '#FFB3C1' : '#F2905A'); ell(c, 11.5, 5, 2.4, 1.6, bk === 1 ? '#FFB3C1' : '#F2905A');
+  c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 2.4; c.lineCap = 'round'; c.beginPath(); c.moveTo(-8, -11.5); c.lineTo(3, -11.5); c.moveTo(8, -11.5); c.lineTo(9, -11.5); c.stroke();
   c.strokeStyle = '#1B1B2F'; c.lineWidth = 2; c.beginPath(); c.arc(0, 3, 4, 0.2, Math.PI - 0.2); c.stroke();
   // 色だけに頼らず、しるし（時計・コイン・星）でも見分けられるようにする
   if (bk) {
@@ -707,24 +819,23 @@ class Component extends DCLogic {
   heroRef = (el) => {
     if (!el) return;
     const c = prep(el, 342, 150);
-    const order = [0, 2, 3, 1, 4, 0, 4, 1, 0, 2, 3, 0, 3, 0, 4, 2, 0, 1];
-    let i = 0;
-    for (let row = 0; row < 2; row++) {
-      const n = row % 2 ? 4 : 5;
-      for (let k = 0; k < n; k++) {
-        const x = (row % 2 ? 72 : 39) + k * 66, y = 47 + row * 59;
-        drawDog(c, order[i % order.length], x, y, 32, ((i * 7) % 5 - 2) * 0.09); i++;
-      }
-    }
-    if (this.save.map.end) drawFlags(c, 342, 0);
-    if (this.save.map.end2) for (let i = 0; i < 9; i++) ell(c, i * 44, 152, 30, 11 + i % 3 * 4, '#FFFFFF');
-    if (this.save.map.end3) drawBoat(c, 318, 112, 1);
-    if (this.save.map.end4) { drawMoon(c, 22, 108, 13, '#2F4FC4'); drawFly(c, 48, 92, 2); drawFly(c, 20, 82, 2); }
-    if (this.save.map.end5) drawCrown(c, 39, 24, 1, this.save.map.stars.every((b) => b === 7) ? '#FFC93C' : '#E3ECFB');
+// パン屋の棚。上にパン、下のカウンターに5匹
+    c.fillStyle = '#2F4FC4'; c.fillRect(0, 0, 342, 150);
+    for (let y = 0; y < 6; y++) for (let x = 0; x < 13; x++) ell(c, x * 28 + (y % 2 ? 14 : 0) + 3, y * 19 + 6, 1.6, 1.6, '#5674DE');
+    [0, 3, 4, 1, 2, 5, 0].forEach((n, i) => { ell(c, 32 + i * 46.5, 44, 17, 3.4, '#FFFFFF'); drawBread(c, n, 32 + i * 46.5, 34, 0.92); });
+    c.fillStyle = '#C9924A'; c.fillRect(0, 46, 342, 7); c.fillStyle = '#A8743A'; c.fillRect(0, 53, 342, 3);
+    c.fillStyle = '#C9924A'; c.fillRect(0, 128, 342, 22); c.fillStyle = '#E3B46E'; c.fillRect(0, 128, 342, 4);
+    for (let i = 0; i < 20; i++) ell(c, i * 18, 132, 9.4, 8, '#FFFFFF'); for (let i = 0; i < 20; i++) ell(c, i * 18, 134, 1.6, 1.6, '#A9C6F2'); // レースのしきもの
+    [1, 2, 0, 3, 4].forEach((t, i) => { const x = 39 + i * 66, y = 104; ell(c, x, y + 26, 27, 5, 'rgba(27,34,80,0.2)'); drawDog(c, t, x, y, 27, (i - 2) * 0.04); drawWear(c, t, x, y, 27); });
+    if (this.save.map.end) drawFlags(c, 342, -4);
+    if (this.save.map.end2) for (let i = 0; i < 9; i++) ell(c, i * 44, 154, 30, 8 + i % 3 * 3, '#FFFFFF');
+    if (this.save.map.end3) drawBoat(c, 325, 128, 0.7);
+    if (this.save.map.end4) { drawMoon(c, 15, 72, 9, '#2F4FC4'); drawFly(c, 74, 70, 2); drawFly(c, 268, 68, 2); }
+    if (this.save.map.end5) drawCrown(c, 171, 62, 0.85, this.save.map.stars.every((b) => b === 7) ? '#FFC93C' : '#E3ECFB');
   };
   dogRefs = DOGS.map((d, t) => (el) => { if (!el) return; const c = prep(el, 52, 52); drawDog(c, t, 26, 27, 23, 0); if (this.state.easy) drawMark(c, t, 41, 41, 0.8); });
   mateRef = (el) => { if (el) drawDog(prep(el, 54, 54), this.state.mate, 27, 28, 24, 0); };
-  resultRef = (el) => { if (el) drawDog(prep(el, 84, 84), this.state.mate, 42, 44, 38, 0); };
+  resultRef = (el) => { if (!el) return; const c = prep(el, 84, 84), t = this.state.mate; drawDog(c, t, 42, t === 2 ? 36 : 50, 29, 0); drawWear(c, t, 42, t === 2 ? 36 : 50, 29); };
   boardRef = (el) => { this.board = el; if (el) this.draw(); };
 
   componentDidMount() {
@@ -809,8 +920,10 @@ class Component extends DCLogic {
     else if (snow) { ell(c, 60, 330, 190, 80, '#FFFFFF'); ell(c, 290, 340, 180, 90, '#EDF3FF'); }
     else { drawShop(c, 62, 226, '#E2472A'); drawShop(c, 282, 226, '#2F4FC4'); c.fillStyle = '#E3C68F'; c.fillRect(0, 258, 342, 102); }
     if (this.state.talk.startsWith('end')) drawFlags(c, 342, 26);
-    if (line[2]) { [[1, 84, 196], [4, 258, 196], [2, 66, 280], [3, 276, 280], [0, 171, 262]].forEach(([t, x, y]) => drawDog(c, t, x, y, t ? 46 : 62, 0)); drawCrown(c, 171, 196, 1.6, '#FFC93C'); return; }
-    ell(c, 171, 316, 88, 14, 'rgba(27,34,80,0.18)'); drawDog(c, who, 171, 214, 98, 0);
+    if (line[2]) { [[1, 84, 196], [4, 258, 196], [2, 66, 280], [3, 276, 280], [0, 171, 262]].forEach(([t, x, y]) => { drawDog(c, t, x, y, t ? 46 : 62, 0); if (t) drawWear(c, t, x, y, 46); }); drawCrown(c, 171, 196, 1.6, '#FFC93C'); return; }
+    if (!night && !snow && !sea && !fest && k !== 'end5') { drawCloud(c, 70, 66, 1.1, '#FFF6E2'); drawCloud(c, 268, 88, 0.8, '#FFF6E2'); c.fillStyle = '#D9B678'; for (let i = 0; i < 18; i++) { c.beginPath(); c.roundRect((i * 61) % 330, 272 + i % 5 * 18, 22, 7, 3.5); c.fill(); } }
+    if (snow) { [[40, 60], [92, 120], [150, 40], [250, 70], [306, 130], [280, 28], [30, 176]].forEach(([x, y], i) => ell(c, x, y, 3 + i % 3, 3 + i % 3, '#FFFFFF')); drawTree(c, 38, 226); drawTree(c, 306, 222); }
+    ell(c, 171, 316, 88, 14, 'rgba(27,34,80,0.18)'); drawDog(c, who, 171, 218, 92, 0); drawWear(c, who, 171, 218, 92);
   }
   // 週が変わっていたら、今週の星と記録を新しくする（クリアした週の数は残す）
   newWeek() {
@@ -1437,10 +1550,8 @@ class Component extends DCLogic {
 
   draw() {
     const g = this.g; if (!g || !this.board) return;
-    const c = prep(this.board, W, H, this.fine), hot = g.fever > 0;
-    c.fillStyle = hot ? '#E2472A' : '#2F4FC4'; c.fillRect(0, 0, W, H);
-    c.strokeStyle = hot ? '#F2694F' : '#4263D6'; c.lineWidth = 2;
-    for (let y = 40; y < H; y += 45) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+    const c = prep(this.board, W, H, this.fine);
+    // 天板のもようは、毎回描かずにすむようCSSの背景（.tray）にしている
     c.save();
     if (g.quake > 0) { const q = g.quake * 18; c.translate((Math.random() - 0.5) * q, (Math.random() - 0.5) * q); }
     const first = g.chain[0];
@@ -1452,7 +1563,7 @@ class Component extends DCLogic {
       if (on) ell(c, x, y, z + 3, z + 3, '#FFC93C');
       else if (g.link > 0 && p.t === WILD && !p.butter) ell(c, x, y, R + 4, R + 4, '#FFFFFF');
       else if (g.hint && g.hint.includes(p)) ell(c, x, y, z + (this.calm ? 4 : 3 + Math.sin(g.idle * 7) * 2), z + (this.calm ? 4 : 3 + Math.sin(g.idle * 7) * 2), '#FFC93C');
-      if (p.butter) drawButter(c, x, y, R - 1, p.a, p.bk); else if (p.box) drawBox(c, x, y, R, p.a); else drawDog(c, p.t, x, y, z, p.a + roll * 6);
+      if (p.butter) drawButter(c, x, y, R - 1, p.a, p.bk); else if (p.box) drawBox(c, x, y, R, p.a); else if (z === R && this.fine <= 2) stampDog(c, p.t, x, y, p.a + roll * 6, this.fine || 3); else drawDog(c, p.t, x, y, z, p.a + roll * 6);
       if (p.big) {
         ell(c, x + z * 0.68, y - z * 0.68, 15, 15, '#1B2250'); c.fillStyle = '#FFFFFF'; c.font = '800 16px "M PLUS Rounded 1c", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('×' + p.w, x + z * 0.68, y - z * 0.68 + 1);
       }
@@ -1463,7 +1574,7 @@ class Component extends DCLogic {
       const k = Math.min(1, p.life / 0.22); c.globalAlpha = k;
       if (p.butter) drawButter(c, p.x, p.y, R * (1.5 - k * 0.5), p.a, p.bk); else drawDog(c, p.t, p.x, p.y, (p.r || R) * (1.35 - k * 0.35), p.a);
     }
-    for (const p of g.bits) { c.globalAlpha = Math.min(1, p.life / 0.25); ell(c, p.x, p.y, p.r, p.r, p.color); }
+    for (const p of g.bits) { c.globalAlpha = Math.min(1, p.life / 0.25); if (p.r > 4.6) drawHeart(c, p.x, p.y, p.r / 6.5, '#FF9DAE'); else ell(c, p.x, p.y, p.r, p.r, p.color); }
     c.restore();
     if (g.night > 0.01) this.paintNight(c);
     // しるしは暗い幕の上に描くので、夜でも見える
@@ -1483,8 +1594,8 @@ class Component extends DCLogic {
       if (n > 12) { c.globalAlpha = 0.65; c.strokeStyle = '#FFC93C'; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(l.x, l.y); c.lineTo(l.x + dx * m, l.y + dy * m); c.stroke(); c.globalAlpha = 1; }
     }
     if (g.chain.length > 1) {
-      c.strokeStyle = '#FFC93C'; c.lineWidth = 7; c.lineCap = 'round'; c.beginPath();
-      g.chain.forEach((p, i) => { if (i) c.lineTo(p.x, p.y); else c.moveTo(p.x, p.y); }); c.stroke();
+      c.lineCap = 'round'; c.beginPath(); g.chain.forEach((p, i) => { if (i) c.lineTo(p.x, p.y); else c.moveTo(p.x, p.y); });
+      c.strokeStyle = '#C98A00'; c.lineWidth = 11; c.stroke(); c.strokeStyle = '#FFC93C'; c.lineWidth = 7.5; c.stroke(); c.setLineDash([0.1, 9]); c.strokeStyle = '#FFFFFF'; c.lineWidth = 3.2; c.stroke(); c.setLineDash([]); // アイシングの線
       const l = g.chain[g.chain.length - 1];
       label(String(loaf(g.chain)), Math.max(24, Math.min(W - 24, l.x)), Math.max(24, l.y - l.r - 20), 32);
     }
@@ -1524,7 +1635,7 @@ class Component extends DCLogic {
     const memo = inStage ? stageAt(g.stage).need.map((p) => needName(p) + ' ' + Math.min(p.n, needGot(g, p)) + '/' + p.n).join('　') : '';
     return {
       isMap: s.screen === 'map', isStory: s.screen === 'story', isStage: s.screen === 'stage', isDone: s.screen === 'done',
-      openMap: this.openMap, toMap: this.toMap, mapInk: s.chap === 3 ? '#FFFFFF' : '#1B2250', mapStar: s.chap === 3 ? '#FFC93C' : '#A86400', prevMap: this.prevMap, nextMap: this.nextMap, prevOff, nextOff, prevBg: prevOff ? '#D5DCE8' : (s.chap === 3 ? '#FFFFFF' : '#1B2250'), prevInk: prevOff ? '#5A6280' : (s.chap === 3 ? '#1B2250' : '#FFFFFF'), nextBg: nextOff ? '#D5DCE8' : '#1B2250', nextInk: nextOff ? '#5A6280' : '#FFFFFF', chapName: '第' + (s.chap + 1) + '章 ' + CHAPTERS[s.chap].name, replayStory: this.replayStory, nextTalk: this.nextTalk, skipStory: this.endTalk, goStage: this.goStage,
+      mapSign: s.chap === 3 ? '' : 'sign', openMap: this.openMap, toMap: this.toMap, mapInk: s.chap === 3 ? '#FFFFFF' : '#1B2250', mapStar: s.chap === 3 ? '#FFC93C' : '#A86400', prevMap: this.prevMap, nextMap: this.nextMap, prevOff, nextOff, prevBg: prevOff ? '#D5DCE8' : (s.chap === 3 ? '#FFFFFF' : '#1B2250'), prevInk: prevOff ? '#5A6280' : (s.chap === 3 ? '#1B2250' : '#FFFFFF'), nextBg: nextOff ? '#D5DCE8' : '#1B2250', nextInk: nextOff ? '#5A6280' : '#FFFFFF', chapName: '第' + (s.chap + 1) + '章 ' + CHAPTERS[s.chap].name, replayStory: this.replayStory, nextTalk: this.nextTalk, skipStory: this.endTalk, goStage: this.goStage,
       mapRef: this.mapRef, storyRef: this.storyRef, starSum: m.stars.slice(first, first + STOPS).reduce((a, b) => a + starCount(b), 0),
       stops: SPOTS.map((x, k) => {
         const i = first + k, b = m.stars[i], off = i > next, n = starCount(b), left = x.x < 195;
@@ -1549,6 +1660,7 @@ class Component extends DCLogic {
     const ready = !!g && g.skill >= dNeed, need = this.need();
     const time = g ? Math.max(0, Math.ceil(g.time)) : 60;
     return {
+      awning: s.screen === 'play' || s.screen === 'map' ? 'none' : 'block', trayClass: hot ? 'tray hot' : 'tray',
       isTitle: s.screen === 'title', isPlay: s.screen === 'play', isResult: s.screen === 'result', paused: s.paused,
       heroRef: this.heroRef, boardRef: this.boardRef, mateRef: this.mateRef, resultRef: this.resultRef,
       dogs: DOGS.map((x, i) => ({ name: x.name, selected: i === s.mate, ref: this.dogRefs[i], ring: i === s.mate ? '#1B2250' : '#FFFFFF', bg: i === s.mate ? '#FFC93C' : '#FFFFFF', pick: () => this.pick(i), buy: () => this.buy(i), ...this.shop(i) })),
