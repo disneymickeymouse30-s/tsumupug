@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#CFE3FF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ころパグ">
 <title>ころパグベーカリー 試作版</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
 <style>
@@ -16,12 +24,17 @@ button:disabled{cursor:default}
 <style>
 html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#CFE3FF}
 #app{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;touch-action:manipulation}
+#back{position:fixed;left:0;top:0;display:none}
+#safe{position:fixed;left:0;top:0;width:0;height:100vh;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+@media (display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh}}
 </style>
 </head>
 <body>
+<canvas id="back" aria-hidden="true"></canvas>
 <div id="app"></div>
+<div id="safe"></div>
 <template id="tpl">
-<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #CFE3FF; color: #1B2250; font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Yu Gothic', sans-serif; font-weight: 700; user-select: none; -webkit-user-select: none">
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; color: #1B2250; font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Yu Gothic', sans-serif; font-weight: 700; user-select: none; -webkit-user-select: none">
 
 <sc-if value="{{ isTitle }}" hint-placeholder-val="{{ true }}">
 <div style="width: 390px; height: 844px; box-sizing: border-box; padding: 44px 24px 28px; display: flex; flex-direction: column; gap: 16px">
@@ -84,7 +97,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#CFE3F
 </div>
 </div>
 <sc-if value="{{ paused }}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; background: rgba(27,34,80,0.82); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; color: #FFFFFF">
+<div style="position: absolute; inset: -2000px; background: rgba(27,34,80,0.82); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; color: #FFFFFF">
 <h2 style="margin: 0 0 8px; font-family: 'Mochiy Pop One', sans-serif; font-weight: 400; font-size: 34px">ひとやすみ</h2>
 <div style="font-size: 15px; line-height: 1.9">6個つなげる：バターが出る<br>7個：ときどき いちごバター（時間+2秒）<br>8個：ときどき チョコバター（コイン+10枚）<br>9個から：金のバター（得点2倍）</div>
 <button type="button" onClick="{{ togglePause }}" style="width: 240px; height: 60px; border: 0; border-radius: 30px; background: #FFC93C; color: #1B2250; font-size: 20px; font-weight: 800">つづける</button>
@@ -226,7 +239,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#CFE3F
 </template>
 <script>
 // ---- 画面の表示と更新 ----
-let refresh = () => {};
+let refresh = () => {}, refreshBack = () => {};
 class DCLogic {
   constructor() { this.props = {}; } // 調整例: { seconds: 60, kinds: 5, feverNeed: 30, butterNeed: 6 }
   setState(u) { Object.assign(this.state, typeof u === 'function' ? u(this.state) : u); refresh(); }
@@ -638,7 +651,7 @@ class Component extends DCLogic {
     else this.goMap(chap);
   }
   goMap(chap) { this.setState({ screen: 'map', chap, paused: false }); this.paintMap(); }
-  paintMap() { if (this.mapEl) drawMap(prep(this.mapEl, 390, 844), this.nextStop(), this.state.chap); }
+  paintMap() { if (this.mapEl) drawMap(prep(this.mapEl, 390, 844), this.nextStop(), this.state.chap); refreshBack(); }
   tell(talk, again) { this.setState({ screen: 'story', talk, line: 0, again: !!again, paused: false }); this.drawTalk(); }
   replayStory = () => this.tell(CHAPTERS[this.state.chap].intro, true);
   nextTalk = () => {
@@ -1398,15 +1411,44 @@ class Component extends DCLogic {
 
   const app = document.getElementById('app'), game = new Component();
   const view = build(document.getElementById('tpl').content.childNodes, app, null, game.renderVals(), (x) => x);
-  refresh = () => view.update(game.renderVals());
+  // マップの絵の端を、画面のふちまでのばしてぬる
+  const back = document.getElementById('back'); let scene = '', place = { x: 0, y: 0, k: 1, w: 0, h: 0 };
+  const backdrop = (redraw) => {
+    const s = game.state, key = s.screen === 'map' ? [s.chap, place.x, place.y, place.k, place.w, place.h].join() : '';
+    if (key === scene && !redraw) return;
+    scene = key; back.style.display = key ? 'block' : 'none';
+    let top = '#CFE3FF';
+    const el = key && app.querySelector('canvas');
+    if (el) {
+      const { x, y, k, w, h } = place, W2 = 390 * k, H2 = 844 * k, n = 2, ew = el.width, eh = el.height;
+      back.width = w * n; back.height = h * n; back.style.width = w + 'px'; back.style.height = h + 'px';
+      const c = back.getContext('2d'); c.scale(n, n);
+      // 左右、上下の順に。四すみは左右をのばした絵を上下へのばす
+      c.drawImage(el, 2, 0, 2, eh, 0, y, x + 2, H2); c.drawImage(el, ew - 4, 0, 2, eh, x + W2 - 2, y, w - x - W2 + 2, H2); c.drawImage(el, x, y, W2, H2);
+      const mid = c.getImageData(0, Math.round((y + 2) * n), w * n, 1), low = c.getImageData(0, Math.round((y + H2 - 2) * n), w * n, 1);
+      for (let i = 0; i < Math.ceil((y + 2) * n); i++) c.putImageData(mid, 0, i);
+      for (let i = Math.floor((y + H2 - 2) * n); i < h * n; i++) c.putImageData(low, 0, i);
+      top = 'rgb(' + [...mid.data].slice(0, 3).join(',') + ')';
+    }
+    document.querySelector('meta[name="theme-color"]').content = top;
+  };
+  refresh = () => { view.update(game.renderVals()); backdrop(); };
+  refreshBack = () => backdrop(true);
   game.componentDidMount();
 
   // 画面の大きさに合わせて拡大・縮小
+  const safe = document.getElementById('safe'), alone = window.matchMedia && window.matchMedia('(display-mode: standalone), (display-mode: fullscreen)');
   const fit = () => {
-    const w = window.innerWidth, h = window.innerHeight, k = Math.min(w / 390, h / 844);
-    app.style.transform = 'translate(' + (w - 390 * k) / 2 + 'px,' + (h - 844 * k) / 2 + 'px) scale(' + k + ')';
+    const q = getComputedStyle(safe), px = (k) => parseFloat(q['padding' + k]) || 0, solo = navigator.standalone || (alone && alone.matches);
+    // ホーム画面から開いたときは、時計などの下まで含めた画面全体の高さを使う
+    const w = window.innerWidth, h = solo ? Math.max(window.innerHeight, safe.offsetHeight) : window.innerHeight;
+    // 時計やカメラ、下のバーに、ボタンや得点が隠れないようにする（もともとの余白の分は差し引く）
+    const t = Math.max(0, px('Top') - 18), b = Math.max(0, px('Bottom') - 12), l = px('Left'), r = px('Right');
+    const k = Math.min((w - l - r) / 390, (h - t - b) / 844);
+    place = { x: l + (w - l - r - 390 * k) / 2, y: t + (h - t - b - 844 * k) / 2, k, w, h };
+    app.style.transform = 'translate(' + place.x + 'px,' + place.y + 'px) scale(' + k + ')'; backdrop();
   };
-  fit(); window.addEventListener('resize', fit);
+  fit(); ['resize', 'orientationchange', 'pageshow'].forEach((n) => window.addEventListener(n, () => { fit(); setTimeout(fit, 300); }));
   // 別の画面に切りかえたら自動で一時停止
   // 音楽は最初に画面をさわったあとで鳴りはじめる（ブラウザの決まり）
   app.addEventListener('click', () => { game.wake(); });
