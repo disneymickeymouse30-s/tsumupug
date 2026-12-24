@@ -247,6 +247,8 @@ class DCLogic {
 
 // ---- ゲーム本体 ----
 const W = 358, H = 580, R = 31, COUNT = 48;
+// つなげられる中心どうしの距離。パンの間を斜めに抜ける並び(約3.46倍)まで届き、1つはさんだ一直線(4倍)には届かない
+const REACH = R * 3.5;
 const DOGS = [
   { name: 'パグ', price: 0, skill: 'まんなかパクリ', text: 'まんなかのパンをまるく食べる', need: 11 },
   { name: '黒パグ', price: 1500, skill: 'おひるね', text: '残り時間が3秒とまる', need: 18 },
@@ -1059,22 +1061,22 @@ class Component extends DCLogic {
     if (prev && far(prev, pt) < Math.min(R * 0.5, here)) {
       const before = c[c.length - 3];
       // 先回りして拾ったパンに、指があとから届いただけなら、減らさず順番を入れかえる
-      if (!g.seen.has(prev) && (!before || far(before, last) <= R * 3)) { c[c.length - 2] = last; c[c.length - 1] = prev; g.seen.add(prev); } else c.pop();
+      if (!g.seen.has(prev) && (!before || far(before, last) <= REACH)) { c[c.length - 2] = last; c[c.length - 1] = prev; g.seen.add(prev); } else c.pop();
       g.alt = null; return;
     }
     if (here < R * 0.6) g.seen.add(last);
     const free = (p) => !c.includes(p) && this.joins(p), max = Math.min(R * 1.3, here);
-    let hit = pick((p) => free(p) && far(p, last) <= R * 3, max);
+    let hit = pick((p) => free(p) && far(p, last) <= REACH, max);
     if (!hit && c.length < 3 && g.link <= 0) {
       // さわり始めが少しずれて、となりの顔から始まったとき。指が別の同じ顔を2つたどったら、そちらで始め直す
       const on = pick((p) => !p.butter && !shut(p) && p.t !== last.t, R * 0.9), alt = g.alt;
-      if (on && alt && on !== alt && on.t === alt.t && far(on, alt) <= R * 3 && g.b.includes(alt)) { g.chain = [alt, on]; g.seen.add(alt); g.alt = null; this.tone(this.note(1), 0, 0.14, 0.12); this.buzz(8); return; }
+      if (on && alt && on !== alt && on.t === alt.t && far(on, alt) <= REACH && g.b.includes(alt)) { g.chain = [alt, on]; g.seen.add(alt); g.alt = null; this.tone(this.note(1), 0, 0.14, 0.12); this.buzz(8); return; }
       if (on) g.alt = on;
     }
     if (!hit) {
       // 速くなぞって1つとばしたときは、間にある同じ顔をおぎなう
       const over = pick(free, Math.min(R, here));
-      const mid = over && g.b.filter((p) => p !== over && free(p) && far(p, last) <= R * 3 && far(p, over) <= R * 3).sort((p, q) => far(p, last) + far(p, over) - far(q, last) - far(q, over))[0];
+      const mid = over && g.b.filter((p) => p !== over && free(p) && far(p, last) <= REACH && far(p, over) <= REACH).sort((p, q) => far(p, last) + far(p, over) - far(q, last) - far(q, over))[0];
       if (!mid) return;
       c.push(mid); hit = over;
     }
@@ -1268,7 +1270,7 @@ class Component extends DCLogic {
     };
     // 最後のパンから指まで線をのばし、指についてくる感じを出す
     if (first && g.ptr) {
-      const l = g.chain[g.chain.length - 1], dx = g.ptr.x - l.x, dy = g.ptr.y - l.y, n = Math.hypot(dx, dy), m = Math.min(1, R * 3 / (n || 1));
+      const l = g.chain[g.chain.length - 1], dx = g.ptr.x - l.x, dy = g.ptr.y - l.y, n = Math.hypot(dx, dy), m = Math.min(1, REACH / (n || 1));
       if (n > 12) { c.globalAlpha = 0.65; c.strokeStyle = '#FFC93C'; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(l.x, l.y); c.lineTo(l.x + dx * m, l.y + dy * m); c.stroke(); c.globalAlpha = 1; }
     }
     if (g.chain.length > 1) {
