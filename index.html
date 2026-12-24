@@ -408,7 +408,7 @@ const STAGES = [
   // 第4章。dark: 暗さ（0〜1）。LIGHT_FROM 個以上つなげると「明かり」1回と数える
   { name: '森の入口', dark: 0.6, talk: '「くらくて こわいよう……」\n消すと まわりが 明るくなるよ。', need: [{ k: 'lights', n: 5 }], pts: 22000, plus: { text: '6個つなげる', ok: (g) => g.longest >= 6 } },
   { name: 'ふくろうの家', dark: 0.66, talk: '「黒パグの顔のパンは\n夜空みたいで すてきだホー」', need: [{ k: 'face', t: 1, n: 22 }], pts: 26000, plus: { text: '25コンボする', ok: (g) => g.maxCombo >= 25 } },
-  { name: 'きのこ村', dark: 0.7, talk: '「村の ランプが きえちゃった。\n明かりを わけて くださいな」', need: [{ k: 'lights', n: 13 }], pts: 30000, plus: { text: 'バターを3個はじく', ok: (g) => g.butters >= 3 } },
+  { name: 'きのこ村', dark: 0.7, talk: '「村の ランプが きえちゃった。\n明かりを わけて くださいな」', need: [{ k: 'lights', n: 11 }], pts: 30000, plus: { text: 'バターを3個はじく', ok: (g) => g.butters >= 3 } },
   { name: 'ほたるの池', dark: 0.74, gift: 1, talk: '「ほたるは バターの\nきらきらが だいすきなの」', need: [{ k: 'butters', n: 2 }, { k: 'breads', n: 115 }], pts: 38000, plus: { text: '7個つなげる', ok: (g) => g.longest >= 7 } },
   { name: '木の上の家', dark: 0.77, talk: '「オーブン全開の 明かりなら\n木の上まで とどくかな？」', need: [{ k: 'fevers', n: 1 }, { k: 'lights', n: 12 }], pts: 45000, plus: { text: 'スキルを使わずに配達する', ok: (g) => g.uses === 0 } },
   { name: '森のおまつり', dark: 0.8, talk: '森じゅうを 明るく てらそう！\n夜の森さいごの お届けだよ。', need: [{ k: 'breads', n: 120 }, { k: 'lights', n: 13 }], pts: 60000, plus: { text: '明かりを25回ともす', ok: (g) => g.lights >= 25 } },
