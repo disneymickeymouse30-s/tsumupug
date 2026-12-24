@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "ころパグベーカリー",
+  "short_name": "ころパグ",
+  "description": "同じ顔のパンをなぞってつなげる、60秒のパズル",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "portrait",
+  "background_color": "#CFE3FF",
+  "theme_color": "#CFE3FF",
+  "categories": ["games"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
